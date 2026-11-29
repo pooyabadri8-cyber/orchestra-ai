@@ -42,9 +42,16 @@ def http_error(status: int, text: str, model: str) -> str:
         detail = str((err.get("message") if isinstance(err, dict) else err) or "").strip()
     except (ValueError, AttributeError, TypeError):
         detail = " ".join((text or "").split())
+    html = "<html" in (text or "")[:500].lower()
+    if html:  # a web page instead of the API's JSON: the request was stopped before it reached the service
+        title = re.search(r"<title>(.*?)</title>", text or "", re.I | re.S)
+        detail = " ".join(title.group(1).split()) if title else ""
     detail = detail.replace("\\n", " ").split("\n")[0][:160]
     low = detail.lower()
-    if status == 400 and "model" in low or status == 404:
+    if (status == 403 and html) or "location" in low or "region" in low or "country" in low:
+        why = ("سرویس مدل درخواست را از این شبکه نپذیرفت (کلید ایرادی ندارد)؛ VPN قطع شده یا این برنامه از VPN رد "
+               "نمی‌شود. VPN را وصل کنید (حالت Tunnel/System Proxy برای همهٔ برنامه‌ها) و دوباره بفرستید.")
+    elif status == 400 and "model" in low or status == 404:
         why = f"سرویس مدل، نام مدل «{model}» را نمی‌شناسد؛ ORCHESTRA_LLM_MODEL را در .env درست کنید (مثلاً {GEMINI_DEFAULT_MODELS})."
     elif status in (401, 403):
         why = "کلید مدل پذیرفته نشد؛ ORCHESTRA_LLM_API_KEY را در .env بررسی کنید (یا setup.bat)."

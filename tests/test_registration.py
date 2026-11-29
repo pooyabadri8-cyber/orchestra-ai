@@ -181,3 +181,14 @@ def test_model_errors_are_one_plain_sentence():
     text = http_error(400, raw, "صw")
     assert text.startswith("سرویس مدل، نام مدل «صw» را نمی‌شناسد") and "{" not in text and "INVALID_ARGUMENT" not in text
     assert "کلید مدل پذیرفته نشد" in http_error(401, "{}", "m") and "سهمیه" in http_error(429, "", "m")
+
+
+def test_a_blocked_network_is_not_reported_as_a_bad_key():
+    from orchestra.llm import http_error
+    page = ('<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="initial-scale=1">'
+            '<title>Error 403 (Forbidden)!!1</title><p>Your client does not have permission</p></html>')
+    text = http_error(403, page, "m")
+    assert "VPN" in text and "کلید مدل پذیرفته نشد" not in text and "<meta" not in text and "Error 403 (Forbidden)" in text
+    located = '{"error": {"code": 400, "message": "User location is not supported for the API use.", "status": "FAILED_PRECONDITION"}}'
+    assert "VPN" in http_error(400, located, "m")
+    assert "کلید مدل پذیرفته نشد" in http_error(403, '{"error": {"message": "API key not valid"}}', "m")
