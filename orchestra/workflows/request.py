@@ -293,7 +293,9 @@ def s_knowledge(org_id: str, topic: str) -> dict:
 
 NEWS_TASK = ("خلاصهٔ مهم‌ترین خبرهای موثر بر بازار را فقط از «واقعیت‌ها» (متن خبرها) بنویس: هر بند یک خبر؛ بگو چه اتفاقی افتاد "
              "و چرا برای بازار سرمایه، ارز، طلا یا انرژی مهم است. چیزی را که در متن خبر نیامده اضافه نکن و پیش‌بینی نکن. "
-             "می‌توانی منبع را بگویی («به گزارش ایسنا»). تیتر کلی و کوتاه باشد، مثلاً دربارهٔ مهم‌ترین خبر روز.")
+             "می‌توانی منبع را بگویی («به گزارش ایسنا»). تیتر کلی و کوتاه باشد، مثلاً دربارهٔ مهم‌ترین خبر روز. "
+             "در کاروسل، بعد از جلد برای هر خبر یک اسلاید: تیتر کوتاه همان خبر و یک یا دو جملهٔ کوتاه؛ کاشی عدد و نمودار لازم "
+             "نیست. این پست خبری است و به جدول داده نیاز ندارد: برای نبودن عدد، نوشتن را رد نکن.")
 
 
 @DBOS.step()
@@ -732,6 +734,7 @@ async def _handle_request(org_id: str, request: str, day_iso: str, destinations:
             why = f"در {picked['candidates']} خبر تازه، خبر مهمی برای مخاطب پیدا نشد." if picked["candidates"] else \
                 "در این بازه خبر تازه‌ای از منابع نیامد."
             return s_finish(run_id, "skipped", detail={"reason": why + (" " + "؛ ".join(failing) if failing else "")})
+        data_notes.append(_note("DATA-NEWS", f"پژوهشگر از {picked['candidates']} خبر تازه، {len(picked['picked'])} خبر را برداشت."))
         parts.append(s_news_part(picked["picked"])["part"])
         evidence_ids = [i for i, _ in picked["picked"]]
         task = NEWS_TASK

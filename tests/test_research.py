@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from orchestra.agents.multichannel import MultiChannelDraft, verify_multichannel
-from orchestra.agents.research import ResearchConfig, ResearchError, candidates, collect, load_research, news_part, pick
+from orchestra.agents.research import ResearchConfig, ResearchError, candidates, collect, load_research, news_part, pick, pick_system
 from orchestra.agents.specialists import compose
 from orchestra.brand import load_brand
 from orchestra.content.numbers import format_point
@@ -115,6 +115,19 @@ def test_the_model_can_only_pick_what_it_was_shown(sessions, assets):
         with pytest.raises(ResearchError):
             asyncio.run(pick(gw, BRAND, CFG, items, org_id="pouyan", run_id="r2"))
         assert asyncio.run(pick(gw, BRAND, CFG, [], org_id="pouyan", run_id="r3")) == []
+
+
+def test_a_single_pick_is_asked_again_for_a_real_digest(sessions, assets):
+    asyncio.run(collect(sessions, assets, fetcher([]), CFG, NOW))
+    with sessions() as s:
+        items = candidates(s, CFG, BRAND, NOW)
+        gw, prov = gateway(sessions, [{"picks": [{"n": 1}]}, {"picks": [{"n": 1}, {"n": 2}, {"n": 3}]}])
+        got = asyncio.run(pick(gw, BRAND, CFG, items, org_id="pouyan", run_id="r"))
+        assert len(got) == 3 and "دست‌کم 3 خبر" in prov.calls[-1] and "دست‌کم 3 خبر" in pick_system(BRAND, CFG)
+        gw, _ = gateway(sessions, [{"picks": [{"n": 2}]}, {"picks": [{"n": 3}]}])  # still too few: the first is kept
+        assert [i for i, _ in asyncio.run(pick(gw, BRAND, CFG, items, org_id="pouyan", run_id="r2"))] == [items[1].id]
+        gw, prov = gateway(sessions, [{"picks": []}])  # nothing relevant at all: not asked again
+        assert asyncio.run(pick(gw, BRAND, CFG, items, org_id="pouyan", run_id="r3")) == [] and len(prov.calls) == 1
 
 
 def test_news_figures_are_bound_and_typed_ones_are_blocked(sessions, assets):
