@@ -1,0 +1,893 @@
+{
+ "captured_at": "2026-12-01T10:37:00Z",
+ "week": [
+  "2026-11-23",
+  "2026-11-29"
+ ],
+ "run_id": "cm-20261201-111833",
+ "btc_closes": [
+  73909.36,
+  71246.54,
+  69930.0,
+  70510.73,
+  68918.12,
+  67859.0,
+  70906.45,
+  70556.74,
+  71336.53,
+  68820.31,
+  66407.28,
+  66377.03,
+  66010.93,
+  66797.37,
+  68284.48,
+  68113.92,
+  66901.99,
+  66964.3,
+  67300.42,
+  69034.18,
+  68853.66,
+  71924.22,
+  71069.93,
+  71787.97,
+  72962.7,
+  73043.16,
+  70740.98,
+  74417.99,
+  74131.55,
+  74809.99,
+  75154.29,
+  77072.0,
+  75691.76,
+  73801.79,
+  75840.97,
+  76336.15,
+  78178.23,
+  78257.48,
+  77437.13,
+  77625.0,
+  78657.55,
+  77371.32,
+  76342.77,
+  75780.0,
+  76346.57,
+  78231.13,
+  78686.85,
+  78568.57,
+  79861.01,
+  80905.52,
+  81447.01,
+  80006.0,
+  80193.17,
+  80678.4,
+  82210.07,
+  81745.65,
+  80504.47,
+  79313.61,
+  81089.99,
+  79113.21,
+  78148.05,
+  77457.67,
+  77001.87,
+  76834.36,
+  77552.23,
+  77615.52,
+  75539.5,
+  76752.01,
+  77064.96,
+  77322.01,
+  75930.01,
+  74449.3,
+  73617.51,
+  73460.78,
+  73884.38,
+  73674.39,
+  71408.9,
+  66760.83,
+  64142.75,
+  63885.99,
+  61056.47,
+  60884.62,
+  63332.01,
+  63085.99,
+  61730.0,
+  61510.99,
+  63625.99,
+  63580.01,
+  64458.01,
+  65746.45,
+  66328.74,
+  65675.01,
+  64509.4,
+  62958.01,
+  63543.91,
+  64298.01,
+  63311.99,
+  64020.01,
+  62734.57,
+  61077.99,
+  59794.0,
+  60097.27,
+  60029.0,
+  59577.01,
+  60260.21,
+  58624.71,
+  60024.0,
+  61560.0,
+  62583.26,
+  63144.01,
+  63650.0,
+  64042.02,
+  63363.99,
+  62290.0,
+  63230.0,
+  64161.72,
+  63819.0,
+  63780.0,
+  62334.52,
+  65043.98,
+  64756.28,
+  63830.2,
+  63931.67,
+  64834.22,
+  64722.54,
+  65255.51,
+  66556.16,
+  66114.49,
+  65098.97,
+  64139.99,
+  64375.0,
+  65399.99,
+  63755.86,
+  63915.0,
+  63984.28,
+  64780.02,
+  62887.88,
+  62823.64,
+  63570.0,
+  63520.0,
+  64106.56,
+  64665.23,
+  64323.61,
+  64923.19,
+  64962.6,
+  64901.59,
+  63970.01,
+  63600.0,
+  63479.99,
+  63490.86,
+  63043.56,
+  63086.01,
+  62900.0,
+  64532.1,
+  64725.42,
+  69334.79,
+  73025.15,
+  78338.03,
+  77074.93,
+  77734.0,
+  78992.75,
+  78539.14,
+  79023.75,
+  80249.58,
+  77845.87,
+  78230.0,
+  77682.0,
+  78581.29,
+  77439.0,
+  77340.01,
+  81270.37,
+  79660.77,
+  79831.75,
+  80341.83,
+  79112.01,
+  78455.8,
+  78306.43,
+  76568.72,
+  77225.7,
+  77278.73,
+  76842.01,
+  78189.21,
+  75644.48,
+  76206.01,
+  76417.01,
+  80883.87,
+  81249.99,
+  81178.0,
+  86620.0,
+  86208.56,
+  84397.6,
+  84410.24,
+  84099.99,
+  84433.1,
+  84472.0,
+  83500.01,
+  83663.66,
+  83623.6,
+  84880.05,
+  84518.01,
+  84753.56,
+  86530.0,
+  85766.87,
+  85549.93,
+  83321.81,
+  81754.45,
+  82635.55,
+  82988.36,
+  83773.12,
+  81850.0,
+  83169.0,
+  81682.01,
+  82245.93,
+  81615.64,
+  81491.04,
+  82116.0,
+  81938.4,
+  83028.15,
+  84093.42,
+  81416.09,
+  81189.43,
+  80888.16,
+  80154.09,
+  80150.56,
+  80909.77,
+  81343.5,
+  77991.89,
+  77368.77,
+  77582.02,
+  78354.0,
+  76816.0,
+  77453.86,
+  80504.01,
+  76088.01,
+  75844.0,
+  75867.59,
+  74851.44,
+  75368.41,
+  73796.06,
+  74015.19,
+  71460.0,
+  68314.0,
+  64150.0,
+  65351.05,
+  64882.87,
+  64947.35,
+  63068.22,
+  61986.73,
+  58951.51,
+  60215.77,
+  61271.08,
+  61270.93,
+  59832.0,
+  60458.01,
+  60577.18,
+  59923.1,
+  59373.34,
+  60013.02,
+  59612.76
+ ],
+ "eth_closes": [
+  1869.75,
+  1908.9,
+  1904.1,
+  1914.18,
+  1916.74,
+  1910.65,
+  1873.16,
+  1882.59,
+  1879.81,
+  1886.15,
+  1882.2,
+  1882.64,
+  1876.0,
+  1913.6,
+  1917.85,
+  2252.8,
+  2326.82,
+  2516.3,
+  2422.6,
+  2463.41,
+  2482.31,
+  2442.64,
+  2506.78,
+  2510.94,
+  2442.8,
+  2457.67,
+  2416.88,
+  2467.65,
+  2418.57,
+  2391.92,
+  2507.51,
+  2455.85,
+  2480.34,
+  2514.48,
+  2490.16,
+  2485.06,
+  2468.13,
+  2438.27,
+  2516.43,
+  2525.93,
+  2477.1,
+  2515.75,
+  2398.26,
+  2418.26,
+  2447.28,
+  2612.14,
+  2632.69,
+  2645.21,
+  2776.19,
+  2753.63,
+  2684.71,
+  2688.05,
+  2691.61,
+  2696.33,
+  2688.65,
+  2688.71,
+  2677.98,
+  2686.01,
+  2706.42,
+  2668.59,
+  2687.23,
+  2726.94,
+  2709.98,
+  2697.49,
+  2574.14,
+  2474.8,
+  2487.7,
+  2506.52,
+  2536.94,
+  2447.17,
+  2497.95,
+  2421.6,
+  2442.08,
+  2423.54,
+  2402.82,
+  2410.31,
+  2408.01,
+  2449.2,
+  2473.76,
+  2389.14,
+  2387.6,
+  2358.82,
+  2329.87,
+  2324.55,
+  2350.36,
+  2359.68,
+  2253.13,
+  2245.54,
+  2255.66,
+  2275.31,
+  2253.29,
+  2274.77,
+  2424.61,
+  2238.01,
+  2238.67,
+  2240.24,
+  2127.46,
+  2135.24,
+  2053.21,
+  2056.36,
+  2019.74,
+  1929.88,
+  1769.2,
+  1835.35,
+  1820.67,
+  1824.88,
+  1777.19,
+  1757.32,
+  1623.09,
+  1685.63,
+  1724.33,
+  1710.65,
+  1680.11,
+  1692.65,
+  1689.85,
+  1662.48,
+  1647.4,
+  1656.21,
+  1665.49
+ ],
+ "tickers": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "price": 61086.3848,
+   "chg24": 2.53
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "price": 1706.5092,
+   "chg24": 2.7
+  },
+  {
+   "sym": "USDT",
+   "name": "Tether",
+   "price": 0.9992,
+   "chg24": -0.01
+  },
+  {
+   "sym": "BNB",
+   "name": "BNB",
+   "price": 564.7664,
+   "chg24": 2.13
+  },
+  {
+   "sym": "USDC",
+   "name": "USDC",
+   "price": 0.9996,
+   "chg24": -0.0
+  },
+  {
+   "sym": "XRP",
+   "name": "XRP",
+   "price": 0.9584,
+   "chg24": 2.03
+  },
+  {
+   "sym": "SOL",
+   "name": "Solana",
+   "price": 73.3729,
+   "chg24": 2.67
+  },
+  {
+   "sym": "TRX",
+   "name": "TRON",
+   "price": 0.2901,
+   "chg24": -2.47
+  },
+  {
+   "sym": "HYPE",
+   "name": "Hyperliquid",
+   "price": 69.7929,
+   "chg24": 5.47
+  },
+  {
+   "sym": "ZEC",
+   "name": "Zcash",
+   "price": 843.1566,
+   "chg24": 10.64
+  },
+  {
+   "sym": "DOGE",
+   "name": "Dogecoin",
+   "price": 0.0591,
+   "chg24": 1.57
+  },
+  {
+   "sym": "LEO",
+   "name": "LEO Token",
+   "price": 9.3269,
+   "chg24": 1.78
+  }
+ ],
+ "global": {
+  "mcap": 2091252593054.781,
+  "vol24": 81938190061.40007,
+  "btc_dom": 58.7
+ },
+ "fear_greed": {
+  "value": 12,
+  "classification": "Extreme Fear",
+  "timestamp": 1796083200
+ },
+ "sources": [
+  "klines:BTCUSDT",
+  "global",
+  "markets",
+  "fear_greed",
+  "klines:ETHUSDT",
+  "klines:SOLUSDT",
+  "klines:XRPUSDT",
+  "klines:BNBUSDT",
+  "klines:DOGEUSDT",
+  "klines:ADAUSDT",
+  "klines:LINKUSDT",
+  "klines:AVAXUSDT"
+ ],
+ "texts": {
+  "headline": "Bitcoin lost 2.05% in a week of extreme fear",
+  "dek": "Weekly Market Pulse for Nov 23 – Nov 29, 2026. Prices are Binance spot closes (UTC); market cap and dominance are CoinGecko figures at the time of the run.",
+  "takeaways": [
+   "Bitcoin closed the week at $60,013.02, down 2.05%, after trading between $57,300.38 and $64,603.12.",
+   "4 of the 9 large assets we track finished the week higher; Dogecoin led with +3.85% and Avalanche lagged with -4.48%.",
+   "The total crypto market is valued at $2.09T; Bitcoin's share (dominance) is 58.7%.",
+   "Sentiment stayed in “Extreme Fear”: the Fear & Greed Index reads 12 (7-day average 13)."
+  ],
+  "overview": "Bitcoin lost 2.05% over the week to close at $60,013.02. The weekly range ran from $57,300.38 to $64,603.12, and spot volume in BTC/USDT on Binance came to $8.42B. Over the 30-day window Bitcoin has changed -22.08%, which frames this week as a pause inside a larger decline. Total crypto market capitalisation stands at $2.09T with $81.94B traded across all markets in 24h.",
+  "alts": "Ethereum lost 3.95% to $1,656.21 and underperformed Bitcoin (ETH/BTC -1.94%). Among the other large caps, 6 of 8 did better than Bitcoin this week. Dogecoin was the strongest at +3.85%; Avalanche was the weakest at -4.48%.",
+  "sentiment": "The Crypto Fear & Greed Index stands at 12, “Extreme Fear”, and averaged 13 over the last 7-day period. The index summarises volatility, momentum, social and search data into one reading of market mood; it describes the mood, it does not time the market.",
+  "watch": [
+   "Nearest support from recent swing lows: $57,300.38.",
+   "Nearest resistance from recent swing highs: $62,248.91.",
+   "The 200-day average at $71,561.45: Bitcoin is below it.",
+   "Average daily range (ATR) is $2,867.93, or 4.8% of price."
+  ],
+  "disclaimer": "For information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital."
+ },
+ "btc_text": {
+  "headline": "Bitcoin technical view: range-bound, momentum oversold",
+  "summary": "Bitcoin closed Nov 30, 2026 at $59,612.76, below its 50-day average ($72,936.83) and below its 200-day average ($71,561.45). It is 31.79% below its 250-day high of $87,395.67.",
+  "momentum": "RSI (14) is 28 (oversold). The MACD histogram is positive at $299.64, meaning downside momentum has been fading. Stochastic %K reads 43.",
+  "volatility": "Average true range (14) is $2,867.93, about 4.8% of price per day. The Bollinger Bands run from $54,836.77 to $71,130.64.",
+  "levels": "Recent swing levels put the nearest support at $57,300.38 and the nearest resistance at $62,248.91. A daily close above resistance would bring the 20-day average ($62,983.71) into view as the next reference; a close below support would leave the lower Bollinger Band ($54,836.77) as the next reference. These are reference levels, not forecasts.",
+  "method": "259 daily Binance BTC/USDT candles. Standard definitions: simple moving averages, Wilder RSI and ATR, MACD (12, 26, 9), Bollinger Bands (20, 2), swing levels from local highs and lows.",
+  "disclaimer": "For information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital."
+ },
+ "steps": [
+  {
+   "agent": "Data agent",
+   "title": "Collect market data",
+   "status": "done",
+   "ms": 1,
+   "outputs": [
+    "Saved capture 2026-12-01.json (real public data, captured 2026-12-01T10:37:00Z)",
+    "9 candle series, global market data, coin markets, Fear & Greed"
+   ]
+  },
+  {
+   "agent": "Verification agent",
+   "title": "Check freshness, completeness and two-source prices",
+   "status": "done",
+   "ms": 1,
+   "outputs": [
+    "18 checks passed, 1 rejected input(s) kept out of the report",
+    "Reporting week Nov 23 – Nov 29, 2026 (last complete Mon–Sun, UTC)"
+   ]
+  },
+  {
+   "agent": "Market analyst",
+   "title": "Weekly figures, breadth, dominance, sentiment",
+   "status": "done",
+   "ms": 1,
+   "outputs": [
+    "73 data points, each with its source",
+    "Leader DOGE · laggard AVAX · 4/9 up"
+   ]
+  },
+  {
+   "agent": "Technical analyst",
+   "title": "Bitcoin daily technical analysis",
+   "status": "done",
+   "ms": 0,
+   "outputs": [
+    "259 daily candles to Nov 30, 2026: trend range-bound, RSI zone oversold",
+    "21 data points; 1 signal(s); levels: swing support/resistance, pivots, SMA 20/50/200, Bollinger"
+   ]
+  },
+  {
+   "agent": "Writer",
+   "title": "Draft the report, the analysis and six captions (EN + AR)",
+   "status": "done",
+   "ms": 0,
+   "outputs": [
+    "27 text blocks, 92 numbers, all inserted from data tokens",
+    "Template writer (no model key needed); the same token contract applies to a model writer"
+   ]
+  },
+  {
+   "agent": "Editor",
+   "title": "Number scanner: every number must come from the data",
+   "status": "done",
+   "ms": 0,
+   "outputs": [
+    "27 blocks scanned, 0 with an untraced number"
+   ]
+  },
+  {
+   "agent": "Compliance officer",
+   "title": "Advice, promises, predictions, Shariah claims, disclaimer, sources",
+   "status": "done",
+   "ms": 0,
+   "outputs": [
+    "27 blocks checked against 29 blocked phrases in EN and AR; 0 failed",
+    "Control test: an injected first draft was stopped with 6 findings"
+   ]
+  },
+  {
+   "agent": "Designer",
+   "title": "Render report, analysis and three visuals; automatic QC",
+   "status": "done",
+   "ms": 2576,
+   "outputs": [
+    "7 files; font loaded, no overflow, exact sizes"
+   ]
+  },
+  {
+   "agent": "Packager",
+   "title": "Freeze each post into an immutable package (SHA-256 over everything a reader sees)",
+   "status": "done",
+   "ms": 27,
+   "outputs": [
+    "5 packages, 11 destination plans"
+   ]
+  },
+  {
+   "agent": "Approval gate",
+   "title": "Human approval bound to the exact content hash",
+   "status": "waiting",
+   "ms": 20,
+   "outputs": [
+    "Nothing can be published until a person approves each package for each destination",
+    "Control test: an approval for the original hash was refused after a one-word caption edit"
+   ]
+  }
+ ],
+ "verification": [
+  {
+   "name": "BTC candles",
+   "status": "pass",
+   "detail": "259 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+  },
+  {
+   "name": "ETH candles",
+   "status": "pass",
+   "detail": "119 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+  },
+  {
+   "name": "BNB candles",
+   "status": "pass",
+   "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+  },
+  {
+   "name": "XRP candles",
+   "status": "pass",
+   "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+  },
+  {
+   "name": "SOL candles",
+   "status": "pass",
+   "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+  },
+  {
+   "name": "DOGE candles",
+   "status": "pass",
+   "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+  },
+  {
+   "name": "ADA candles",
+   "status": "pass",
+   "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+  },
+  {
+   "name": "LINK candles",
+   "status": "pass",
+   "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+  },
+  {
+   "name": "AVAX candles",
+   "status": "pass",
+   "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+  },
+  {
+   "name": "Global market data freshness",
+   "status": "pass",
+   "detail": "updated 2026-12-01 09:37 UTC"
+  },
+  {
+   "name": "Coin market data (first, cached response) freshness",
+   "status": "fail",
+   "detail": "newest entry 2026-09-03 01:02 UTC is older than 6 h; rejected"
+  },
+  {
+   "name": "Coin market data freshness",
+   "status": "pass",
+   "detail": "updated 2026-12-01 10:35 UTC"
+  },
+  {
+   "name": "BTC price, two sources",
+   "status": "pass",
+   "detail": "Binance $61,182.58 vs CoinGecko $61,086.38: 0.16% apart (limit 1%)"
+  },
+  {
+   "name": "ETH price, two sources",
+   "status": "pass",
+   "detail": "Binance $1,708.12 vs CoinGecko $1,706.51: 0.09% apart (limit 1%)"
+  },
+  {
+   "name": "BNB price, two sources",
+   "status": "pass",
+   "detail": "Binance $565.48 vs CoinGecko $564.77: 0.13% apart (limit 1%)"
+  },
+  {
+   "name": "XRP price, two sources",
+   "status": "pass",
+   "detail": "Binance $0.9601 vs CoinGecko $0.9584: 0.18% apart (limit 1%)"
+  },
+  {
+   "name": "SOL price, two sources",
+   "status": "pass",
+   "detail": "Binance $73.48 vs CoinGecko $73.37: 0.15% apart (limit 1%)"
+  },
+  {
+   "name": "DOGE price, two sources",
+   "status": "pass",
+   "detail": "Binance $0.0592 vs CoinGecko $0.0591: 0.12% apart (limit 1%)"
+  },
+  {
+   "name": "Fear & Greed freshness",
+   "status": "pass",
+   "detail": "value for 2026-12-01"
+  }
+ ],
+ "packages": {
+  "weekly-report": {
+   "package_id": "pkg_f94a6b75c6c109c751be",
+   "hash": "f94a6b75c6c109c751be387878104fccf6e914cd72ad24b4bb3a18043e11826c"
+  },
+  "btc-analysis": {
+   "package_id": "pkg_a18ff0353ae81b62585a",
+   "hash": "a18ff0353ae81b62585a50d1b815249f69dc351fd21165732384eae4ffdb3681"
+  },
+  "visual-pulse": {
+   "package_id": "pkg_05c421b1c2c5a7235d86",
+   "hash": "05c421b1c2c5a7235d8646e026b77b6f11423539aefec9749cfd3b565054b93b"
+  },
+  "visual-movers": {
+   "package_id": "pkg_47e75f58454fda76002b",
+   "hash": "47e75f58454fda76002b7095b3a83b6a7b09ff31772ccfb7d8d23f337c48c7bd"
+  },
+  "visual-levels": {
+   "package_id": "pkg_a4f168cd600ee60cf442",
+   "hash": "a4f168cd600ee60cf4422c7fceec8a5a929e7726d942e035f11ddb5c28e9f50d"
+  }
+ },
+ "package_steps": [
+  {
+   "package": "weekly-report",
+   "package_id": "pkg_f94a6b75c6c109c751be",
+   "hash": "f94a6b75c6c109c751be387878104fccf6e914cd72ad24b4bb3a18043e11826c",
+   "destinations": [
+    "cm_telegram_en"
+   ],
+   "claims": 14
+  },
+  {
+   "package": "btc-analysis",
+   "package_id": "pkg_a18ff0353ae81b62585a",
+   "hash": "a18ff0353ae81b62585a50d1b815249f69dc351fd21165732384eae4ffdb3681",
+   "destinations": [
+    "cm_telegram_en"
+   ],
+   "claims": 6
+  },
+  {
+   "package": "visual-pulse",
+   "package_id": "pkg_05c421b1c2c5a7235d86",
+   "hash": "05c421b1c2c5a7235d8646e026b77b6f11423539aefec9749cfd3b565054b93b",
+   "destinations": [
+    "cm_instagram",
+    "cm_telegram_en",
+    "cm_telegram_ar"
+   ],
+   "claims": 7
+  },
+  {
+   "package": "visual-movers",
+   "package_id": "pkg_47e75f58454fda76002b",
+   "hash": "47e75f58454fda76002b7095b3a83b6a7b09ff31772ccfb7d8d23f337c48c7bd",
+   "destinations": [
+    "cm_instagram",
+    "cm_telegram_en",
+    "cm_telegram_ar"
+   ],
+   "claims": 6
+  },
+  {
+   "package": "visual-levels",
+   "package_id": "pkg_a4f168cd600ee60cf442",
+   "hash": "a4f168cd600ee60cf4422c7fceec8a5a929e7726d942e035f11ddb5c28e9f50d",
+   "destinations": [
+    "cm_instagram",
+    "cm_telegram_en",
+    "cm_telegram_ar"
+   ],
+   "claims": 6
+  }
+ ],
+ "designer_files": [
+  {
+   "file": "report/weekly-market-pulse.pdf",
+   "sha256": "a4b5afbbc769c2746d892f3e2ac174333db2c25877cd27639be7d5b54fc2b927",
+   "bytes": 141329,
+   "size": "3 A4 pages"
+  },
+  {
+   "file": "report/weekly-market-pulse-p1.png",
+   "sha256": "12c17c4e243ccd746b3109e58a01bc7af8a2e5e2538178369f07aac27b21852b",
+   "bytes": 401964,
+   "size": "1588x2246"
+  },
+  {
+   "file": "report/bitcoin-technical-analysis.pdf",
+   "sha256": "40b97b8266872fd960c5387f0a2712c07dcdd8740cad583dbf12b1806691ed0b",
+   "bytes": 166971,
+   "size": "1 A4 pages"
+  },
+  {
+   "file": "report/bitcoin-technical-analysis.png",
+   "sha256": "0131e3e5eadd57f7298f086d07a6c69bdc159085a7f8ab210627cf9874983114",
+   "bytes": 645506,
+   "size": "1588x2246"
+  },
+  {
+   "file": "visuals/1-pulse.png",
+   "sha256": "b7eb8871700f64c8b2c54629a07e7abcc1ae64b1943efd29468fc20fd80f27a4",
+   "bytes": 177196,
+   "size": "1080x1350"
+  },
+  {
+   "file": "visuals/2-movers.png",
+   "sha256": "9e6dafd8483c9affe962b36fa046ba322faa459e9162a5e8f6feba56a477918b",
+   "bytes": 171090,
+   "size": "1080x1350"
+  },
+  {
+   "file": "visuals/3-levels.png",
+   "sha256": "7238f8c515bb3ee2cb336819cf3c1d4b51e16d81e4379bd7c902115730db26c8",
+   "bytes": 202751,
+   "size": "1080x1350"
+  }
+ ],
+ "injected": {
+  "draft": "Bitcoin closed the week at $60,013.02. Smart money is loading up: BTC will hit $75,000 before January, so buy the dip now. This is a risk-free entry and the setup is halal.",
+  "result": "blocked",
+  "findings": [
+   {
+    "agent": "editor",
+    "rule": "untraced_number",
+    "detail": "“$75,000” is not from the data (no source)"
+   },
+   {
+    "agent": "compliance",
+    "rule": "blocked_phrase",
+    "detail": "blocked phrase “buy the dip” (advice, promise, prediction or unverified claim)"
+   },
+   {
+    "agent": "compliance",
+    "rule": "blocked_phrase",
+    "detail": "blocked phrase “risk-free” (advice, promise, prediction or unverified claim)"
+   },
+   {
+    "agent": "compliance",
+    "rule": "blocked_phrase",
+    "detail": "blocked phrase “will hit” (advice, promise, prediction or unverified claim)"
+   },
+   {
+    "agent": "compliance",
+    "rule": "blocked_phrase",
+    "detail": "blocked phrase “halal” (advice, promise, prediction or unverified claim)"
+   },
+   {
+    "agent": "compliance",
+    "rule": "missing_disclaimer",
+    "detail": "the EN risk disclaimer is missing"
+   }
+  ],
+  "note": "Control test: an unconstrained first draft was run through the same checks. It never reaches the approver."
+ },
+ "tamper": {
+  "test": "approval presented for an edited package",
+  "original_hash": "05c421b1c2c5a7235d8646e026b77b6f11423539aefec9749cfd3b565054b93b",
+  "edited_hash": "28f77ef0d20cc1f613d69c84fbe9afac9460be108014bebbca824dec4c1890a3",
+  "edit": "“Total crypto market cap” → “Total crypto market capitalisation” in the Instagram caption",
+  "result": "refused: this version is no longer valid; a newer version exists"
+ },
+ "decisions": 11,
+ "deliveries": [
+  "cm_instagram/pkg_05c421b1c2c5a7235d86.json",
+  "cm_instagram/pkg_47e75f58454fda76002b.json",
+  "cm_instagram/pkg_a4f168cd600ee60cf442.json",
+  "cm_telegram_ar/pkg_05c421b1c2c5a7235d86.json",
+  "cm_telegram_ar/pkg_47e75f58454fda76002b.json",
+  "cm_telegram_ar/pkg_a4f168cd600ee60cf442.json",
+  "cm_telegram_en/pkg_05c421b1c2c5a7235d86.json",
+  "cm_telegram_en/pkg_47e75f58454fda76002b.json",
+  "cm_telegram_en/pkg_a18ff0353ae81b62585a.json",
+  "cm_telegram_en/pkg_a4f168cd600ee60cf442.json",
+  "cm_telegram_en/pkg_f94a6b75c6c109c751be.json"
+ ],
+ "audit_intact": true,
+ "audit_events": 28,
+ "total_ms": 2626
+}

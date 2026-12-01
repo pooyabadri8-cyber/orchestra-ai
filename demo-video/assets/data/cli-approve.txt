@@ -1,0 +1,24 @@
+weekly-report → cm_telegram_en: approved
+btc-analysis → cm_telegram_en: approved
+visual-pulse → cm_instagram: approved
+visual-pulse → cm_telegram_en: approved
+visual-pulse → cm_telegram_ar: approved
+visual-movers → cm_instagram: approved
+visual-movers → cm_telegram_en: approved
+visual-movers → cm_telegram_ar: approved
+visual-levels → cm_instagram: approved
+visual-levels → cm_telegram_en: approved
+visual-levels → cm_telegram_ar: approved
+crypto_weekly_report → cm_telegram_en: written to outbox (dry run)
+crypto_btc_analysis → cm_telegram_en: written to outbox (dry run)
+crypto_social_visual → cm_instagram: written to outbox (dry run)
+crypto_social_visual → cm_telegram_en: written to outbox (dry run)
+crypto_social_visual → cm_telegram_ar: written to outbox (dry run)
+crypto_social_visual → cm_instagram: written to outbox (dry run)
+crypto_social_visual → cm_telegram_en: written to outbox (dry run)
+crypto_social_visual → cm_telegram_ar: written to outbox (dry run)
+crypto_social_visual → cm_instagram: written to outbox (dry run)
+crypto_social_visual → cm_telegram_en: written to outbox (dry run)
+crypto_social_visual → cm_telegram_ar: written to outbox (dry run)
+
+Open <run>/index.html

@@ -1,0 +1,24 @@
+HARMOVIA AI — CoinMENA product demo
+English narration · 75 seconds · 1920x1080 · 30 fps
+Voice: Kokoro-82M (open-weight, Apache-2.0), voice 'af_heart', speed 0.94, generated locally.
+Timestamps are the measured start and end of each line in the final mix.
+
+[00:01 – 00:04]  SCENE 01 THE HOOK  (scene 00:00-00:07)
+What if your market intelligence operation could run itself?
+
+[00:07 – 00:17]  SCENE 02 INTELLIGENT MONITORING  (scene 00:07-00:17)
+HARMOVIA collects market data from multiple sources, and validates every input: freshness, completeness, and prices cross-checked between sources.
+
+[00:18 – 00:29]  SCENE 03 MULTI-AGENT INTELLIGENCE  (scene 00:17-00:30)
+Specialized agents, from analysts and a writer to an editor, compliance and a designer, work as one coordinated team, turning raw data into structured financial intelligence.
+
+[00:31 – 00:43]  SCENE 04 FROM DATA TO DELIVERABLES  (scene 00:30-00:45)
+From market reports and technical analysis to branded visuals and ready-to-publish captions in English and Arabic, HARMOVIA handles the production workflow automatically, with every number traced to its source.
+
+[00:45 – 00:58]  SCENE 05 FROM CREATION TO PUBLICATION  (scene 00:45-01:02)
+And it doesn't stop at content creation. Every output is checked, sealed, and queued for its channels. One human approval, bound to the exact content, releases it, and the publisher delivers it automatically.
+
+[01:03 – 01:11]  SCENE 06 THE BUSINESS OPPORTUNITY  (scene 01:02-01:15)
+Give your team more time to focus on what matters. Let HARMOVIA handle the work. Experience thirty days of autonomous operations.
+
+136 words · 59.4 s of speech

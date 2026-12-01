@@ -1,0 +1,43 @@
+{
+ "_note": "Single source of truth for the narration. start = seconds on the video timeline. Edit text, run `npm run audio`, then re-render.",
+ "voice": "af_heart",
+ "speed": 0.94,
+ "lines": [
+  {
+   "id": "s1",
+   "scene": "01 The hook",
+   "start": 1.4,
+   "text": "What if your market intelligence operation could run itself?"
+  },
+  {
+   "id": "s2",
+   "scene": "02 Intelligent monitoring",
+   "start": 7.6,
+   "text": "HARMOVIA collects market data from multiple sources, and validates every input: freshness, completeness, and prices cross-checked between sources."
+  },
+  {
+   "id": "s3",
+   "scene": "03 Multi-agent intelligence",
+   "start": 18.0,
+   "text": "Specialized agents, from analysts and a writer to an editor, compliance and a designer, work as one coordinated team, turning raw data into structured financial intelligence."
+  },
+  {
+   "id": "s4",
+   "scene": "04 From data to deliverables",
+   "start": 31.0,
+   "text": "From market reports and technical analysis to branded visuals and ready-to-publish captions in English and Arabic, HARMOVIA handles the production workflow automatically, with every number traced to its source."
+  },
+  {
+   "id": "s5",
+   "scene": "05 From creation to publication",
+   "start": 45.6,
+   "text": "And it doesn't stop at content creation. Every output is checked, sealed, and queued for its channels. One human approval, bound to the exact content, releases it, and the publisher delivers it automatically."
+  },
+  {
+   "id": "s6",
+   "scene": "06 The business opportunity",
+   "start": 63.0,
+   "text": "Give your team more time to focus on what matters. Let HARMOVIA handle the work. Experience thirty days of autonomous operations."
+  }
+ ]
+}
