@@ -25,6 +25,8 @@ LABELS = {
     "index.total.change_pct": "درصد تغییر شاخص کل",
     "retail.trade_value": "ارزش معاملات خرد",
     "retail.real_money_net": "خالص ورود (+) یا خروج (−) پول حقیقی در معاملات خرد",
+    "stocks.trade_value": "ارزش معاملات سهام بورس و فرابورس",
+    "stocks.real_money_net": "خالص ورود (+) یا خروج (−) پول حقیقی به سهام بورس و فرابورس",
     "real_money_net.group.top_in": "ورود پول حقیقی به گروه",
     "real_money_net.group.top_out": "خروج پول حقیقی از گروه",
 }
@@ -34,6 +36,8 @@ FORMATS = {
     "index.total.change_pct": ("pct", "abs_pct", "signed_pct"),
     "retail.trade_value": ("money",),
     "retail.real_money_net": ("abs_money",),
+    "stocks.trade_value": ("money",),
+    "stocks.real_money_net": ("abs_money",),
     "real_money_net.group.top_in": ("abs_money", "name"),
     "real_money_net.group.top_out": ("abs_money", "name"),
 }
@@ -59,6 +63,10 @@ class InsufficientData(Exception):
 
 INDEX_METRICS = ("index.total.value", "index.total.change", "index.total.change_pct")
 RETAIL_METRICS = ("retail.trade_value", "retail.real_money_net")
+FLOW_METRICS = ("stocks.trade_value", "stocks.real_money_net")  # TSE (official): used instead of the page's when read
+GROUP_METRICS = ("real_money_net.group.top_in", "real_money_net.group.top_out")
+TRADE_VALUE = ("stocks.trade_value", "retail.trade_value")
+NET_FLOW = ("stocks.real_money_net", "retail.real_money_net")
 
 
 def _rows(session: Session, snapshot_id: str | None) -> dict[str, list[DataPointRow]]:
@@ -70,10 +78,13 @@ def _rows(session: Session, snapshot_id: str | None) -> dict[str, list[DataPoint
 
 
 def analyze_market_close(session: Session, snapshot_id: str | None, brand: Brand, run_date: date | None = None, *,
-                         official_snapshot_id: str | None = None) -> AnalysisReport:
+                         official_snapshot_id: str | None = None, flow_snapshot_id: str | None = None) -> AnalysisReport:
     """`snapshot_id`: the market page (bourse-trader), or None when it could not be read. `official_snapshot_id`: TSE's
-    market overview, which confirms the trading day and gives the index (see agents/freshness.py)."""
+    market overview, which confirms the trading day and gives the index (see agents/freshness.py). `flow_snapshot_id`:
+    TSE's individual money flow into stocks (data/sources/tse_live.py); used instead of the page's money figures, but
+    only on a trading day TSE confirmed (the flow itself carries no date)."""
     page = _rows(session, snapshot_id)
+    flow = _rows(session, flow_snapshot_id)
     tse = _rows(session, official_snapshot_id)
     flat = lambda rows: {m: rs[0].value for m, rs in rows.items() if rs[0].subject is None}  # noqa: E731
     plan = plan_market_data(run_date or date.today(), flat(tse) if official_snapshot_id else None,
@@ -97,10 +108,12 @@ def analyze_market_close(session: Session, snapshot_id: str | None, brand: Brand
     excluded: list[str] = []
     for metric in INDEX_METRICS:
         chosen += index_rows.get(metric, [])[:1]
-    by_metric = page if use_page else {}
-    for metric in RETAIL_METRICS:
+    use_flow = plan.confirmed and "stocks.real_money_net" in flow and (flow.get("stocks.trade_value") or [None])[0] is not None \
+        and flow["stocks.trade_value"][0].value > 0
+    by_metric = flow if use_flow else page if use_page else {}
+    for metric in (FLOW_METRICS if use_flow else RETAIL_METRICS):
         chosen += by_metric.get(metric, [])[:1]
-    for metric in ("real_money_net.group.top_in", "real_money_net.group.top_out"):
+    for metric in GROUP_METRICS:
         kept = 0
         for r in sorted(by_metric.get(metric, []), key=lambda x: x.rank or 0):
             if brand.excluded(r.subject or ""):
@@ -132,6 +145,11 @@ def _facts(points: list[BoundPoint]) -> list[str]:
     if flow is not None:
         facts.append("در معاملات خرد، پول حقیقی وارد بازار شد." if flow.value > 0
                      else "در معاملات خرد، پول حقیقی از بازار خارج شد." if flow.value < 0 else "ورود و خروج پول حقیقی خرد برابر بود.")
+    stocks = pick.get("stocks.real_money_net")
+    if stocks is not None:
+        facts.append("در سهام بورس و فرابورس، پول حقیقی وارد شد (خرید حقیقی‌ها بیشتر از فروششان بود)." if stocks.value > 0
+                     else "در سهام بورس و فرابورس، پول حقیقی خارج شد (فروش حقیقی‌ها بیشتر از خریدشان بود)." if stocks.value < 0
+                     else "در سهام بورس و فرابورس، خرید و فروش حقیقی‌ها برابر بود.")
     ins = [p for p in points if p.metric == "real_money_net.group.top_in"]
     outs = [p for p in points if p.metric == "real_money_net.group.top_out"]
     if ins:

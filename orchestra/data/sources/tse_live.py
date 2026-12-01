@@ -8,6 +8,15 @@ Two public answers, checked against real captures (2026-11-17):
         "marketActivityDEven": 20261117, ...}}
         -> the Farabourse index (آیفکس) and the trading day the figures belong to.
 The site writes Arabic ي and ك and puts the industry code before or after the name; names are cleaned here.
+
+Individual (حقیقی) money flow, checked against a real capture (2026-12-01, against bourse-trader at the same minute):
+    /api/ClientType/GetClientTypeAll   for every instrument: buy_I_Volume, sell_I_Volume (individuals), buy_N_Volume,
+        sell_N_Volume (legal entities); volumes only, for every kind of instrument.
+    /api/ClosingPrice/GetMarketWatch   for every instrument: pcl (closing price, rial), qtc (traded value, rial),
+        yVal (kind: 300 Bourse stock, 303 Farabourse stock, 309 base market, 313 SME market, 400/403 rights;
+        305 funds, 306 and up bonds and derivatives), csv (industry code).
+    The net flow of a stock = (individual buys − individual sells) × closing price. Only stocks and rights are counted
+    (funds and bonds are not stocks, and Pouyan never writes about funds); industries are named from GetIndexB1LastAll.
 """
 from __future__ import annotations
 
@@ -32,6 +41,10 @@ NAME_FIXES = {
     "محصولات کامپیوتری الکترونیکی": "محصولات کامپیوتری",
     "کانه فلزی": "کانه‌های فلزی",
     "رادیویی": "رادیویی و تلویزیونی",
+    "بانکها": "بانک‌ها",
+    "فراورده نفتی": "فراورده‌های نفتی",
+    "غذایی بجز قند": "غذایی به‌جز قند",
+    "ماشین آلات": "ماشین‌آلات",
 }
 
 
@@ -163,3 +176,83 @@ class TseFarabourseSource:
                         f"{o.get('indexChange')} / {prev}"),
             ParsedPoint("market.trading_day", float(day), "date", 0, str(day)),
         ])
+
+
+STOCK_KINDS = {300, 303, 309, 313, 400, 403}  # stocks of the Bourse, Farabourse, base and SME markets, and their rights
+MIN_STOCKS = 200  # fewer stocks with both figures means an incomplete answer
+MAX_GROUPS = 10
+
+
+def _code(text: str) -> str | None:
+    m = re.search(r"(\d{2})", fa_text(text))
+    return m.group(1) if m else None
+
+
+class TseMoneyFlowSource:
+    """Net individual money flow into stocks of the Bourse and Farabourse today, in total and by industry."""
+    source_id = "tse_money_flow"
+    parser_version = "tse_money_flow@1"
+
+    def __init__(self, cdn_base: str = DEFAULT_CDN):
+        base = cdn_base.rstrip("/")
+        self.urls = {
+            "client_type": f"{base}/api/ClientType/GetClientTypeAll",
+            "market_watch": f"{base}/api/ClosingPrice/GetMarketWatch?market=0&industrySectorCode=0&paperTypes%5B0%5D=1"
+                            "&paperTypes%5B1%5D=2&showTraded=false&withBestLimits=false&hEven=0&RefID=0",
+            "indices": f"{base}/api/Index/GetIndexB1LastAll/All/1",
+        }
+        self.url = self.urls["client_type"]
+
+    def parse(self, raw: bytes) -> ParseResult:
+        try:
+            parts = json.loads(raw.decode("utf-8", errors="replace"))
+            answers = {k: json.loads(parts[k]) for k in ("client_type", "market_watch", "indices")}
+        except (ValueError, KeyError, TypeError) as e:
+            raise ParseError("پاسخ‌های TSE برای پول حقیقی کامل نیست") from e
+        flows = _load(json.dumps(answers["client_type"]).encode(), "clientTypeAllDto")
+        watch = _load(json.dumps(answers["market_watch"]).encode(), "marketwatch")
+        indices = answers["indices"].get("indexB1") if isinstance(answers["indices"], dict) else None
+        if not isinstance(flows, list) or not isinstance(watch, list):
+            raise ParseError("TSE: فهرست نمادها خالی است")
+        names: dict[str, str] = {}
+        for row in indices or []:
+            if isinstance(row, dict):
+                code, name = _code(row.get("lVal30", "")), sector_name(row.get("lVal30", ""))
+                if code and name:
+                    names.setdefault(code, name)
+        by_code = {str(f.get("insCode")): f for f in flows if isinstance(f, dict)}
+        total = value = 0.0
+        stocks = 0
+        groups: dict[str, float] = {}
+        unnamed = 0.0
+        for row in watch:
+            if not isinstance(row, dict) or row.get("yVal") not in STOCK_KINDS:
+                continue
+            value += max(float(row.get("qtc") or 0), 0.0) / 10  # rial -> toman
+            f = by_code.get(str(row.get("insCode")))
+            price = float(row.get("pcl") or 0)
+            if f is None or price <= 0:
+                continue
+            net = (float(f.get("buy_I_Volume") or 0) - float(f.get("sell_I_Volume") or 0)) * price / 10
+            stocks += 1
+            total += net
+            name = names.get(str(row.get("csv") or "").strip())
+            if name is None:
+                unnamed += net
+            else:
+                groups[name] = groups.get(name, 0.0) + net
+        if stocks < MIN_STOCKS or value <= 0:
+            raise ParseError(f"TSE: فقط {stocks} سهم با قیمت و جریان پول خوانده شد")
+        how = f"Σ (خرید − فروش حقیقی) × قیمت پایانی؛ {stocks} سهم و حق تقدم"
+        points = [ParsedPoint("stocks.trade_value", value, "IRT", 0, f"Σ ارزش معاملات {stocks} سهم و حق تقدم"),
+                  ParsedPoint("stocks.real_money_net", total, "IRT", 0, how)]
+        ins = sorted(((n, v) for n, v in groups.items() if v > 0), key=lambda x: -x[1])[:MAX_GROUPS]
+        outs = sorted(((n, v) for n, v in groups.items() if v < 0), key=lambda x: x[1])[:MAX_GROUPS]
+        for metric, rows in (("real_money_net.group.top_in", ins), ("real_money_net.group.top_out", outs)):
+            for rank, (name, v) in enumerate(rows, 1):
+                points.append(ParsedPoint(metric, v, "IRT", 0, f"Σ صنعت «{name}»", subject=name, rank=rank))
+        warnings = []
+        if abs(unnamed) > 0.1 * sum(abs(v) for v in groups.values()):
+            warnings.append(f"TSE: پول حقیقی صنعت‌های بی‌نام در فهرست گروه‌ها نیامد ({unnamed / 1e9:,.0f} میلیارد تومان)")
+        return ParseResult(points=points, warnings=warnings)
+

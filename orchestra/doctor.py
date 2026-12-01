@@ -205,7 +205,8 @@ class Doctor:
             return
         for sid, src in self.rtm.sources.items():
             try:
-                parsed = src.parse(await self.rtm.fetcher(src.url))
+                from .data.acquisition import fetch_raw
+                parsed = src.parse(await fetch_raw(src, self.rtm.fetcher))
                 self.add("منبع‌های داده", sid, OK if parsed.points else WARN, f"{len(parsed.points)} عدد خوانده شد"
                          + (f"؛ {parsed.warnings[0]}" if parsed.warnings else ""))
             except Exception as e:  # noqa: BLE001

@@ -79,3 +79,39 @@ def test_bourse_overview_real_answer():
     assert got["index.total.value"] == 8673676.85 and got["index.total.change"] == 82177.96
     assert round(got["index.total.change_pct"], 2) == 0.96 and got["market.trading_day"] == 20261125
     assert got["market.closed"] == 1
+
+
+# ------------------------------------------------------------------ individual money flow (real capture, 2026-12-01 12:28)
+
+def money_flow_raw(**replace) -> bytes:
+    """The three answers as the source keeps them: one JSON record of name -> text."""
+    import gzip
+    files = {"client_type": "clienttype_all", "market_watch": "market_watch", "indices": "index_b1"}
+    texts = {k: gzip.decompress((FX / f"tse_{f}_real.json.gz").read_bytes()).decode() for k, f in files.items()}
+    texts.update(replace)
+    return json.dumps(texts, ensure_ascii=False).encode()
+
+
+def test_real_money_flow_matches_the_market_page_of_the_same_minute():
+    from orchestra.data.sources.tse_live import TseMoneyFlowSource
+    res = TseMoneyFlowSource().parse(money_flow_raw())
+    by = {(p.metric, p.subject): p.value for p in res.points}
+    assert by[("stocks.real_money_net", None)] / 1e9 == pytest.approx(-154.1, abs=0.1)  # toman: stocks and rights only
+    assert by[("stocks.trade_value", None)] / 1e12 == pytest.approx(46.66, abs=0.01)
+    # bourse-trader, read in the same run (captures/20261201-1228): خودرو 301.1، شیمیایی −570.9، فلزات −194.9 (میلیارد)
+    assert by[("real_money_net.group.top_in", "خودرو")] / 1e9 == pytest.approx(301.1, rel=0.01)
+    assert by[("real_money_net.group.top_out", "شیمیایی")] / 1e9 == pytest.approx(-570.9, rel=0.01)
+    assert by[("real_money_net.group.top_out", "فلزات اساسی")] / 1e9 == pytest.approx(-194.9, rel=0.03)
+    ins = [p for p in res.points if p.metric == "real_money_net.group.top_in"]
+    assert [p.rank for p in ins] == list(range(1, 11)) and ins[0].subject == "خودرو"
+    assert ("real_money_net.group.top_in", "بانک‌ها") in by and ("real_money_net.group.top_out", "فراورده‌های نفتی") in by
+    assert not any("صندوق" in (p.subject or "") for p in res.points) and res.warnings == []
+
+
+def test_one_answer_missing_or_changed_is_reported():
+    from orchestra.data.sources.tse_live import TseMoneyFlowSource
+    src = TseMoneyFlowSource()
+    for raw in (b"{}", money_flow_raw(market_watch="<html>502</html>"), money_flow_raw(client_type='{"clientTypeAllDto": []}')):
+        with pytest.raises(ParseError):
+            src.parse(raw)
+    assert set(src.urls) == {"client_type", "market_watch", "indices"} and "GetMarketWatch" in src.urls["market_watch"]

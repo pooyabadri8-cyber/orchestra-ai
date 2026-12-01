@@ -59,8 +59,19 @@ class Acquired:
     warnings: list[str]
 
 
+async def fetch_raw(source: Source, fetch: Fetcher) -> bytes:
+    """The source's answer. A source read from several answers (`urls`) gets them together, as one record (JSON of
+    name -> text), exactly as received."""
+    urls = getattr(source, "urls", None)
+    if not urls:
+        return await fetch(source.url)
+    import json
+    return json.dumps({name: (await fetch(url)).decode("utf-8", errors="replace") for name, url in urls.items()},
+                      ensure_ascii=False).encode("utf-8")
+
+
 async def acquire(session: Session, assets: AssetStore, source: Source, fetch: Fetcher, now: datetime) -> Acquired:
-    raw = await fetch(source.url)
+    raw = await fetch_raw(source, fetch)
     raw_sha = assets.put(raw)
     try:
         parsed = source.parse(raw)

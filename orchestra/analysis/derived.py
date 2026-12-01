@@ -125,5 +125,6 @@ def flow_intensity(session: Session, trade_value: BoundPoint, net_flow: BoundPoi
         return None
     return store_derived(
         session, metric="market.flow_intensity_pct", subject=None, value=net_flow.value / trade_value.value * 100,
-        spec=Spec("شدت ورود یا خروج پول حقیقی (نسبت به ارزش معاملات خرد)", "percent", 1, ("abs_pct",)),
-        formula="market@1:retail.real_money_net / retail.trade_value × 100", inputs=[trade_value.point_id, net_flow.point_id], as_of=as_of)
+        spec=Spec("شدت ورود یا خروج پول حقیقی (نسبت به ارزش " + ("معاملات سهام" if trade_value.metric.startswith("stocks.")
+                  else "معاملات خرد") + ")", "percent", 1, ("abs_pct",)),
+        formula=f"market@1:{net_flow.metric} / {trade_value.metric} × 100", inputs=[trade_value.point_id, net_flow.point_id], as_of=as_of)

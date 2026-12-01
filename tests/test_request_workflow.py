@@ -552,3 +552,23 @@ def test_a_telegram_album_without_instagram_still_gets_its_slides(engine):
         content = json.loads(s.get(PackageRow, run.package_id).content_json)
     steps = {d["destination_id"]: d["delivery_plan"][0] for d in content["destinations"]}
     assert steps["tg_test"]["mode"] == "text" and steps["tg_slides"]["mode"] == "album" and len(steps["tg_slides"]["asset_ids"]) >= 2
+
+
+def test_the_daily_report_takes_individual_money_flow_from_tse(engine):
+    import wf_support
+    draft = {**DRAFT, "post": {**DRAFT["post"], "paragraphs": [
+        "شاخص کل با رشد {{P3|abs_pct}} به {{P1|int}} واحد رسید.", "شاخص کل امروز در {{D1|name}} رشد کرد."]}}
+    plan = {**PLAN, "params": {"platforms": ["telegram", "bale"]}}
+    wf_support.FLOW = True
+    try:
+        rtm, prov, _ = runtime(engine, [plan, draft, CLEAN, CLEAN])
+    finally:
+        wf_support.FLOW = False
+    rid, handle = start()
+    assert wait_for_status(rtm.sessions, rid, {"awaiting_approval", "failed", "blocked", "skipped"}, timeout=90) == "awaiting_approval"
+    writer = prov.calls[1]
+    assert "پول حقیقی به سهام بورس و فرابورس" in writer and "معاملات خرد" not in writer and "خودرو" in writer
+    with rtm.sessions() as s:
+        snap = s.execute(select(DataSnapshot).where(DataSnapshot.source_id == "tse_money_flow")).scalars().one()
+        run = s.get(Run, rid)
+    assert snap.parser == "tse_money_flow@1" and not any(f["rule_id"] == "DATA-FLOW" for f in run.findings or [])

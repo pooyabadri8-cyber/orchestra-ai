@@ -21,7 +21,7 @@ from ..content.numbers import BoundPoint
 from ..data.imports import load_bars, load_snapshot_bytes, parse_statements_yaml
 from ..brand import Brand
 from ..visual.charts import ChartSpec, groups_flow_chart, price_trend_chart
-from .analysis import AnalysisReport, analyze_market_close
+from .analysis import NET_FLOW, TRADE_VALUE, AnalysisReport, analyze_market_close
 
 import re
 
@@ -39,21 +39,24 @@ class Part:
 
 
 def market_part(session: Session, *, snapshot_id: str | None, brand: Brand, run_date: date, now: datetime,
-                official_snapshot_id: str | None = None) -> tuple[Part, tuple[str, ...]]:
+                official_snapshot_id: str | None = None, flow_snapshot_id: str | None = None) -> tuple[Part, tuple[str, ...]]:
     """The market analyst: index, retail value, real-money flow and its intensity, leading groups. Returns the part
     and the subjects excluded by the org's forbidden topics. `official_snapshot_id`: TSE's overview, which confirms
     the trading day (agents/freshness.py); the part's notes say what was left out and why."""
-    rep = analyze_market_close(session, snapshot_id, brand, run_date, official_snapshot_id=official_snapshot_id)
+    rep = analyze_market_close(session, snapshot_id, brand, run_date, official_snapshot_id=official_snapshot_id,
+                               flow_snapshot_id=flow_snapshot_id)
     points = list(rep.points)
     facts = list(rep.facts)
     by = {p.metric: p for p in points if p.subject is None}
-    trade, net = by.get("retail.trade_value"), by.get("retail.real_money_net")
+    trade = next((by[m] for m in TRADE_VALUE if m in by), None)
+    net = next((by[m] for m in NET_FLOW if m in by), None)
     if trade is not None and net is not None:
         fi = flow_intensity(session, trade, net, now)
         if fi is not None:
             points.insert(points.index(net) + 1, fi)
             strength = "قابل توجه" if abs(fi.value) >= STRONG_FLOW_PCT else "محدود"
-            facts.append(f"شدت جابه‌جایی پول حقیقی نسبت به ارزش معاملات خرد {strength} است.")
+            of = "معاملات سهام" if trade.metric.startswith("stocks.") else "معاملات خرد"
+            facts.append(f"شدت جابه‌جایی پول حقیقی نسبت به ارزش {of} {strength} است.")
     charts = [c for c in [groups_flow_chart(points)] if c]
     return Part(title="بازار", points=points, facts=facts, charts=charts, notes=list(rep.notes)), rep.excluded
 

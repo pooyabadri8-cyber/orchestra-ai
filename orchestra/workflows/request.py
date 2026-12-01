@@ -71,6 +71,7 @@ AUTO_INDICES_TEMPLATES = ("market_report",)  # ... and the other indices and the
 INDICES_SOURCES = ("tse_indices", "tse_farabourse")
 OFFICIAL_SOURCE = "tse_bourse"  # TSE's overview: confirms the trading day and gives the index (agents/freshness.py)
 OFFICIAL_TEMPLATES = ("market_report",)
+FLOW_SOURCE = "tse_money_flow"  # individual money flow into stocks, from TSE (used instead of the page's when read)
 STALE_HISTORY_DAYS = 6
 MAX_REVISIONS = 3  # how many times the owner may send one piece of content back
 OWNER_NOTE_MAX = 500
@@ -180,13 +181,15 @@ def _part(d: dict) -> Part:
 
 
 @DBOS.step()
-def s_market(org_id: str, snapshot_id: str | None, day_iso: str, official_snapshot_id: str | None = None) -> dict:
+def s_market(org_id: str, snapshot_id: str | None, day_iso: str, official_snapshot_id: str | None = None,
+             flow_snapshot_id: str | None = None) -> dict:
     r = rt()
     brand = load_brand(org_id, r.brand_root)
     try:
         with r.sessions.begin() as s:
             part, excluded = market_part(s, snapshot_id=snapshot_id or None, brand=brand, run_date=date.fromisoformat(day_iso),
-                                         now=r.clock(), official_snapshot_id=official_snapshot_id)
+                                         now=r.clock(), official_snapshot_id=official_snapshot_id,
+                                         flow_snapshot_id=flow_snapshot_id)
     except InsufficientData as e:
         return {"skip": str(e)}
     return {"part": _part_json(part), "excluded": list(excluded), "notes": list(part.notes)}
@@ -638,6 +641,7 @@ async def _handle_request(org_id: str, request: str, day_iso: str, destinations:
     data_notes: list[dict] = []  # told to the owner with the content (not written into it)
     snapshot_id = ""
     official_id: str | None = None
+    flow_id: str | None = None
     if plan.has("acquire"):
         if plan.template_id in OFFICIAL_TEMPLATES:  # TSE first: it says whether today is a trading day at all
             try:
@@ -645,6 +649,14 @@ async def _handle_request(org_id: str, request: str, day_iso: str, destinations:
             except Exception as e:  # noqa: BLE001  TSE unreachable after the retries
                 official = {"error": f"TSE در دسترس نبود ({type(e).__name__})"}
             official_id = official.get("snapshot_id")
+            if official_id is not None:
+                try:
+                    flow = await s_acquire_extra(FLOW_SOURCE)
+                except Exception as e:  # noqa: BLE001  TSE unreachable after the retries: the page's figures are used
+                    flow = {"error": f"TSE در دسترس نبود ({type(e).__name__})"}
+                flow_id = flow.get("snapshot_id")
+                if flow_id is None and FLOW_SOURCE in rt().sources:
+                    data_notes.append(_note("DATA-FLOW", f"پول حقیقی از TSE خوانده نشد: {flow['error'][:200]}"))
         try:
             got = await s_acquire(run_id, source_id)
         except Exception as e:  # noqa: BLE001  the market page unreachable after the retries
@@ -655,7 +667,7 @@ async def _handle_request(org_id: str, request: str, day_iso: str, destinations:
         else:
             snapshot_id = got["snapshot_id"]
     if plan.has("market"):
-        m = s_market(org_id, snapshot_id, day, official_id)
+        m = s_market(org_id, snapshot_id, day, official_id, flow_id)
         if "skip" in m:
             return s_finish(run_id, "skipped", detail={"reason": m["skip"]})
         parts.append(m["part"])

@@ -71,16 +71,18 @@ def market_layout(points: tuple[BoundPoint, ...], chart_ids: set[str], *, cover:
                      hint="حرکت شاخص کل" + (" و شاخص‌های هم‌وزن و فرابورس" if others else "") + " امروز و اندازهٔ آن"))
 
     stats = []
-    if "retail.trade_value" in first:
-        stats.append(SlotStat("ارزش معاملات خرد", _tok(first["retail.trade_value"], "money")))
-    net = first.get("retail.real_money_net")
+    official = "stocks.real_money_net" in first  # TSE: stocks of the Bourse and Farabourse; else the page's retail figures
+    trade = first.get("stocks.trade_value" if official else "retail.trade_value")
+    if trade is not None:
+        stats.append(SlotStat("ارزش معاملات سهام" if official else "ارزش معاملات خرد", _tok(trade, "money")))
+    net = first.get("stocks.real_money_net" if official else "retail.real_money_net")
     if net is not None:
         stats.append(SlotStat("خروج پول حقیقی" if net.value < 0 else "ورود پول حقیقی", _tok(net, "abs_money")))
     if "market.flow_intensity_pct" in first:
         stats.append(SlotStat("شدت جابه‌جایی", _tok(first["market.flow_intensity_pct"], "abs_pct")))
     if stats:
-        plan.append(Slot("", "پول حقیقی و معاملات خرد", tuple(stats), sentences=2,
-                         hint="جهت و شدت جریان پول حقیقی و ارزش معاملات خرد"))
+        plan.append(Slot("", "پول حقیقی در سهام" if official else "پول حقیقی و معاملات خرد", tuple(stats), sentences=2,
+                         hint="جهت و شدت جریان پول حقیقی و ارزش معاملات " + ("سهام" if official else "خرد")))
 
     top_in = groups.get("real_money_net.group.top_in", [])[:1]
     top_out = groups.get("real_money_net.group.top_out", [])[:1]

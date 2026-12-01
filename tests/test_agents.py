@@ -296,3 +296,41 @@ def test_without_tse_the_page_is_used_with_a_warning(sessions, assets, clock):
     page_id, _ = _acquire_both(sessions, assets, clock, None)
     part, _ = _market(sessions, page_id, None, clock)
     assert "retail.trade_value" in {p.metric for p in part.points} and any("تأیید نشد" in n for n in part.notes)
+
+
+def _with_flow(sessions, assets, clock, tse_raw):
+    from orchestra.data.sources.tse_live import TseMoneyFlowSource
+    from test_tse_live import money_flow_raw
+    flow_raw = money_flow_raw()
+    page_id, tse_id = _acquire_both(sessions, assets, clock, tse_raw)
+
+    async def fetch(url):
+        return json.loads(flow_raw)[next(k for k, u in TseMoneyFlowSource().urls.items() if u == url)].encode()
+    with sessions.begin() as s:
+        flow_id = asyncio.run(acquire(s, assets, TseMoneyFlowSource(), fetch, clock())).snapshot_id
+    return page_id, tse_id, flow_id
+
+
+def test_money_flow_comes_from_tse_on_a_confirmed_day(sessions, assets, clock):
+    from test_tse_live import bourse_overview
+    page_id, tse_id, flow_id = _with_flow(sessions, assets, clock, bourse_overview())
+    with sessions.begin() as s:
+        part, _ = market_part(s, snapshot_id=page_id, brand=BRAND, run_date=TODAY, now=clock(), official_snapshot_id=tse_id,
+                              flow_snapshot_id=flow_id)
+    metrics = [p.metric for p in part.points]
+    assert "stocks.real_money_net" in metrics and "stocks.trade_value" in metrics and "market.flow_intensity_pct" in metrics
+    assert not {"retail.trade_value", "retail.real_money_net"} & set(metrics)  # one definition only, never two figures
+    groups = [p.subject for p in part.points if p.metric == "real_money_net.group.top_in"]
+    assert groups == ["خودرو", "مواد دارویی", "سرمایه‌گذاری‌ها"]  # TSE's industries, not the page's groups
+    assert any("سهام بورس و فرابورس، پول حقیقی خارج شد" in f for f in part.facts) and part.charts
+    from orchestra.content.layouts import market_layout
+    titles = [s.title for s in market_layout(tuple(part.points), {c.id for c in part.charts})]
+    assert "پول حقیقی در سهام" in titles
+
+
+def test_money_flow_is_not_used_without_a_confirmed_day(sessions, assets, clock):
+    page_id, _, flow_id = _with_flow(sessions, assets, clock, None)
+    with sessions.begin() as s:
+        part, _ = market_part(s, snapshot_id=page_id, brand=BRAND, run_date=TODAY, now=clock(), flow_snapshot_id=flow_id)
+    metrics = {p.metric for p in part.points}
+    assert "retail.real_money_net" in metrics and "stocks.real_money_net" not in metrics

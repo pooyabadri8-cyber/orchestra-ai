@@ -127,7 +127,7 @@ def _runtime(cfg: Settings) -> Runtime:
 def _data_sources(cfg: Settings) -> dict:
     """The market-data sources, with any address overrides from .env (independent of the model settings)."""
     from .data.sources.tgju import TgjuSource
-    from .data.sources.tse_live import TseBourseSource, TseFarabourseSource, TseIndicesSource
+    from .data.sources.tse_live import TseBourseSource, TseFarabourseSource, TseIndicesSource, TseMoneyFlowSource
     market = BourseTraderSource()
     if cfg.bourse_trader_url:
         market.url = cfg.bourse_trader_url
@@ -135,7 +135,8 @@ def _data_sources(cfg: Settings) -> dict:
     if cfg.tgju_url:
         fx.url = cfg.tgju_url
     return {"bourse_trader": market, "tgju": fx, "tse_indices": TseIndicesSource(cfg.tse_cdn_base),
-            "tse_farabourse": TseFarabourseSource(cfg.tse_cdn_base), "tse_bourse": TseBourseSource(cfg.tse_cdn_base)}
+            "tse_farabourse": TseFarabourseSource(cfg.tse_cdn_base), "tse_bourse": TseBourseSource(cfg.tse_cdn_base),
+            "tse_money_flow": TseMoneyFlowSource(cfg.tse_cdn_base)}
 
 
 def _news_fetcher(proxy: str = ""):
