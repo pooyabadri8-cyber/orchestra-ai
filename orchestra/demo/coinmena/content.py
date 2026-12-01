@@ -138,7 +138,7 @@ def weekly_texts(an: Analysis, profile: dict) -> dict[str, str]:
     t["overview"] = (
         f"Bitcoin {btc_move} {{btc.wk:abs}} over the week to close at {{btc.close}}. The weekly range ran from {{btc.low}} to "
         "{btc.high}, and spot volume in BTC/USDT on Binance came to {btc.vol}. "
-        + ("Over the 30-day window Bitcoin has changed {btc.30d}, which frames this week as a pause inside a larger decline. "
+        + ("Over the 30-day window Bitcoin has changed {btc.30d}. "
            if "btc.30d" in an.points and an.points["btc.30d"].value < -10 else "")
         + ("Total crypto market capitalisation stands at {mkt.cap} with {mkt.vol24} traded across all markets in 24h."
            if "mkt.cap" in an.points else "")
@@ -168,15 +168,15 @@ def weekly_texts(an: Analysis, profile: dict) -> dict[str, str]:
 def btc_texts(an: Analysis, profile: dict) -> dict[str, str]:
     L = an.labels
     t = {}
-    t["headline"] = f"Bitcoin technical view: {an.btc_trend_en.lower()}, momentum {L['rsi_zone']}"
+    t["headline"] = f"Bitcoin technical view: {an.btc_trend_en.lower()} trend, RSI in the {L['rsi_zone']}"
     t["summary"] = (
         f"Bitcoin closed {{btc.ta.asof}} at {{btc.ta.close}}, {L['btc_vs_50']} its 50-day average ({{btc.sma50}}) and "
         f"{L['btc_vs_200']} its 200-day average ({{btc.sma200}}). It is {{btc.from_hi:abs}} below its 250-day high of {{btc.hi250}}."
     )
     t["momentum"] = (
-        f"RSI (14) is {{btc.rsi}} ({L['rsi_zone']}). The MACD histogram is {L['macd_side']} at {{btc.macd_hist}}"
-        + (", meaning downside momentum has been fading" if L["macd_side"] == "positive" and L["btc_vs_50"] == "below" else "")
-        + ". Stochastic %K reads {btc.stoch}."
+        f"RSI (14) is {{btc.rsi}}, in the {L['rsi_zone']}. The MACD histogram is {L['macd_side']} at {{btc.macd_hist}}: "
+        f"the MACD line is {'above' if L['macd_side'] == 'positive' else 'below'} its signal line. Stochastic %K reads {{btc.stoch}}. "
+        "These readings describe recent momentum only; they are not trading signals."
     )
     t["volatility"] = (
         "Average true range (14) is {btc.atr}, about {btc.atr_pct} of price per day. The Bollinger Bands run from "
@@ -184,9 +184,8 @@ def btc_texts(an: Analysis, profile: dict) -> dict[str, str]:
     )
     t["levels"] = (
         "Recent swing levels put the nearest support at {btc.support} and the nearest resistance at {btc.resistance}. "
-        "A daily close above resistance would bring the 20-day average ({btc.sma20}) into view as the next reference; "
-        "a close below support would leave the lower Bollinger Band ({btc.bb_low}) as the next reference. "
-        "These are reference levels, not forecasts."
+        "Above resistance, the next reference level on the chart is the 20-day average ({btc.sma20}); below support, "
+        "it is the lower Bollinger Band ({btc.bb_low}). These are reference levels, not forecasts or trade levels."
     )
     t["method"] = ("{btc.bars} daily Binance BTC/USDT candles. Standard definitions: simple moving averages, Wilder RSI and "
                    "ATR, MACD (12, 26, 9), Bollinger Bands (20, 2), swing levels from local highs and lows.")

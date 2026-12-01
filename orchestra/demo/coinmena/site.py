@@ -19,7 +19,8 @@ def write_site(out: Path) -> Path:
     c = profile["colors"]
     F = st["files"]
     decisions = st.get("decisions", [])
-    approved = {(d["package_id"], d["destination"]) for d in decisions if d["decision"] == "approved"}
+    approved = {(d["package_id"], d["destination"]): d for d in decisions if d["decision"] == "approved"}  # latest wins
+    mode = st.get("approval_mode", "gate")
     rejected = {(d["package_id"], d["destination"]): d for d in decisions if d["decision"] == "rejected"}
     published = {(ev["subject"]) for ev in st.get("audit", {}).get("events", []) if ev["action"] == "publish.dry_run"}
 
@@ -28,7 +29,9 @@ def write_site(out: Path) -> Path:
     pk_total = sum(len(p["destinations"]) for p in next(s for s in steps if s["agent"] == "Packager")["details"])
     if decisions:
         gate["status"] = "done" if len(approved) == pk_total else ("blocked" if rejected and not approved else "waiting")
-        gate["outputs"] = gate["outputs"] + [f"{len(approved)} of {pk_total} approved, {len(rejected)} rejected by a person"]
+        by_policy = sum(1 for d in approved.values() if d["approver"].startswith("policy:"))
+        gate["outputs"] = gate["outputs"] + [f"{len(approved)} of {pk_total} approved ({len(approved) - by_policy} by a person, "
+                                             f"{by_policy} by Autopilot policy), {len(rejected)} rejected"]
     pub_outputs = ([f"{len(published)} package(s) written to outbox/ (dry run, nothing sent)"] if published
                    else ["Waiting for approval. Run: python -m orchestra.demo.coinmena approve --by \"Your name\""])
     steps.append({"agent": "Publisher", "title": "Send approved posts (dry run: outbox/)", "status": "done" if published else "waiting",
@@ -45,7 +48,7 @@ def write_site(out: Path) -> Path:
             det = "<table class='t'>" + "".join(
                 f"<tr><td><span class='dot {d['status']}'></span>{e(d['name'])}</td><td>{e(d['detail'])}</td></tr>" for d in s["details"]) + "</table>"
         elif s["agent"] == "Data agent":
-            det = "<table class='t'>" + "".join(f"<tr><td>{e(d['source'])}</td><td class='mono'>{e(d['url'])}</td></tr>" for d in s["details"]) + "</table>"
+            det = "<table class='t'>" + "".join(f"<tr><td>{e(d['source'])}</td><td class='mono'><a href=\"{e(d['url'])}\">{e(d['url'])}</a></td></tr>" for d in s["details"]) + "</table>"
         elif s["agent"] == "Designer":
             det = "<table class='t'>" + "".join(f"<tr><td>{e(d['file'])}</td><td>{e(d['size'])}</td><td class='mono'>{d['sha256'][:16]}…</td></tr>" for d in s["details"]) + "</table>"
         elif s["agent"] == "Packager":
@@ -74,7 +77,8 @@ def write_site(out: Path) -> Path:
         for dest in d["destinations"]:
             key = (d["package_id"], dest)
             if key in approved:
-                state = '<span class="chip done">Approved</span>' + (' <span class="chip done">In outbox</span>' if d["package_id"] in published else "")
+                who = "Approved by Autopilot" if approved[key]["approver"].startswith("policy:") else "Approved by " + approved[key]["approver"].split(":", 1)[-1]
+                state = f'<span class="chip done">{e(who)}</span>' + (' <span class="chip done">In outbox</span>' if d["package_id"] in published else "")
             elif key in rejected:
                 state = f'<span class="chip blocked">Rejected: {e(rejected[key]["reason"] or "")}</span>'
             else:
@@ -116,6 +120,8 @@ def write_site(out: Path) -> Path:
 *{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--t);font-family:Vazirmatn,system-ui,sans-serif;line-height:1.55}}
 a{{color:var(--p)}} .wrap{{max-width:1180px;margin:0 auto;padding:28px 16px 60px}}
 .hero{{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}}
+.aff{{display:inline-block;margin-top:8px;border:1.5px solid var(--neg);color:var(--neg);font-weight:800;font-size:12.5px;padding:2px 10px;border-radius:6px}}
+.box.on{{border-color:var(--p)}}
 .badge{{display:inline-block;background:var(--a);color:#111;font-weight:800;font-size:12px;padding:3px 10px;border-radius:6px;letter-spacing:.6px}}
 h1{{margin:8px 0 2px;font-size:clamp(26px,4vw,40px);line-height:1.15}} h1 span{{color:var(--p)}}
 .muted{{color:var(--m)}} .small{{font-size:12px}} .mono{{font-family:ui-monospace,monospace;font-size:11.5px;word-break:break-all}}
@@ -151,8 +157,8 @@ details{{margin-top:8px}} summary{{cursor:pointer;color:var(--m);font-size:13px}
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CoinMENA Demo</title><style>{css}</style></head><body><div class="wrap">
 <div class="hero"><div><span class="badge">DEMO PROPOSAL</span><h1>{e(profile['presenter'])} × <span>{e(profile['name'])}</span></h1>
-<div class="muted">{e(profile['tagline'])} · powered by ORCHESTRA AI</div></div>
-<div class="muted small" style="text-align:right">Run {e(st['run_id'])} · {e(st['created'])}<br>Week {e(week)} · {e(src)}</div></div>
+<div class="muted">{e(profile['tagline'])}</div><span class="aff">{e(profile['affiliation'])}</span></div>
+<div class="muted small" style="text-align:right">Run <b>{e(st['run_id'])}</b> · built {e(st['created'])}<br>Data retrieved {e(st.get('retrieved', ''))} · {e(src)}<br>Week {e(week)}</div></div>
 <h2>Outputs <small>what the team produced in this run</small></h2><div class="cards">{cards}</div>
 <h2 id="workflow">Agent workflow <small>from receiving data to publication</small></h2>{flow}
 <h2 id="control">Control and approval <small>nothing reaches a channel without passing these</small></h2>
@@ -165,13 +171,23 @@ details{{margin-top:8px}} summary{{cursor:pointer;color:var(--m);font-size:13px}
 <div class="box"><h3>Every number has a source</h3><p class="small">The writer cites data by token; code inserts the value. The editor rejects any number not inserted this way. Each package lists its data points with source and raw-data hash.</p>
 <ul><li>{sum(len(v) for v in st['claims'].values())} numbers inserted from data in this run</li><li>Compliance phrases: {sum(len(v) for v in profile['guard_phrases'].values())} (EN + AR): advice, promises, predictions, unverified Shariah claims</li><li>Risk disclaimer required on every post, in its language</li></ul></div>
 </div>
+<h2>Approval mode <small>Autopilot, with an optional Approval Gate</small></h2>
+<div class="grid2">
+<div class="box{' on' if mode == 'autopilot' else ''}"><h3>Autopilot {'<span class="chip done">active in this run</span>' if mode == 'autopilot' else ''}</h3>
+<p class="small">The team runs end to end. A package that passed every automatic check (data verification, number tracing, compliance in EN/AR, design QC) is approved by policy and queued; anything that failed a check stops and waits for a person. Each policy approval is recorded with its rule and the content hash in the audit log.</p>
+<div class="cmd">python -m orchestra.demo.coinmena build --approval autopilot</div></div>
+<div class="box{' on' if mode == 'gate' else ''}"><h3>Approval Gate (optional) {'<span class="chip waiting">active in this run</span>' if mode == 'gate' else ''}</h3>
+<p class="small">Same team and checks, plus a person: each package is approved or rejected per destination, next to the exact images and captions. The gate can be switched on for all content or only for some types (for example the weekly report), in <span class="mono">orgs/coinmena/demo.yaml</span>.</p>
+<div class="cmd">python -m orchestra.demo.coinmena build --approval gate
+python -m orchestra.demo.coinmena approve --by "Compliance officer"</div></div>
+</div>
 <h2>Approval queue <small>one decision per package and destination</small></h2>{queue}
 <div class="box"><h3>Decide from the command line</h3><div class="cmd">python -m orchestra.demo.coinmena approve --by "Compliance officer"
 python -m orchestra.demo.coinmena reject --package visual-movers --reason "Hold until Monday" --by "Editor"</div>
-<p class="small muted">In production the same decision is a button in the control bot (Telegram or Bale), next to the exact images and captions.</p></div>
+<p class="small muted">In production the same decision is a button in the control bot, next to the exact images and captions.</p></div>
 <h2>Audit log <small>hash-chained; chain {"intact" if audit.get("intact", True) else "BROKEN"}</small></h2>
 <div class="tw"><table class="t"><tr><th>#</th><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Subject</th><th>Hash</th></tr>{aud}</table></div>
-<p class="small muted" style="margin-top:28px">Demo by {e(profile['presenter'])} with ORCHESTRA AI, prepared for {e(profile['name'])}. Not an official {e(profile['name'])} publication.
+<p class="small muted" style="margin-top:28px">{e(profile['affiliation'])}. Prepared by {e(profile['presenter'])} as a proposal for {e(profile['name'])}; not an official {e(profile['name'])} publication.
 Market data: Binance public market data, CoinGecko, alternative.me. {e(profile['disclaimer']['en'])}</p>
 </div></body></html>"""
     path = out / "index.html"

@@ -1,6 +1,6 @@
 """CoinMENA demo.
 
-    python -m orchestra.demo.coinmena build [--live] [--out demo/coinmena]
+    python -m orchestra.demo.coinmena build [--live] [--approval gate|autopilot] [--out demo/coinmena]
     python -m orchestra.demo.coinmena approve --by "Name" [--package visual-pulse]
     python -m orchestra.demo.coinmena reject --by "Name" --reason "..." [--package visual-movers]
 """
@@ -22,6 +22,8 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("build", help="run the whole team and stop at the approval gate")
     b.add_argument("--live", action="store_true", help="fetch fresh data instead of the saved capture")
     b.add_argument("--snapshot", type=Path)
+    b.add_argument("--approval", choices=("gate", "autopilot"),
+                   help="gate: a person approves (default in demo.yaml); autopilot: approve what passed every check")
     for name in ("approve", "reject"):
         p = sub.add_parser(name)
         p.add_argument("--by", required=True, help="who decides (recorded in the audit log)")
@@ -33,7 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     if a.cmd == "build":
-        st = run(a.out, live=a.live, snapshot=a.snapshot)
+        st = run(a.out, live=a.live, snapshot=a.snapshot, approval=a.approval)
         for s in st["steps"]:
             print(f"[{s['status']:>7}] {s['agent']}: {'; '.join(s['outputs'])}")
         print(f"\nOpen {a.out / 'index.html'}")

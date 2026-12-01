@@ -1,7 +1,9 @@
 {
- "run_id": "cm-20261201-104924",
- "created": "2026-12-01T10:49:26+00:00",
+ "run_id": "cm-20261201-110547",
+ "created": "2026-12-01T11:05:50+00:00",
  "live": false,
+ "approval_mode": "gate",
+ "retrieved": "2026-12-01 10:37 UTC",
  "week": [
   "2026-11-23",
   "2026-11-29"
@@ -11,7 +13,7 @@
    "agent": "Data agent",
    "title": "Collect market data",
    "status": "done",
-   "started": "2026-12-01T10:49:24.329Z",
+   "started": "2026-12-01T11:05:47.911Z",
    "ms": 0,
    "outputs": [
     "Saved capture 2026-12-01.json (real public data, captured 2026-12-01T10:37:00Z)",
@@ -72,7 +74,7 @@
    "agent": "Verification agent",
    "title": "Check freshness, completeness and two-source prices",
    "status": "done",
-   "started": "2026-12-01T10:49:24.330Z",
+   "started": "2026-12-01T11:05:47.912Z",
    "ms": 1,
    "outputs": [
     "18 checks passed, 1 rejected input(s) kept out of the report",
@@ -199,7 +201,7 @@
    "agent": "Market analyst",
    "title": "Weekly figures, breadth, dominance, sentiment",
    "status": "done",
-   "started": "2026-12-01T10:49:24.332Z",
+   "started": "2026-12-01T11:05:47.914Z",
    "ms": 1,
    "outputs": [
     "73 data points, each with its source",
@@ -211,15 +213,15 @@
    "agent": "Technical analyst",
    "title": "Bitcoin daily technical analysis",
    "status": "done",
-   "started": "2026-12-01T10:49:24.333Z",
+   "started": "2026-12-01T11:05:47.915Z",
    "ms": 0,
    "outputs": [
-    "259 daily candles to Nov 30, 2026: trend range-bound, RSI zone oversold",
+    "259 daily candles to Nov 30, 2026: trend range-bound, RSI zone oversold zone",
     "21 data points; 1 signal(s); levels: swing support/resistance, pivots, SMA 20/50/200, Bollinger"
    ],
    "details": [
     {
-     "signal": "RSI is in oversold territory; short-term rebounds become more likely.",
+     "signal": "RSI (14) is below 30, the level conventionally labelled oversold. This describes recent momentum only; it is not a trading signal.",
      "bias": "bullish"
     }
    ]
@@ -228,7 +230,7 @@
    "agent": "Writer",
    "title": "Draft the report, the analysis and six captions (EN + AR)",
    "status": "done",
-   "started": "2026-12-01T10:49:24.333Z",
+   "started": "2026-12-01T11:05:47.915Z",
    "ms": 0,
    "outputs": [
     "27 text blocks, 92 numbers, all inserted from data tokens",
@@ -240,7 +242,7 @@
    "agent": "Editor",
    "title": "Number scanner: every number must come from the data",
    "status": "done",
-   "started": "2026-12-01T10:49:24.334Z",
+   "started": "2026-12-01T11:05:47.916Z",
    "ms": 0,
    "outputs": [
     "27 blocks scanned, 0 with an untraced number"
@@ -251,10 +253,10 @@
    "agent": "Compliance officer",
    "title": "Advice, promises, predictions, Shariah claims, disclaimer, sources",
    "status": "done",
-   "started": "2026-12-01T10:49:24.334Z",
+   "started": "2026-12-01T11:05:47.916Z",
    "ms": 0,
    "outputs": [
-    "27 blocks checked against 29 blocked phrases in EN and AR; 0 failed",
+    "27 blocks checked against 37 blocked phrases in EN and AR; 0 failed",
     "Control test: an injected first draft was stopped with 6 findings"
    ],
    "details": [
@@ -301,52 +303,52 @@
    "agent": "Designer",
    "title": "Render report, analysis and three visuals; automatic QC",
    "status": "done",
-   "started": "2026-12-01T10:49:24.334Z",
-   "ms": 2135,
+   "started": "2026-12-01T11:05:47.916Z",
+   "ms": 2151,
    "outputs": [
     "7 files; font loaded, no overflow, exact sizes"
    ],
    "details": [
     {
      "file": "report/weekly-market-pulse.pdf",
-     "sha256": "7f9e956df03ee2205a714a662aa038eb84b223808e99b7b3036e55c1999d5117",
-     "bytes": 141329,
+     "sha256": "688f8d46a0694261f783558457005d1dd15010b9fc276e6d85117ce8f761d5ba",
+     "bytes": 147569,
      "size": "3 A4 pages"
     },
     {
      "file": "report/weekly-market-pulse-p1.png",
-     "sha256": "12c17c4e243ccd746b3109e58a01bc7af8a2e5e2538178369f07aac27b21852b",
-     "bytes": 401964,
+     "sha256": "d331b747e0b1578f8cb30520904884786931c4d60c4b8b06de0e1b0fbc8bdb63",
+     "bytes": 404917,
      "size": "1588x2246"
     },
     {
      "file": "report/bitcoin-technical-analysis.pdf",
-     "sha256": "e6a50628763665af4707d5141b9b1d19a724e410646bb36c01a9b7e5615ac636",
-     "bytes": 166971,
+     "sha256": "4fa149ab1168fc029382ebc70504dcedecb20f1a64a99588f48b076d540597e4",
+     "bytes": 168778,
      "size": "1 A4 pages"
     },
     {
      "file": "report/bitcoin-technical-analysis.png",
-     "sha256": "0131e3e5eadd57f7298f086d07a6c69bdc159085a7f8ab210627cf9874983114",
-     "bytes": 645506,
+     "sha256": "61469437d8216848ef68a24621ab5ebc5b8fc7e0cfa820b8255918e79ee661cb",
+     "bytes": 676080,
      "size": "1588x2246"
     },
     {
      "file": "visuals/1-pulse.png",
-     "sha256": "b7eb8871700f64c8b2c54629a07e7abcc1ae64b1943efd29468fc20fd80f27a4",
-     "bytes": 177196,
+     "sha256": "3ce7075ed5783081f5b1d5b6e7b8c21d3f3838ec4226355f2b07ae72c3243a10",
+     "bytes": 186949,
      "size": "1080x1350"
     },
     {
      "file": "visuals/2-movers.png",
-     "sha256": "9e6dafd8483c9affe962b36fa046ba322faa459e9162a5e8f6feba56a477918b",
-     "bytes": 171090,
+     "sha256": "c59429976618965e53ff9743c7cb89dd741086f7a6d59c9eeba12870d8e4597e",
+     "bytes": 180211,
      "size": "1080x1350"
     },
     {
      "file": "visuals/3-levels.png",
-     "sha256": "7238f8c515bb3ee2cb336819cf3c1d4b51e16d81e4379bd7c902115730db26c8",
-     "bytes": 202751,
+     "sha256": "99b93165d1e94391c6c350dfdaa5f7399fca5ea92f249ef68f881399c0c4c2bb",
+     "bytes": 218727,
      "size": "1080x1350"
     }
    ]
@@ -355,16 +357,16 @@
    "agent": "Packager",
    "title": "Freeze each post into an immutable package (SHA-256 over everything a reader sees)",
    "status": "done",
-   "started": "2026-12-01T10:49:26.514Z",
-   "ms": 21,
+   "started": "2026-12-01T11:05:50.103Z",
+   "ms": 23,
    "outputs": [
     "5 packages, 11 destination plans"
    ],
    "details": [
     {
      "package": "weekly-report",
-     "package_id": "pkg_dc8e682eed7d7ffa5f50",
-     "hash": "dc8e682eed7d7ffa5f505df7cdd42bd3212586628a6bb8de20d98bb54e28ab80",
+     "package_id": "pkg_7c62cd44141677b3b717",
+     "hash": "7c62cd44141677b3b7173733de0fa3c5916251c1ca3e614167fbda8f007e9189",
      "destinations": [
       "cm_telegram_en"
      ],
@@ -372,8 +374,8 @@
     },
     {
      "package": "btc-analysis",
-     "package_id": "pkg_83a22a80c6e88738609a",
-     "hash": "83a22a80c6e88738609a9e56a4cd39b12ce697dfec1720c35941c59da2281fc5",
+     "package_id": "pkg_669a2afbba96020419e6",
+     "hash": "669a2afbba96020419e68a238d7a9081079e17f305016efae48537b602482c7e",
      "destinations": [
       "cm_telegram_en"
      ],
@@ -381,8 +383,8 @@
     },
     {
      "package": "visual-pulse",
-     "package_id": "pkg_e014952aabc1f7f6a590",
-     "hash": "e014952aabc1f7f6a59031568d5511290ab1d0979040430498d421075ff1828d",
+     "package_id": "pkg_7cc0fa7840226403fa66",
+     "hash": "7cc0fa7840226403fa665bfdd46e671684be008b22531f92d8a66da50989c5ad",
      "destinations": [
       "cm_instagram",
       "cm_telegram_en",
@@ -392,8 +394,8 @@
     },
     {
      "package": "visual-movers",
-     "package_id": "pkg_69ce282f5c0937dbee22",
-     "hash": "69ce282f5c0937dbee220cf4d38b09cc3f1cb8a1a750018be00c391759f6c832",
+     "package_id": "pkg_eac818722178a46cfad9",
+     "hash": "eac818722178a46cfad909be81a54c1507be911e4d0de82b7d4f0da92a804241",
      "destinations": [
       "cm_instagram",
       "cm_telegram_en",
@@ -403,8 +405,8 @@
     },
     {
      "package": "visual-levels",
-     "package_id": "pkg_421f56660fc6fadb673d",
-     "hash": "421f56660fc6fadb673dcef56440f343c30fe4ec450ae4330446e490549d240b",
+     "package_id": "pkg_3ad304157b195eb27eef",
+     "hash": "3ad304157b195eb27eef93bbe54987d252d3b9ed8e331e2a2530e630185f39d4",
      "destinations": [
       "cm_instagram",
       "cm_telegram_en",
@@ -416,10 +418,10 @@
   },
   {
    "agent": "Approval gate",
-   "title": "Human approval bound to the exact content hash",
+   "title": "Approval Gate on: a person approves each package, bound to its content hash",
    "status": "waiting",
-   "started": "2026-12-01T10:49:26.535Z",
-   "ms": 16,
+   "started": "2026-12-01T11:05:50.127Z",
+   "ms": 17,
    "outputs": [
     "Nothing can be published until a person approves each package for each destination",
     "Control test: an approval for the original hash was refused after a one-word caption edit"
@@ -427,8 +429,8 @@
    "details": [
     {
      "test": "approval presented for an edited package",
-     "original_hash": "e014952aabc1f7f6a59031568d5511290ab1d0979040430498d421075ff1828d",
-     "edited_hash": "2bac14c04ab6a2ffeb2c67cc3da93935c6132be123b6d58b669b2f517fce58d5",
+     "original_hash": "7cc0fa7840226403fa665bfdd46e671684be008b22531f92d8a66da50989c5ad",
+     "edited_hash": "f603b89f870e8d4237c56032adce5f8ce48f7e5fe8da365688b1504b21bfe2c0",
      "edit": "“Total crypto market cap” → “Total crypto market capitalisation” in the Instagram caption",
      "result": "refused: this version is no longer valid; a newer version exists"
     }
@@ -437,24 +439,24 @@
  ],
  "packages": {
   "weekly-report": {
-   "package_id": "pkg_dc8e682eed7d7ffa5f50",
-   "hash": "dc8e682eed7d7ffa5f505df7cdd42bd3212586628a6bb8de20d98bb54e28ab80"
+   "package_id": "pkg_7c62cd44141677b3b717",
+   "hash": "7c62cd44141677b3b7173733de0fa3c5916251c1ca3e614167fbda8f007e9189"
   },
   "btc-analysis": {
-   "package_id": "pkg_83a22a80c6e88738609a",
-   "hash": "83a22a80c6e88738609a9e56a4cd39b12ce697dfec1720c35941c59da2281fc5"
+   "package_id": "pkg_669a2afbba96020419e6",
+   "hash": "669a2afbba96020419e68a238d7a9081079e17f305016efae48537b602482c7e"
   },
   "visual-pulse": {
-   "package_id": "pkg_e014952aabc1f7f6a590",
-   "hash": "e014952aabc1f7f6a59031568d5511290ab1d0979040430498d421075ff1828d"
+   "package_id": "pkg_7cc0fa7840226403fa66",
+   "hash": "7cc0fa7840226403fa665bfdd46e671684be008b22531f92d8a66da50989c5ad"
   },
   "visual-movers": {
-   "package_id": "pkg_69ce282f5c0937dbee22",
-   "hash": "69ce282f5c0937dbee220cf4d38b09cc3f1cb8a1a750018be00c391759f6c832"
+   "package_id": "pkg_eac818722178a46cfad9",
+   "hash": "eac818722178a46cfad909be81a54c1507be911e4d0de82b7d4f0da92a804241"
   },
   "visual-levels": {
-   "package_id": "pkg_421f56660fc6fadb673d",
-   "hash": "421f56660fc6fadb673dcef56440f343c30fe4ec450ae4330446e490549d240b"
+   "package_id": "pkg_3ad304157b195eb27eef",
+   "hash": "3ad304157b195eb27eef93bbe54987d252d3b9ed8e331e2a2530e630185f39d4"
   }
  },
  "files": {
@@ -476,7 +478,7 @@
     "The total crypto market is valued at $2.09T; Bitcoin's share (dominance) is 58.7%.",
     "Sentiment stayed in “Extreme Fear”: the Fear & Greed Index reads 12 (7-day average 13)."
    ],
-   "overview": "Bitcoin lost 2.05% over the week to close at $60,013.02. The weekly range ran from $57,300.38 to $64,603.12, and spot volume in BTC/USDT on Binance came to $8.42B. Over the 30-day window Bitcoin has changed -22.08%, which frames this week as a pause inside a larger decline. Total crypto market capitalisation stands at $2.09T with $81.94B traded across all markets in 24h.",
+   "overview": "Bitcoin lost 2.05% over the week to close at $60,013.02. The weekly range ran from $57,300.38 to $64,603.12, and spot volume in BTC/USDT on Binance came to $8.42B. Over the 30-day window Bitcoin has changed -22.08%. Total crypto market capitalisation stands at $2.09T with $81.94B traded across all markets in 24h.",
    "alts": "Ethereum lost 3.95% to $1,656.21 and underperformed Bitcoin (ETH/BTC -1.94%). Among the other large caps, 6 of 8 did better than Bitcoin this week. Dogecoin was the strongest at +3.85%; Avalanche was the weakest at -4.48%.",
    "sentiment": "The Crypto Fear & Greed Index stands at 12, “Extreme Fear”, and averaged 13 over the last 7-day period. The index summarises volatility, momentum, social and search data into one reading of market mood; it describes the mood, it does not time the market.",
    "watch": [
@@ -488,11 +490,11 @@
    "disclaimer": "For information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital."
   },
   "btc": {
-   "headline": "Bitcoin technical view: range-bound, momentum oversold",
+   "headline": "Bitcoin technical view: range-bound trend, RSI in the oversold zone",
    "summary": "Bitcoin closed Nov 30, 2026 at $59,612.76, below its 50-day average ($72,936.83) and below its 200-day average ($71,561.45). It is 31.79% below its 250-day high of $87,395.67.",
-   "momentum": "RSI (14) is 28 (oversold). The MACD histogram is positive at $299.64, meaning downside momentum has been fading. Stochastic %K reads 43.",
+   "momentum": "RSI (14) is 28, in the oversold zone. The MACD histogram is positive at $299.64: the MACD line is above its signal line. Stochastic %K reads 43. These readings describe recent momentum only; they are not trading signals.",
    "volatility": "Average true range (14) is $2,867.93, about 4.8% of price per day. The Bollinger Bands run from $54,836.77 to $71,130.64.",
-   "levels": "Recent swing levels put the nearest support at $57,300.38 and the nearest resistance at $62,248.91. A daily close above resistance would bring the 20-day average ($62,983.71) into view as the next reference; a close below support would leave the lower Bollinger Band ($54,836.77) as the next reference. These are reference levels, not forecasts.",
+   "levels": "Recent swing levels put the nearest support at $57,300.38 and the nearest resistance at $62,248.91. Above resistance, the next reference level on the chart is the 20-day average ($62,983.71); below support, it is the lower Bollinger Band ($54,836.77). These are reference levels, not forecasts or trade levels.",
    "method": "259 daily Binance BTC/USDT candles. Standard definitions: simple moving averages, Wilder RSI and ATR, MACD (12, 26, 9), Bollinger Bands (20, 2), swing levels from local highs and lows.",
    "disclaimer": "For information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital."
   },
@@ -1242,92 +1244,92 @@
  },
  "decisions": [
   {
-   "package_id": "pkg_dc8e682eed7d7ffa5f50",
+   "package_id": "pkg_7c62cd44141677b3b717",
    "destination": "cm_telegram_en",
    "decision": "approved",
-   "approver": "user:Compliance officer (demo)",
+   "approver": "user:Compliance officer",
    "reason": null,
-   "at": "2026-12-01T10:49:26+00:00"
+   "at": "2026-12-01T11:05:50+00:00"
   },
   {
-   "package_id": "pkg_83a22a80c6e88738609a",
+   "package_id": "pkg_669a2afbba96020419e6",
    "destination": "cm_telegram_en",
    "decision": "approved",
-   "approver": "user:Compliance officer (demo)",
+   "approver": "user:Compliance officer",
    "reason": null,
-   "at": "2026-12-01T10:49:26+00:00"
+   "at": "2026-12-01T11:05:50+00:00"
   },
   {
-   "package_id": "pkg_e014952aabc1f7f6a590",
+   "package_id": "pkg_7cc0fa7840226403fa66",
    "destination": "cm_instagram",
    "decision": "approved",
-   "approver": "user:Compliance officer (demo)",
+   "approver": "user:Compliance officer",
    "reason": null,
-   "at": "2026-12-01T10:49:26+00:00"
+   "at": "2026-12-01T11:05:50+00:00"
   },
   {
-   "package_id": "pkg_e014952aabc1f7f6a590",
+   "package_id": "pkg_7cc0fa7840226403fa66",
    "destination": "cm_telegram_en",
    "decision": "approved",
-   "approver": "user:Compliance officer (demo)",
+   "approver": "user:Compliance officer",
    "reason": null,
-   "at": "2026-12-01T10:49:26+00:00"
+   "at": "2026-12-01T11:05:50+00:00"
   },
   {
-   "package_id": "pkg_e014952aabc1f7f6a590",
+   "package_id": "pkg_7cc0fa7840226403fa66",
    "destination": "cm_telegram_ar",
    "decision": "approved",
-   "approver": "user:Compliance officer (demo)",
+   "approver": "user:Compliance officer",
    "reason": null,
-   "at": "2026-12-01T10:49:27+00:00"
+   "at": "2026-12-01T11:05:50+00:00"
   },
   {
-   "package_id": "pkg_69ce282f5c0937dbee22",
+   "package_id": "pkg_eac818722178a46cfad9",
    "destination": "cm_instagram",
    "decision": "approved",
-   "approver": "user:Compliance officer (demo)",
+   "approver": "user:Compliance officer",
    "reason": null,
-   "at": "2026-12-01T10:49:27+00:00"
+   "at": "2026-12-01T11:05:50+00:00"
   },
   {
-   "package_id": "pkg_69ce282f5c0937dbee22",
+   "package_id": "pkg_eac818722178a46cfad9",
    "destination": "cm_telegram_en",
    "decision": "approved",
-   "approver": "user:Compliance officer (demo)",
+   "approver": "user:Compliance officer",
    "reason": null,
-   "at": "2026-12-01T10:49:27+00:00"
+   "at": "2026-12-01T11:05:50+00:00"
   },
   {
-   "package_id": "pkg_69ce282f5c0937dbee22",
+   "package_id": "pkg_eac818722178a46cfad9",
    "destination": "cm_telegram_ar",
    "decision": "approved",
-   "approver": "user:Compliance officer (demo)",
+   "approver": "user:Compliance officer",
    "reason": null,
-   "at": "2026-12-01T10:49:27+00:00"
+   "at": "2026-12-01T11:05:50+00:00"
   },
   {
-   "package_id": "pkg_421f56660fc6fadb673d",
+   "package_id": "pkg_3ad304157b195eb27eef",
    "destination": "cm_instagram",
    "decision": "approved",
-   "approver": "user:Compliance officer (demo)",
+   "approver": "user:Compliance officer",
    "reason": null,
-   "at": "2026-12-01T10:49:27+00:00"
+   "at": "2026-12-01T11:05:50+00:00"
   },
   {
-   "package_id": "pkg_421f56660fc6fadb673d",
+   "package_id": "pkg_3ad304157b195eb27eef",
    "destination": "cm_telegram_en",
    "decision": "approved",
-   "approver": "user:Compliance officer (demo)",
+   "approver": "user:Compliance officer",
    "reason": null,
-   "at": "2026-12-01T10:49:27+00:00"
+   "at": "2026-12-01T11:05:50+00:00"
   },
   {
-   "package_id": "pkg_421f56660fc6fadb673d",
+   "package_id": "pkg_3ad304157b195eb27eef",
    "destination": "cm_telegram_ar",
    "decision": "approved",
-   "approver": "user:Compliance officer (demo)",
+   "approver": "user:Compliance officer",
    "reason": null,
-   "at": "2026-12-01T10:49:27+00:00"
+   "at": "2026-12-01T11:05:50+00:00"
   }
  ],
  "audit": {
@@ -1336,227 +1338,227 @@
   "events": [
    {
     "id": 1,
-    "ts": "2026-12-01T10:49:26+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "system",
     "action": "run.started",
-    "subject": "cm-20261201-104924",
-    "hash": "55be830c99bbe9abde18a9539f96f03a9d0d05af2eed2b1251eddee644b76a91"
+    "subject": "cm-20261201-110547",
+    "hash": "90ae72300f3c1cfebbb78a0a03e507b7c966d784b1f4dce20dbe21ec3a92e1dd"
    },
    {
     "id": 2,
-    "ts": "2026-12-01T10:49:26+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:packager",
     "action": "package.created",
-    "subject": "pkg_dc8e682eed7d7ffa5f50",
-    "hash": "d848d9ee47a1f1167cf037a1bcddb47151152b6cd501eb05d5be45b23306d3b1"
+    "subject": "pkg_7c62cd44141677b3b717",
+    "hash": "c004b7eafff9597c0fb44242794aae18cbdc3b8b8e32bc9a3f68246c29cce4b3"
    },
    {
     "id": 3,
-    "ts": "2026-12-01T10:49:26+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:packager",
     "action": "package.created",
-    "subject": "pkg_83a22a80c6e88738609a",
-    "hash": "af682fd020c89cb83962bef495de063b985e04a2db59ccfaee21abd013ea7dde"
+    "subject": "pkg_669a2afbba96020419e6",
+    "hash": "2504f99b9c0c973d088172e32e8ec7c1b67957b9fcd4c585cb049128a3a2a36e"
    },
    {
     "id": 4,
-    "ts": "2026-12-01T10:49:26+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:packager",
     "action": "package.created",
-    "subject": "pkg_e014952aabc1f7f6a590",
-    "hash": "58d1ddab8fdec800122b678d33b702a07123652291675c274b1dc8b053ee9770"
+    "subject": "pkg_7cc0fa7840226403fa66",
+    "hash": "df8a173985b9991234ac7865424461e274a85d2d47dd6236afeada6e959db3f9"
    },
    {
     "id": 5,
-    "ts": "2026-12-01T10:49:26+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:packager",
     "action": "package.created",
-    "subject": "pkg_69ce282f5c0937dbee22",
-    "hash": "434f3b97442a38ff634424c00baff763d3dea32a7df7d613e5300a45943a3bcf"
+    "subject": "pkg_eac818722178a46cfad9",
+    "hash": "310066312fa637f8b86c5bd5773fcf64a6222c7dee44fc134a4cb38aa16ca62a"
    },
    {
     "id": 6,
-    "ts": "2026-12-01T10:49:26+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:packager",
     "action": "package.created",
-    "subject": "pkg_421f56660fc6fadb673d",
-    "hash": "5c85c99de6e671b5c75c0fcde52284709da6817c2990e6859997113de5ffbcc2"
+    "subject": "pkg_3ad304157b195eb27eef",
+    "hash": "dc8eee788d9ca90720807c88c78b7091a43784d3b76aeddff5f2028880997473"
    },
    {
     "id": 7,
-    "ts": "2026-12-01T10:49:26+00:00",
-    "actor": "user:Compliance officer (demo)",
+    "ts": "2026-12-01T11:05:50+00:00",
+    "actor": "user:Compliance officer",
     "action": "approval.approved",
-    "subject": "pkg_dc8e682eed7d7ffa5f50",
-    "hash": "de7eb8ca21a201df44844e7b90b27c049b5e98348a1aa11128958391e61fd375"
+    "subject": "pkg_7c62cd44141677b3b717",
+    "hash": "13b2e537d2ef907e029c05d54d82b776a147afcc6c98d68517ddf146aa71bf16"
    },
    {
     "id": 8,
-    "ts": "2026-12-01T10:49:26+00:00",
-    "actor": "user:Compliance officer (demo)",
+    "ts": "2026-12-01T11:05:50+00:00",
+    "actor": "user:Compliance officer",
     "action": "approval.approved",
-    "subject": "pkg_83a22a80c6e88738609a",
-    "hash": "8eb0617665dad4d9f48869832e02c5e2496d1f3d29ab3f9b104c50b1dadf5485"
+    "subject": "pkg_669a2afbba96020419e6",
+    "hash": "dcb654f000e70500e8006cf7f47410df2d266195fe1d30ad84d77041137f86ef"
    },
    {
     "id": 9,
-    "ts": "2026-12-01T10:49:26+00:00",
-    "actor": "user:Compliance officer (demo)",
+    "ts": "2026-12-01T11:05:50+00:00",
+    "actor": "user:Compliance officer",
     "action": "approval.approved",
-    "subject": "pkg_e014952aabc1f7f6a590",
-    "hash": "b52785ececdc17ff33776e1600c646264199fba2bd9fe35039190a77cd87e8c7"
+    "subject": "pkg_7cc0fa7840226403fa66",
+    "hash": "cf84446e0589e0514af2af385b1e43addc22f285651fd058b467446f38030092"
    },
    {
     "id": 10,
-    "ts": "2026-12-01T10:49:26+00:00",
-    "actor": "user:Compliance officer (demo)",
+    "ts": "2026-12-01T11:05:50+00:00",
+    "actor": "user:Compliance officer",
     "action": "approval.approved",
-    "subject": "pkg_e014952aabc1f7f6a590",
-    "hash": "1f96585622bc58043a8d6b29b9965cb6bbee484b29dc8814a938804cf10d35dc"
+    "subject": "pkg_7cc0fa7840226403fa66",
+    "hash": "ca5d35d7a54f350ae3fdc18a2b585d07fbd1320045c1d742fe112f3515011a4e"
    },
    {
     "id": 11,
-    "ts": "2026-12-01T10:49:27+00:00",
-    "actor": "user:Compliance officer (demo)",
+    "ts": "2026-12-01T11:05:50+00:00",
+    "actor": "user:Compliance officer",
     "action": "approval.approved",
-    "subject": "pkg_e014952aabc1f7f6a590",
-    "hash": "d46a92c0e4982a84849d0aab86e2f1560cbdc92f0f29bf59abfe3c325492a9c5"
+    "subject": "pkg_7cc0fa7840226403fa66",
+    "hash": "16469648f466421042f156f368bcb56b7ae8cffe1116ea98dc25f9208de362e9"
    },
    {
     "id": 12,
-    "ts": "2026-12-01T10:49:27+00:00",
-    "actor": "user:Compliance officer (demo)",
+    "ts": "2026-12-01T11:05:50+00:00",
+    "actor": "user:Compliance officer",
     "action": "approval.approved",
-    "subject": "pkg_69ce282f5c0937dbee22",
-    "hash": "3e1a4c14e56d624da67bd7204c83ad7e8531aff8411f6f85c0f89db4582c2667"
+    "subject": "pkg_eac818722178a46cfad9",
+    "hash": "d7a2fe6d52b6a10ffbd0f0c2c2bcf56014bb9eb2cf26932662577d7908aa581d"
    },
    {
     "id": 13,
-    "ts": "2026-12-01T10:49:27+00:00",
-    "actor": "user:Compliance officer (demo)",
+    "ts": "2026-12-01T11:05:50+00:00",
+    "actor": "user:Compliance officer",
     "action": "approval.approved",
-    "subject": "pkg_69ce282f5c0937dbee22",
-    "hash": "2847d696299780bff0024e7a6609dfb1598d96d409ffce22bb725607d67cd33e"
+    "subject": "pkg_eac818722178a46cfad9",
+    "hash": "8cd8da9c858f46ccce285e8fc3b78381665c61ebed801448cca7323d9d1508e3"
    },
    {
     "id": 14,
-    "ts": "2026-12-01T10:49:27+00:00",
-    "actor": "user:Compliance officer (demo)",
+    "ts": "2026-12-01T11:05:50+00:00",
+    "actor": "user:Compliance officer",
     "action": "approval.approved",
-    "subject": "pkg_69ce282f5c0937dbee22",
-    "hash": "4a95b5d093755f3fd30801b50fa847913dbe37d1f9bebbe2e4c576f3f5b46b66"
+    "subject": "pkg_eac818722178a46cfad9",
+    "hash": "b4322af3333ca791e1846878c24953537bbf7e3bea7b1716b2a6ae476697da33"
    },
    {
     "id": 15,
-    "ts": "2026-12-01T10:49:27+00:00",
-    "actor": "user:Compliance officer (demo)",
+    "ts": "2026-12-01T11:05:50+00:00",
+    "actor": "user:Compliance officer",
     "action": "approval.approved",
-    "subject": "pkg_421f56660fc6fadb673d",
-    "hash": "d57c38b49b2ca37935fcb324656d7e2322e213980734672613e689072c649012"
+    "subject": "pkg_3ad304157b195eb27eef",
+    "hash": "129490aaa1c1925c000c8e1b1f127a2e1b9b01d0625054351731df3e0c67f9ad"
    },
    {
     "id": 16,
-    "ts": "2026-12-01T10:49:27+00:00",
-    "actor": "user:Compliance officer (demo)",
+    "ts": "2026-12-01T11:05:50+00:00",
+    "actor": "user:Compliance officer",
     "action": "approval.approved",
-    "subject": "pkg_421f56660fc6fadb673d",
-    "hash": "380827304dc94e31a9530adc6d0d68157f5dac9f2f8ae7bcacc83d33f4e5daf5"
+    "subject": "pkg_3ad304157b195eb27eef",
+    "hash": "92f941a1fffc9f5ccb2b1fcef6483d9b7a0201123fbc8ad4718d2407ad061681"
    },
    {
     "id": 17,
-    "ts": "2026-12-01T10:49:27+00:00",
-    "actor": "user:Compliance officer (demo)",
+    "ts": "2026-12-01T11:05:50+00:00",
+    "actor": "user:Compliance officer",
     "action": "approval.approved",
-    "subject": "pkg_421f56660fc6fadb673d",
-    "hash": "bc116b594b37de7ea5f53864aae5a703903e38cf1c43f1447af02961ec0f23f9"
+    "subject": "pkg_3ad304157b195eb27eef",
+    "hash": "509bd05b2c513e23006f8aedfae3222486e773870ce048aec0e836ce69df6b67"
    },
    {
     "id": 18,
-    "ts": "2026-12-01T10:49:27+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:publisher",
     "action": "publish.dry_run",
-    "subject": "pkg_dc8e682eed7d7ffa5f50",
-    "hash": "9612f63ea9fe3295249d50fdfa44c965adb7cf64309c16ba25285fa95699a651"
+    "subject": "pkg_7c62cd44141677b3b717",
+    "hash": "d8c7137073857bc5d93b8b90dd2bb305a85e0a78f2acd42f153bf5544e654e8b"
    },
    {
     "id": 19,
-    "ts": "2026-12-01T10:49:27+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:publisher",
     "action": "publish.dry_run",
-    "subject": "pkg_83a22a80c6e88738609a",
-    "hash": "671e8c199e217f24f4f88812dda552fbbd5a132c0c7e22d79a2890dbc2595e2c"
+    "subject": "pkg_669a2afbba96020419e6",
+    "hash": "264b77ce5548eb9025e9fd49baff6733a599a78f6128a7b0bc9a562f6b8bd764"
    },
    {
     "id": 20,
-    "ts": "2026-12-01T10:49:27+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:publisher",
     "action": "publish.dry_run",
-    "subject": "pkg_e014952aabc1f7f6a590",
-    "hash": "a50c5ad53a908d7824b4d82622a81174ccf11c2d4e5929aa66c617fef100ff96"
+    "subject": "pkg_7cc0fa7840226403fa66",
+    "hash": "27ef6cbb7701bc63b86efd10624104b687f929d9f45a056d1f612450c2e9ba35"
    },
    {
     "id": 21,
-    "ts": "2026-12-01T10:49:27+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:publisher",
     "action": "publish.dry_run",
-    "subject": "pkg_e014952aabc1f7f6a590",
-    "hash": "28696639a24ecd0e4e8548277a0946b60234e4333edf2c252288ffc87f347b0a"
+    "subject": "pkg_7cc0fa7840226403fa66",
+    "hash": "5054104e34af011aba08bbcb57822916bf034464d541b763d5b74c802d0e8764"
    },
    {
     "id": 22,
-    "ts": "2026-12-01T10:49:27+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:publisher",
     "action": "publish.dry_run",
-    "subject": "pkg_e014952aabc1f7f6a590",
-    "hash": "f7436eaecdf8d251929d6a9ae4e6d2188d9c67ac55bf3cdecee7aa6074850891"
+    "subject": "pkg_7cc0fa7840226403fa66",
+    "hash": "5f3178306fb4c6548bc5eff933e49cc82e2111182d40763a0994b391b96811ae"
    },
    {
     "id": 23,
-    "ts": "2026-12-01T10:49:27+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:publisher",
     "action": "publish.dry_run",
-    "subject": "pkg_69ce282f5c0937dbee22",
-    "hash": "afa4562c2ac11e6f60fb6099e9870bef9e92749664e5880436d48dd58826cb42"
+    "subject": "pkg_eac818722178a46cfad9",
+    "hash": "506c3a3b7df5b3e04dde8e35bc83b195eb66d2ba1be08984124a4397f9ee471e"
    },
    {
     "id": 24,
-    "ts": "2026-12-01T10:49:27+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:publisher",
     "action": "publish.dry_run",
-    "subject": "pkg_69ce282f5c0937dbee22",
-    "hash": "616f4779bf5750c3d16d8aa76701edc56a2acebc79ea6f313c3c328ddc50f3b5"
+    "subject": "pkg_eac818722178a46cfad9",
+    "hash": "393687d1eb6d136305efe807a2df43ac83bc1a46767efb1648e5afc7790a4fcb"
    },
    {
     "id": 25,
-    "ts": "2026-12-01T10:49:27+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:publisher",
     "action": "publish.dry_run",
-    "subject": "pkg_69ce282f5c0937dbee22",
-    "hash": "f3076ba610142b4868696068fdf8d4b3fbbbe069f57c1e27df023da4f829b8e2"
+    "subject": "pkg_eac818722178a46cfad9",
+    "hash": "4ccda5c3e68ad3477aad8ffaa6edf72e714edee7246ae27ce7fbebd07f0ada9c"
    },
    {
     "id": 26,
-    "ts": "2026-12-01T10:49:27+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:publisher",
     "action": "publish.dry_run",
-    "subject": "pkg_421f56660fc6fadb673d",
-    "hash": "4a3c1284edc276a62e5288c7f1e9675f41c93afc119c26e0c17b29f17e4d3242"
+    "subject": "pkg_3ad304157b195eb27eef",
+    "hash": "480974b5faf200b93c0f81b6b665aab24953c1f3f28f1a5184bd3b8230087a53"
    },
    {
     "id": 27,
-    "ts": "2026-12-01T10:49:27+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:publisher",
     "action": "publish.dry_run",
-    "subject": "pkg_421f56660fc6fadb673d",
-    "hash": "631d0267a2da59253db63a26b94c7efd300d551081702a002c211d15a0a084bf"
+    "subject": "pkg_3ad304157b195eb27eef",
+    "hash": "ac6b0541992c771cc30bcb4831ac92259f889f86e8647e2173d44ca5af2ad851"
    },
    {
     "id": 28,
-    "ts": "2026-12-01T10:49:27+00:00",
+    "ts": "2026-12-01T11:05:50+00:00",
     "actor": "agent:publisher",
     "action": "publish.dry_run",
-    "subject": "pkg_421f56660fc6fadb673d",
-    "hash": "c756ccadad34355a081de7482f3118aaccfd9f921638a555972edecc4ee0d653"
+    "subject": "pkg_3ad304157b195eb27eef",
+    "hash": "41fbec2b22a5629d136b8fd000b9cb373c9b709873055296811b1b9c0edc23ad"
    }
   ]
  }

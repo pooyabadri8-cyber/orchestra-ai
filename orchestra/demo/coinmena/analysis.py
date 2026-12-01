@@ -81,14 +81,14 @@ class Analysis:
 
 
 _SIGNALS_EN = {
-    "rsi_overbought": "RSI is in overbought territory; short-term pullbacks become more likely.",
-    "rsi_oversold": "RSI is in oversold territory; short-term rebounds become more likely.",
+    "rsi_overbought": "RSI (14) is above 70, the level conventionally labelled overbought. This describes recent momentum only; it is not a trading signal.",
+    "rsi_oversold": "RSI (14) is below 30, the level conventionally labelled oversold. This describes recent momentum only; it is not a trading signal.",
     "macd_cross_up": "The MACD line crossed above its signal line in the last few sessions.",
     "macd_cross_down": "The MACD line crossed below its signal line in the last few sessions.",
     "golden_cross": "The 50-day average moved above the 200-day average (golden cross).",
     "death_cross": "The 50-day average moved below the 200-day average (death cross).",
-    "above_upper_band": "Price closed above the upper Bollinger Band: a strong but stretched move.",
-    "below_lower_band": "Price closed below the lower Bollinger Band: heavy selling pressure.",
+    "above_upper_band": "Price closed above the upper Bollinger Band (20, 2).",
+    "below_lower_band": "Price closed below the lower Bollinger Band (20, 2).",
     "volume_spike": "Volume was more than twice its 20-day average.",
 }
 _TREND_EN = {"صعودی": "Uptrend", "نزولی": "Downtrend", "خنثی": "Range-bound", "صعودی کوتاه‌مدت": "Short-term uptrend",
@@ -203,7 +203,8 @@ def analyse(ds: Dataset) -> Analysis:
     an.labels["btc_vs_200"] = "below" if v["price.close"] < v.get("sma.200", float("inf")) else "above"
     an.labels["btc_vs_50"] = "below" if v["price.close"] < v.get("sma.50", float("inf")) else "above"
     rsi = v.get("rsi.14")
-    an.labels["rsi_zone"] = ("oversold" if rsi <= 30 else "weak" if rsi < 45 else "neutral" if rsi <= 55 else "firm" if rsi < 70
-                             else "overbought") if rsi is not None else "unknown"
+    # names of RSI ranges (conventional labels of the indicator, not a view on price)
+    an.labels["rsi_zone"] = ("oversold zone" if rsi <= 30 else "lower range" if rsi < 45 else "mid range" if rsi <= 55 else "upper range" if rsi < 70
+                             else "overbought zone") if rsi is not None else "unknown"
     an.labels["macd_side"] = "positive" if v.get("macd.hist", 0) > 0 else "negative"
     return an

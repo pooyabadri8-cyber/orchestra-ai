@@ -102,6 +102,13 @@ def test_arabic_blocked_phrase_and_disclaimer(an, profile):
     assert "⁦" in bad.rendered and not W.scan_numbers(bad)
 
 
+def test_direction_language_is_blocked_and_signals_only_describe(an, profile):
+    t = W.Writer(an).render("x", "RSI is {btc.rsi}; a rebound is more likely.")
+    assert {f.rule for f in W.check_compliance(t, profile)} == {"blocked_phrase"}
+    for _, text in an.btc_signals_en:
+        assert not W.check_compliance(W.Text("s", "en", text, text), profile), text
+
+
 def test_unknown_token_is_an_error(an):
     with pytest.raises(KeyError):
         W.Writer(an).render("x", "Price {btc.target}")
@@ -169,3 +176,21 @@ def test_full_run_stops_at_approval_then_publishes_to_outbox(tmp_path):
     state = json.loads((tmp_path / "state" / "run.json").read_text(encoding="utf-8"))
     assert state["audit"]["intact"] is True
     assert sum(1 for ev in state["audit"]["events"] if ev["action"] == "publish.dry_run") == 11
+    page = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "ORCHESTRA" not in page and "HARMOVIA AI" in page and "Not affiliated with CoinMENA" in page
+    assert state["run_id"] in (tmp_path / "state" / "report.html").read_text(encoding="utf-8")
+
+
+def test_autopilot_approves_by_policy_and_publishes(tmp_path):
+    from orchestra.demo.coinmena import render as R
+    from orchestra.demo.coinmena.pipeline import run
+    try:
+        with R.Browser():
+            pass
+    except R.QCError as ex:
+        pytest.skip(f"no browser: {ex}")
+    st = run(tmp_path, approval="autopilot")
+    assert st["steps"][-1]["status"] == "done"
+    assert len(list((tmp_path / "outbox").rglob("*.json"))) == 11
+    assert {d["approver"] for d in st["decisions"]} == {"policy:autopilot"}
+    assert "Approved by Autopilot" in (tmp_path / "index.html").read_text(encoding="utf-8")

@@ -79,9 +79,15 @@ def _text_html(t: W.Text) -> str:
     return "<br>".join(R.e(line) for line in t.rendered.split("\n"))
 
 
-def run(out: Path, *, live: bool = False, snapshot: Path | None = None, profile_path: Path | None = None) -> dict:
+def run(out: Path, *, live: bool = False, snapshot: Path | None = None, profile_path: Path | None = None,
+        approval: str | None = None) -> dict:
+    """approval: "gate" (a person decides) or "autopilot" (policy approves what passed every check); default from
+    the profile."""
     out = Path(out)
     profile = load_profile(profile_path)
+    mode = approval or profile.get("approval", {}).get("mode", "gate")
+    if mode not in ("gate", "autopilot"):
+        raise ValueError("approval must be gate or autopilot")
     for sub in ("report", "visuals", "state", "outbox"):
         if (out / sub).exists():
             shutil.rmtree(out / sub)
@@ -163,11 +169,12 @@ def run(out: Path, *, live: bool = False, snapshot: Path | None = None, profile_
     with log.step("Designer", "Render report, analysis and three visuals; automatic QC") as s:
         rendered: dict[str, R.Rendered] = {}
         with R.Browser() as br:
-            rh = R.report_html(an, rep, profile, list(ds.sources.values()))
+            meta = {"run_id": run_id, "retrieved": datetime.fromisoformat(raw["captured_at"].replace("Z", "+00:00")).strftime("%Y-%m-%d %H:%M UTC")}
+            rh = R.report_html(an, rep, profile, list(ds.sources.values()), meta)
             (out / "state" / "report.html").write_text(rh, encoding="utf-8")
             rendered["report_pdf"] = br.pdf(rh, out / "report" / "weekly-market-pulse.pdf", "Weekly report")
             rendered["report_cover"] = br.png(rh, out / "report" / "weekly-market-pulse-p1.png", "Report cover", 794, 1123, selector=".page", scale=2)
-            bh = R.btc_html(an, btc, profile)
+            bh = R.btc_html(an, btc, profile, meta)
             (out / "state" / "btc.html").write_text(bh, encoding="utf-8")
             rendered["btc_pdf"] = br.pdf(bh, out / "report" / "bitcoin-technical-analysis.pdf", "Bitcoin analysis")
             rendered["btc_png"] = br.png(bh, out / "report" / "bitcoin-technical-analysis.png", "Bitcoin analysis image", 794, 1123, selector=".page", scale=2)
@@ -232,13 +239,32 @@ def run(out: Path, *, live: bool = False, snapshot: Path | None = None, profile_
         s.outputs.append(f"{len(pkgs)} packages, {sum(len(p.content.destinations) for p in pkgs.values())} destination plans")
 
     # 8. approval gate
-    with log.step("Approval gate", "Human approval bound to the exact content hash") as s:
-        s.status = "waiting"
-        s.outputs.append("Nothing can be published until a person approves each package for each destination")
+    title = ("Approval Gate on: a person approves each package, bound to its content hash" if mode == "gate" else
+             "Autopilot: packages that passed every check are approved by policy, bound to their content hash")
+    with log.step("Approval gate", title) as s:
         s.details.append(_tamper_test(pkgs["visual-pulse"]))
+        if mode == "gate":
+            s.status = "waiting"
+            s.outputs.append("Nothing can be published until a person approves each package for each destination")
+        else:
+            classes = set(profile.get("approval", {}).get("autopilot_classes", []))
+            n = 0
+            with Session.begin() as db:
+                for p in pkgs.values():
+                    c = p.content
+                    if c.content_class not in classes or c.checks.risk_level != "low":
+                        continue  # left for a person
+                    for d in c.destinations:
+                        decide(db, p.package_id, p.package_hash, d.destination_id, "approved", "policy:autopilot",
+                               policy_rule="autopilot.all_checks_passed", reason="verification, editor, compliance and design QC passed")
+                        n += 1
+            total = sum(len(p.content.destinations) for p in pkgs.values())
+            s.status = "done" if n == total else "waiting"
+            s.outputs.append(f"{n} of {total} destination plans approved by policy (all automatic checks passed); the rest wait for a person")
         s.outputs.append("Control test: an approval for the original hash was refused after a one-word caption edit")
 
     state = {"run_id": run_id, "created": datetime.now(timezone.utc).isoformat(timespec="seconds"), "live": live,
+             "approval_mode": mode, "retrieved": meta["retrieved"],
              "week": [ds.week_start.isoformat(), ds.week_end.isoformat()], "steps": [asdict(x) for x in log.steps],
              "packages": {k: {"package_id": p.package_id, "hash": p.package_hash} for k, p in pkgs.items()},
              "files": {k: str(r.path.relative_to(out)) for k, r in rendered.items()},
@@ -247,6 +273,8 @@ def run(out: Path, *, live: bool = False, snapshot: Path | None = None, profile_
                        "captions": {k: {lang: t.rendered for lang, t in v.items()} for k, v in caps.items()}},
              "claims": {t.key: [asdict(c) for c in t.claims] for t in texts + [summary, btc_post]}}
     (out / "state" / "run.json").write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
+    if mode == "autopilot":
+        publish_dry_run(out, Session)
     _log_decisions(out, state, Session)
     engine.dispose()
     from .site import write_site
