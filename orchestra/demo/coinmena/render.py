@@ -64,7 +64,8 @@ def P(an: Analysis, pid: str, style: str | None = None) -> str:
 # ------------------------------------------------------------------ weekly report (A4, light, print)
 
 
-def report_html(an: Analysis, T: dict, profile: dict, sources: list) -> str:
+def report_html(an: Analysis, T: dict, profile: dict, sources: list, run: dict) -> str:
+    """run: {"run_id", "retrieved"} — printed on every page so a reader can tie the report to its run log."""
     c = profile["colors"]
     lc = dict(c, background="#FFFFFF", text="#0E1630", muted="#5D6B8A", line="#E3E8F2", surface="#F4F6FB")
     btc = next(a for a in an.weekly if a.symbol == "BTC")
@@ -111,7 +112,8 @@ def report_html(an: Analysis, T: dict, profile: dict, sources: list) -> str:
     def short(u: str) -> str:
         u = u.split("://", 1)[-1]
         return u.split("&interval")[0] if "klines" in u else u.split("?")[0]
-    src_rows = "".join(f"<tr><td>{e(s.name)}</td><td>{s.as_of:%Y-%m-%d %H:%M} UTC</td><td class='mono'>{e(short(s.url))}</td>"
+    src_rows = "".join(f"<tr><td>{e(s.name)}</td><td>{s.as_of:%Y-%m-%d %H:%M}</td>"
+                       f"<td class='mono'><a href=\"{e(s.url)}\">{e(short(s.url))}</a></td>"
                        f"<td class='mono'>{s.sha256[:10]}</td></tr>" for s in sources)
     css = f"""{font_css()}
 @page{{size:A4;margin:0}}
@@ -142,16 +144,18 @@ p{{margin:4px 0 8px;text-align:justify}}
 table{{width:100%;border-collapse:collapse;font-size:8.8pt}} th{{text-align:left;color:{lc['muted']};font-weight:700;font-size:7.5pt;text-transform:uppercase;border-bottom:2px solid {lc['text']};padding:5px 4px}}
 td{{padding:5px 4px;border-bottom:1px solid {lc['line']};vertical-align:middle}} .mut{{color:{lc['muted']};font-size:8pt}}
 .small{{font-size:8.5pt;color:{lc['muted']}}} .mono{{font-family:monospace;font-size:7pt;word-break:break-all}}
-.src td{{padding:2px 4px;font-size:7.5pt;white-space:nowrap}} .src td.mono{{word-break:normal}}
+.src td{{padding:2px 4px;font-size:7.2pt;white-space:nowrap}} .src td.mono{{word-break:normal}} .src a{{color:{c['primary']};text-decoration:none}}
+.aff{{display:inline-block;background:#D63A4F;color:#fff;font-weight:800;font-size:10pt;padding:3px 12px;border-radius:4px;margin-left:8px;letter-spacing:.4px;vertical-align:top}}
 .chart svg{{width:100%;height:auto;display:block}}
 .foot{{position:absolute;left:15mm;right:15mm;bottom:8mm;display:flex;justify-content:space-between;font-size:7.5pt;color:{lc['muted']};border-top:1px solid {lc['line']};padding-top:4px}}
 .disc{{font-size:8pt;color:{lc['muted']};border:1px solid {lc['line']};border-radius:6px;padding:8px 10px;margin-top:10px}}
 """
     period = f"{P(an, 'week.start', 'date_short')} – {P(an, 'week.end')}"
     top = (f'<div class="top"><div class="brand">{e(profile["name"])} <span>Research</span></div>'
-           f'<div class="meta">Weekly Market Pulse · {period}<br>Prepared by ORCHESTRA AI · demo for {e(profile["name"])}</div></div>')
-    foot = lambda n: (f'<div class="foot"><span>{e(profile["disclaimer"]["en"])}</span><span>{n} / 3</span></div>')  # noqa: E731
-    p1 = (f'<div class="page">{top}<span class="kicker">WEEKLY MARKET PULSE</span><h1>{rich(T["headline"])}</h1>'
+           f'<div class="meta">Weekly Market Pulse · {period}<br>Prepared by {e(profile["presenter"])} · {e(profile["affiliation"])}</div></div>')
+    foot = lambda n: (f'<div class="foot"><span>{e(profile["disclaimer"]["en"])}</span>'  # noqa: E731
+                      f'<span>{e(profile["presenter"])} · Run {e(run["run_id"])} · {n} / 3</span></div>')
+    p1 = (f'<div class="page">{top}<span class="kicker">WEEKLY MARKET PULSE</span><span class="aff">{e(profile["affiliation"].upper())}</span><h1>{rich(T["headline"])}</h1>'
           f'<div class="dek">{rich(T["dek"])}</div><div class="kpis">{kp}</div>'
           f'<div class="cols"><div><h2>Key takeaways</h2><ul>{take}</ul><h2>Market overview</h2><p>{rich(T["overview"])}</p></div>'
           f'<div><h2>Weekly performance</h2><div class="card chart">{bars}</div><p class="small">Change from Monday open to Sunday close (UTC), Binance spot USDT pairs.</p></div></div>'
@@ -161,26 +165,29 @@ td{{padding:5px 4px;border-bottom:1px solid {lc['line']};vertical-align:middle}}
           f'<th>Binance volume</th><th>Market cap</th><th>7 days</th></tr>{rows}</table>'
           f'<div class="cols" style="margin-top:12px"><div><h2>Ethereum and altcoins</h2><p>{rich(T["alts"])}</p>{fg_card}</div>'
           f'<div>{side}</div></div>{foot(2)}</div>')
-    btc_chart = charts.btc_technical(an.btc_bars, lc, days=120, width=1000, height=430, panels=False,
+    btc_chart = charts.btc_technical(an.btc_bars, lc, days=120, width=1000, height=370, panels=False,
                                      levels={"Support": an.points["btc.support"].value, "Resistance": an.points["btc.resistance"].value}
                                      if "btc.support" in an.points and "btc.resistance" in an.points else None)
     p3 = (f'<div class="page">{top}<h2>Bitcoin: what to watch</h2><div class="card chart">{btc_chart}</div>'
           f'<div class="cols"><div><ul>{watch}</ul><p class="small">The full technical view is in the separate “Bitcoin Technical Analysis” note.</p></div>'
           f'<div class="card"><h4>How this report was made</h4><p class="small">Data agent → verification agent (freshness, completeness, two-source price check) → analysts → writer → '
           f'editor (every number traced to data) → compliance (no advice, no predictions, disclaimer) → designer QC → human approval bound to the content hash.</p></div></div>'
-          f'<h2>Sources</h2><table class="src"><tr><th>Source</th><th>As of</th><th>Endpoint</th><th>Data hash</th></tr>{src_rows}</table>'
+          f'<h2>Sources and verification</h2><p class="small">Run <b>{e(run["run_id"])}</b> · data retrieved {e(run["retrieved"])} from public endpoints (no keys). '
+          f'Closed daily candles do not change, so every Binance figure can be checked against the linked series; CoinGecko and '
+          f'alternative.me links show today’s values, and the hash identifies the exact copy used (kept with the run).</p>'
+          f'<table class="src"><tr><th>Source</th><th>Data as of (UTC)</th><th>Link</th><th>Data hash</th></tr>{src_rows}</table>'
           f'<div class="disc"><b>Important:</b> {e(profile["disclaimer"]["en"])} Figures are computed in code from the sources above; '
-          f'weekly figures use Binance spot prices and may differ from other venues. This is a demo prepared by {e(profile["presenter"])} '
-          f'with ORCHESTRA AI and is not an official {e(profile["name"])} publication.</div>{foot(3)}</div>')
+          f'weekly figures use Binance spot prices and may differ from other venues. {e(profile["affiliation"])}: prepared by '
+          f'{e(profile["presenter"])} as a proposal; not an official {e(profile["name"])} publication.</div>{foot(3)}</div>')
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><style>{css}</style></head><body>{p1}{p2}{p3}</body></html>'
 
 
 # ------------------------------------------------------------------ Bitcoin analysis (A4, dark)
 
 
-def btc_html(an: Analysis, T: dict, profile: dict) -> str:
+def btc_html(an: Analysis, T: dict, profile: dict, run: dict) -> str:
     c = profile["colors"]
-    chart = charts.btc_technical(an.btc_bars, c, days=150, width=1000, height=600, panels=True,
+    chart = charts.btc_technical(an.btc_bars, c, days=150, width=1000, height=560, panels=True,
                                  levels={"Support": an.points["btc.support"].value, "Resistance": an.points["btc.resistance"].value})
     tiles = [("Close", "btc.ta.close"), ("Trend", None), ("RSI (14)", "btc.rsi"), ("ATR (14)", "btc.atr")]
     tl = ""
@@ -214,17 +221,18 @@ table{{width:100%;border-collapse:collapse;font-size:9pt}} td{{padding:4px 6px;b
 .up{{color:{c['positive']}}} .dn{{color:{c['negative']}}}
 ul{{padding-left:16px;font-size:9.4pt}} li.bullish::marker{{color:{c['positive']}}} li.bearish::marker{{color:{c['negative']}}}
 .small{{font-size:7.8pt;color:{c['muted']}}}
+.aff{{display:inline-block;border:1.5px solid {c['negative']};color:{c['negative']};font-weight:800;font-size:8pt;padding:1px 8px;border-radius:3px;margin-left:6px;letter-spacing:.3px}}
 .foot{{position:absolute;left:14mm;right:14mm;bottom:7mm;font-size:7.5pt;color:{c['muted']};border-top:1px solid {c['line']};padding-top:4px}}
 """
     body = (f'<div class="page"><div class="top"><div class="brand">{e(profile["name"])} <span>Research</span></div>'
-            f'<div class="meta">Bitcoin Technical Analysis · close of {P(an, "btc.ta.asof")}<br>Prepared by ORCHESTRA AI · demo</div></div>'
-            f'<span class="kicker">EXCLUSIVE · BTC/USDT DAILY</span><h1>{rich(T["headline"])}</h1><div class="kpis">{tl}</div>'
+            f'<div class="meta">Bitcoin Technical Analysis · close of {P(an, "btc.ta.asof")}<br>Prepared by {e(profile["presenter"])} · Run {e(run["run_id"])}</div></div>'
+            f'<span class="kicker">EXCLUSIVE · BTC/USDT DAILY</span><span class="aff">{e(profile["affiliation"].upper())}</span><h1>{rich(T["headline"])}</h1><div class="kpis">{tl}</div>'
             f'<div class="chart">{chart}</div>'
             f'<div class="cols"><div><h2>Where price stands</h2><p>{rich(T["summary"])}</p><h2>Momentum</h2><p>{rich(T["momentum"])}</p>'
             f'<h2>Volatility</h2><p>{rich(T["volatility"])}</p><h2>Levels</h2><p>{rich(T["levels"])}</p></div>'
             f'<div><h2>Reference levels</h2><table>{lrows}</table><h2>Signals</h2><ul>{sig}</ul>'
             f'<h2>Method</h2><p class="small">{rich(T["method"])}</p></div></div>'
-            f'<div class="foot">{e(profile["disclaimer"]["en"])} Demo by {e(profile["presenter"])} with ORCHESTRA AI; not an official {e(profile["name"])} publication.</div></div>')
+            f'<div class="foot">{e(profile["disclaimer"]["en"])} {e(profile["affiliation"])}: prepared by {e(profile["presenter"])}; not an official {e(profile["name"])} publication. Data: Binance BTC/USDT, retrieved {e(run["retrieved"])}.</div></div>')
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>'
 
 
@@ -236,7 +244,7 @@ def _slide_css(c: dict) -> str:
 *{{box-sizing:border-box;margin:0;padding:0}}
 html,body{{width:{SLIDE_W}px;height:{SLIDE_H}px;overflow:hidden;background:{c['background']}}}
 body{{font-family:Vazirmatn,sans-serif;color:{c['text']}}}
-.s{{position:relative;width:{SLIDE_W}px;height:{SLIDE_H}px;padding:76px 72px 130px;display:flex;flex-direction:column;gap:30px;
+.s{{position:relative;width:{SLIDE_W}px;height:{SLIDE_H}px;padding:76px 72px 156px;display:flex;flex-direction:column;gap:30px;
   background:radial-gradient(1100px 700px at 110% -10%,{c['surface2']} 0%,{c['background']} 62%)}}
 .grid{{position:absolute;inset:0;background-image:linear-gradient({c['line']}55 1px,transparent 1px),linear-gradient(90deg,{c['line']}55 1px,transparent 1px);background-size:60px 60px;opacity:.35;pointer-events:none}}
 .head{{display:flex;justify-content:space-between;align-items:center;position:relative}}
@@ -251,7 +259,7 @@ h1{{font-size:96px;line-height:1.02;font-weight:800;position:relative}} h1 em{{f
 .card{{background:{c['surface']}ee;border:1px solid {c['line']};border-radius:28px;padding:30px;position:relative}} .card svg{{width:100%;height:auto;display:block}}
 .note{{font-size:26px;color:{c['muted']};position:relative}}
 .foot{{position:absolute;left:72px;right:72px;bottom:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;font-size:20px;color:{c['muted']}}}
-.foot .disc{{max-width:740px;line-height:1.35}} .foot > div:last-child{{white-space:nowrap}}
+.foot .disc{{max-width:560px;line-height:1.35}} .foot .right{{white-space:nowrap;text-align:right;line-height:1.4}} .foot .right b{{color:{c['accent']}}}
 .body{{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;min-height:0}}
 """
 
@@ -260,7 +268,8 @@ def _slide(c: dict, profile: dict, tag: str, inner: str, period: str) -> str:
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><style>{_slide_css(c)}</style></head><body>'
             f'<div class="s"><div class="grid"></div><div class="head"><div class="brand">{e(profile["name"])}<span> Research</span></div>'
             f'<div class="tag">{e(tag)}</div></div>{inner}'
-            f'<div class="foot"><div class="disc">{e(profile["disclaimer"]["en"])}</div><div>{period}</div></div></div></body></html>')
+            f'<div class="foot"><div class="disc">{e(profile["disclaimer"]["en"])}</div><div class="right"><b>{e(profile["affiliation"])}</b><br>'
+            f'{e(profile["presenter"])} · {period}</div></div></div></body></html>')
 
 
 def slides_html(an: Analysis, profile: dict) -> dict[str, str]:
@@ -292,10 +301,10 @@ def slides_html(an: Analysis, profile: dict) -> dict[str, str]:
                     f'<div class="note">Binance spot USDT pairs · {e(an.labels["leader_name"])} led, {e(an.labels["laggard_name"])} lagged</div></div>', period)
     chart = charts.btc_technical(an.btc_bars, c, days=90, width=940, height=470, panels=False, font_scale=1.5,
                                  levels={"Support": an.points["btc.support"].value, "Resistance": an.points["btc.resistance"].value})
-    lv_k = k("Close", "btc.ta.close", "btc.ta.d1") + k("RSI (14)", "btc.rsi", dtxt=an.labels["rsi_zone"].capitalize())
+    lv_k = k("Close", "btc.ta.close", "btc.ta.d1") + k("RSI (14)", "btc.rsi", dtxt=an.labels["rsi_zone"].capitalize() + " (indicator label)")
     levels = _slide(c, profile, "BTC LEVELS", f'<div class="body"><h1 style="font-size:84px">Bitcoin:<br><em>the levels</em></h1>'
                     f'<div class="card" style="padding:22px">{chart}</div><div class="kpis">{lv_k}</div>'
-                    f'<div class="note">Daily candles to {P(an, "btc.ta.asof")} · SMA 20/50/200 · reference levels, not forecasts</div></div>', period)
+                    f'<div class="note">Daily candles to {P(an, "btc.ta.asof")} · SMA 20/50/200 · reference levels, not forecasts or signals</div></div>', period)
     return {"pulse": pulse, "movers": movers, "levels": levels}
 
 

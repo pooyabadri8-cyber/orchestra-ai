@@ -1,9 +1,9 @@
 {
- "platform": "telegram",
+ "platform": "instagram",
  "mode": "photo",
  "caption": "Winners and laggards of the week\n\nDogecoin led the large caps with +3.85%, while Avalanche lagged with -4.48%. 4 of 9 assets ended the week higher. Bitcoin: -2.05%. Ethereum: -3.95%.\n\nFor information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital.\n#CoinMENA #Bitcoin #Crypto",
  "images": [
-  "pkg_69ce282f5c0937dbee22.png"
+  "pkg_eac818722178a46cfad9.png"
  ],
- "package_hash": "69ce282f5c0937dbee220cf4d38b09cc3f1cb8a1a750018be00c391759f6c832"
+ "package_hash": "eac818722178a46cfad909be81a54c1507be911e4d0de82b7d4f0da92a804241"
 }

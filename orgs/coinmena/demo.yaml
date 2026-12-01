@@ -2,7 +2,9 @@
 # Everything the demo writes is checked against these rules before it can be approved.
 org_id: coinmena_demo
 name: CoinMENA
-presenter: HARMOVIA
+presenter: HARMOVIA AI
+# Shown on every cover and page: this is a proposal demo, not a CoinMENA product.
+affiliation: Demo – Not affiliated with CoinMENA
 tagline: Autonomous Crypto Content Operations
 languages: [en, ar]
 # Assets covered by the weekly report (Binance USDT pairs; daily candles).
@@ -50,6 +52,13 @@ guard_phrases:
     - will reach
     - price target
     - to the moon
+    # direction or timing language: describe indicator states, never what price is likely to do
+    - more likely
+    - likely to
+    - expected to
+    - poised to
+    - rebound
+    - pullback
     - 100x
     - halal
     - shariah compliant
@@ -64,6 +73,8 @@ guard_phrases:
     - بدون مخاطر
     - ننصح بشراء
     - حلال
+    - من المتوقع
+    - مرجح
     - متوافق مع الشريعة
 disclaimer:
   en: "For information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital."
@@ -71,6 +82,12 @@ disclaimer:
 hashtags:
   en: '#CoinMENA #Bitcoin #Crypto'
   ar: '#كوين_مينا #بيتكوين #العملات_المشفرة'
+# Approval: "gate" = a person approves each package for each destination (default).
+# "autopilot" = a package that passed every automatic check is approved by policy and published; anything that
+# failed a check still stops. Autopilot decisions are recorded as policy decisions in the audit log.
+approval:
+  mode: gate
+  autopilot_classes: [crypto_social_visual, crypto_weekly_report, crypto_btc_analysis]
 destinations:
   - {id: cm_instagram, platform: instagram, label: Instagram (EN)}
   - {id: cm_telegram_en, platform: telegram, label: Telegram channel (EN)}
