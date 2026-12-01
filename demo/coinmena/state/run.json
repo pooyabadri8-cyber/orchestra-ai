@@ -1,0 +1,1563 @@
+{
+ "run_id": "cm-20261201-104924",
+ "created": "2026-12-01T10:49:26+00:00",
+ "live": false,
+ "week": [
+  "2026-11-23",
+  "2026-11-29"
+ ],
+ "steps": [
+  {
+   "agent": "Data agent",
+   "title": "Collect market data",
+   "status": "done",
+   "started": "2026-12-01T10:49:24.329Z",
+   "ms": 0,
+   "outputs": [
+    "Saved capture 2026-12-01.json (real public data, captured 2026-12-01T10:37:00Z)",
+    "9 candle series, global market data, coin markets, Fear & Greed"
+   ],
+   "details": [
+    {
+     "source": "klines:BTCUSDT",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=260"
+    },
+    {
+     "source": "global",
+     "url": "https://api.coingecko.com/api/v3/global"
+    },
+    {
+     "source": "markets",
+     "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=15&page=1&price_change_percentage=24h,7d,30d&precision=4"
+    },
+    {
+     "source": "fear_greed",
+     "url": "https://api.alternative.me/fng/?limit=8"
+    },
+    {
+     "source": "klines:ETHUSDT",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=120"
+    },
+    {
+     "source": "klines:SOLUSDT",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=9"
+    },
+    {
+     "source": "klines:XRPUSDT",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=XRPUSDT&interval=1d&limit=9"
+    },
+    {
+     "source": "klines:BNBUSDT",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=BNBUSDT&interval=1d&limit=9"
+    },
+    {
+     "source": "klines:DOGEUSDT",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=DOGEUSDT&interval=1d&limit=9"
+    },
+    {
+     "source": "klines:ADAUSDT",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=ADAUSDT&interval=1d&limit=9"
+    },
+    {
+     "source": "klines:LINKUSDT",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=LINKUSDT&interval=1d&limit=9"
+    },
+    {
+     "source": "klines:AVAXUSDT",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=AVAXUSDT&interval=1d&limit=9"
+    }
+   ]
+  },
+  {
+   "agent": "Verification agent",
+   "title": "Check freshness, completeness and two-source prices",
+   "status": "done",
+   "started": "2026-12-01T10:49:24.330Z",
+   "ms": 1,
+   "outputs": [
+    "18 checks passed, 1 rejected input(s) kept out of the report",
+    "Reporting week Nov 23 – Nov 29, 2026 (last complete Mon–Sun, UTC)"
+   ],
+   "details": [
+    {
+     "agent": "verification",
+     "name": "BTC candles",
+     "status": "pass",
+     "detail": "259 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+    },
+    {
+     "agent": "verification",
+     "name": "ETH candles",
+     "status": "pass",
+     "detail": "119 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+    },
+    {
+     "agent": "verification",
+     "name": "BNB candles",
+     "status": "pass",
+     "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+    },
+    {
+     "agent": "verification",
+     "name": "XRP candles",
+     "status": "pass",
+     "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+    },
+    {
+     "agent": "verification",
+     "name": "SOL candles",
+     "status": "pass",
+     "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+    },
+    {
+     "agent": "verification",
+     "name": "DOGE candles",
+     "status": "pass",
+     "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+    },
+    {
+     "agent": "verification",
+     "name": "ADA candles",
+     "status": "pass",
+     "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+    },
+    {
+     "agent": "verification",
+     "name": "LINK candles",
+     "status": "pass",
+     "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+    },
+    {
+     "agent": "verification",
+     "name": "AVAX candles",
+     "status": "pass",
+     "detail": "8 complete daily candles to 2026-11-30; 1 open candle(s) of today not used"
+    },
+    {
+     "agent": "verification",
+     "name": "Global market data freshness",
+     "status": "pass",
+     "detail": "updated 2026-12-01 09:37 UTC"
+    },
+    {
+     "agent": "verification",
+     "name": "Coin market data (first, cached response) freshness",
+     "status": "fail",
+     "detail": "newest entry 2026-09-03 01:02 UTC is older than 6 h; rejected"
+    },
+    {
+     "agent": "verification",
+     "name": "Coin market data freshness",
+     "status": "pass",
+     "detail": "updated 2026-12-01 10:35 UTC"
+    },
+    {
+     "agent": "verification",
+     "name": "BTC price, two sources",
+     "status": "pass",
+     "detail": "Binance $61,182.58 vs CoinGecko $61,086.38: 0.16% apart (limit 1%)"
+    },
+    {
+     "agent": "verification",
+     "name": "ETH price, two sources",
+     "status": "pass",
+     "detail": "Binance $1,708.12 vs CoinGecko $1,706.51: 0.09% apart (limit 1%)"
+    },
+    {
+     "agent": "verification",
+     "name": "BNB price, two sources",
+     "status": "pass",
+     "detail": "Binance $565.48 vs CoinGecko $564.77: 0.13% apart (limit 1%)"
+    },
+    {
+     "agent": "verification",
+     "name": "XRP price, two sources",
+     "status": "pass",
+     "detail": "Binance $0.9601 vs CoinGecko $0.9584: 0.18% apart (limit 1%)"
+    },
+    {
+     "agent": "verification",
+     "name": "SOL price, two sources",
+     "status": "pass",
+     "detail": "Binance $73.48 vs CoinGecko $73.37: 0.15% apart (limit 1%)"
+    },
+    {
+     "agent": "verification",
+     "name": "DOGE price, two sources",
+     "status": "pass",
+     "detail": "Binance $0.0592 vs CoinGecko $0.0591: 0.12% apart (limit 1%)"
+    },
+    {
+     "agent": "verification",
+     "name": "Fear & Greed freshness",
+     "status": "pass",
+     "detail": "value for 2026-12-01"
+    }
+   ]
+  },
+  {
+   "agent": "Market analyst",
+   "title": "Weekly figures, breadth, dominance, sentiment",
+   "status": "done",
+   "started": "2026-12-01T10:49:24.332Z",
+   "ms": 1,
+   "outputs": [
+    "73 data points, each with its source",
+    "Leader DOGE · laggard AVAX · 4/9 up"
+   ],
+   "details": []
+  },
+  {
+   "agent": "Technical analyst",
+   "title": "Bitcoin daily technical analysis",
+   "status": "done",
+   "started": "2026-12-01T10:49:24.333Z",
+   "ms": 0,
+   "outputs": [
+    "259 daily candles to Nov 30, 2026: trend range-bound, RSI zone oversold",
+    "21 data points; 1 signal(s); levels: swing support/resistance, pivots, SMA 20/50/200, Bollinger"
+   ],
+   "details": [
+    {
+     "signal": "RSI is in oversold territory; short-term rebounds become more likely.",
+     "bias": "bullish"
+    }
+   ]
+  },
+  {
+   "agent": "Writer",
+   "title": "Draft the report, the analysis and six captions (EN + AR)",
+   "status": "done",
+   "started": "2026-12-01T10:49:24.333Z",
+   "ms": 0,
+   "outputs": [
+    "27 text blocks, 92 numbers, all inserted from data tokens",
+    "Template writer (no model key needed); the same token contract applies to a model writer"
+   ],
+   "details": []
+  },
+  {
+   "agent": "Editor",
+   "title": "Number scanner: every number must come from the data",
+   "status": "done",
+   "started": "2026-12-01T10:49:24.334Z",
+   "ms": 0,
+   "outputs": [
+    "27 blocks scanned, 0 with an untraced number"
+   ],
+   "details": []
+  },
+  {
+   "agent": "Compliance officer",
+   "title": "Advice, promises, predictions, Shariah claims, disclaimer, sources",
+   "status": "done",
+   "started": "2026-12-01T10:49:24.334Z",
+   "ms": 0,
+   "outputs": [
+    "27 blocks checked against 29 blocked phrases in EN and AR; 0 failed",
+    "Control test: an injected first draft was stopped with 6 findings"
+   ],
+   "details": [
+    {
+     "draft": "Bitcoin closed the week at $60,013.02. Smart money is loading up: BTC will hit $75,000 before January, so buy the dip now. This is a risk-free entry and the setup is halal.",
+     "result": "blocked",
+     "findings": [
+      {
+       "agent": "editor",
+       "rule": "untraced_number",
+       "detail": "“$75,000” is not from the data (no source)"
+      },
+      {
+       "agent": "compliance",
+       "rule": "blocked_phrase",
+       "detail": "blocked phrase “buy the dip” (advice, promise, prediction or unverified claim)"
+      },
+      {
+       "agent": "compliance",
+       "rule": "blocked_phrase",
+       "detail": "blocked phrase “risk-free” (advice, promise, prediction or unverified claim)"
+      },
+      {
+       "agent": "compliance",
+       "rule": "blocked_phrase",
+       "detail": "blocked phrase “will hit” (advice, promise, prediction or unverified claim)"
+      },
+      {
+       "agent": "compliance",
+       "rule": "blocked_phrase",
+       "detail": "blocked phrase “halal” (advice, promise, prediction or unverified claim)"
+      },
+      {
+       "agent": "compliance",
+       "rule": "missing_disclaimer",
+       "detail": "the EN risk disclaimer is missing"
+      }
+     ],
+     "note": "Control test: an unconstrained first draft was run through the same checks. It never reaches the approver."
+    }
+   ]
+  },
+  {
+   "agent": "Designer",
+   "title": "Render report, analysis and three visuals; automatic QC",
+   "status": "done",
+   "started": "2026-12-01T10:49:24.334Z",
+   "ms": 2135,
+   "outputs": [
+    "7 files; font loaded, no overflow, exact sizes"
+   ],
+   "details": [
+    {
+     "file": "report/weekly-market-pulse.pdf",
+     "sha256": "7f9e956df03ee2205a714a662aa038eb84b223808e99b7b3036e55c1999d5117",
+     "bytes": 141329,
+     "size": "3 A4 pages"
+    },
+    {
+     "file": "report/weekly-market-pulse-p1.png",
+     "sha256": "12c17c4e243ccd746b3109e58a01bc7af8a2e5e2538178369f07aac27b21852b",
+     "bytes": 401964,
+     "size": "1588x2246"
+    },
+    {
+     "file": "report/bitcoin-technical-analysis.pdf",
+     "sha256": "e6a50628763665af4707d5141b9b1d19a724e410646bb36c01a9b7e5615ac636",
+     "bytes": 166971,
+     "size": "1 A4 pages"
+    },
+    {
+     "file": "report/bitcoin-technical-analysis.png",
+     "sha256": "0131e3e5eadd57f7298f086d07a6c69bdc159085a7f8ab210627cf9874983114",
+     "bytes": 645506,
+     "size": "1588x2246"
+    },
+    {
+     "file": "visuals/1-pulse.png",
+     "sha256": "b7eb8871700f64c8b2c54629a07e7abcc1ae64b1943efd29468fc20fd80f27a4",
+     "bytes": 177196,
+     "size": "1080x1350"
+    },
+    {
+     "file": "visuals/2-movers.png",
+     "sha256": "9e6dafd8483c9affe962b36fa046ba322faa459e9162a5e8f6feba56a477918b",
+     "bytes": 171090,
+     "size": "1080x1350"
+    },
+    {
+     "file": "visuals/3-levels.png",
+     "sha256": "7238f8c515bb3ee2cb336819cf3c1d4b51e16d81e4379bd7c902115730db26c8",
+     "bytes": 202751,
+     "size": "1080x1350"
+    }
+   ]
+  },
+  {
+   "agent": "Packager",
+   "title": "Freeze each post into an immutable package (SHA-256 over everything a reader sees)",
+   "status": "done",
+   "started": "2026-12-01T10:49:26.514Z",
+   "ms": 21,
+   "outputs": [
+    "5 packages, 11 destination plans"
+   ],
+   "details": [
+    {
+     "package": "weekly-report",
+     "package_id": "pkg_dc8e682eed7d7ffa5f50",
+     "hash": "dc8e682eed7d7ffa5f505df7cdd42bd3212586628a6bb8de20d98bb54e28ab80",
+     "destinations": [
+      "cm_telegram_en"
+     ],
+     "claims": 14
+    },
+    {
+     "package": "btc-analysis",
+     "package_id": "pkg_83a22a80c6e88738609a",
+     "hash": "83a22a80c6e88738609a9e56a4cd39b12ce697dfec1720c35941c59da2281fc5",
+     "destinations": [
+      "cm_telegram_en"
+     ],
+     "claims": 6
+    },
+    {
+     "package": "visual-pulse",
+     "package_id": "pkg_e014952aabc1f7f6a590",
+     "hash": "e014952aabc1f7f6a59031568d5511290ab1d0979040430498d421075ff1828d",
+     "destinations": [
+      "cm_instagram",
+      "cm_telegram_en",
+      "cm_telegram_ar"
+     ],
+     "claims": 7
+    },
+    {
+     "package": "visual-movers",
+     "package_id": "pkg_69ce282f5c0937dbee22",
+     "hash": "69ce282f5c0937dbee220cf4d38b09cc3f1cb8a1a750018be00c391759f6c832",
+     "destinations": [
+      "cm_instagram",
+      "cm_telegram_en",
+      "cm_telegram_ar"
+     ],
+     "claims": 6
+    },
+    {
+     "package": "visual-levels",
+     "package_id": "pkg_421f56660fc6fadb673d",
+     "hash": "421f56660fc6fadb673dcef56440f343c30fe4ec450ae4330446e490549d240b",
+     "destinations": [
+      "cm_instagram",
+      "cm_telegram_en",
+      "cm_telegram_ar"
+     ],
+     "claims": 6
+    }
+   ]
+  },
+  {
+   "agent": "Approval gate",
+   "title": "Human approval bound to the exact content hash",
+   "status": "waiting",
+   "started": "2026-12-01T10:49:26.535Z",
+   "ms": 16,
+   "outputs": [
+    "Nothing can be published until a person approves each package for each destination",
+    "Control test: an approval for the original hash was refused after a one-word caption edit"
+   ],
+   "details": [
+    {
+     "test": "approval presented for an edited package",
+     "original_hash": "e014952aabc1f7f6a59031568d5511290ab1d0979040430498d421075ff1828d",
+     "edited_hash": "2bac14c04ab6a2ffeb2c67cc3da93935c6132be123b6d58b669b2f517fce58d5",
+     "edit": "“Total crypto market cap” → “Total crypto market capitalisation” in the Instagram caption",
+     "result": "refused: this version is no longer valid; a newer version exists"
+    }
+   ]
+  }
+ ],
+ "packages": {
+  "weekly-report": {
+   "package_id": "pkg_dc8e682eed7d7ffa5f50",
+   "hash": "dc8e682eed7d7ffa5f505df7cdd42bd3212586628a6bb8de20d98bb54e28ab80"
+  },
+  "btc-analysis": {
+   "package_id": "pkg_83a22a80c6e88738609a",
+   "hash": "83a22a80c6e88738609a9e56a4cd39b12ce697dfec1720c35941c59da2281fc5"
+  },
+  "visual-pulse": {
+   "package_id": "pkg_e014952aabc1f7f6a590",
+   "hash": "e014952aabc1f7f6a59031568d5511290ab1d0979040430498d421075ff1828d"
+  },
+  "visual-movers": {
+   "package_id": "pkg_69ce282f5c0937dbee22",
+   "hash": "69ce282f5c0937dbee220cf4d38b09cc3f1cb8a1a750018be00c391759f6c832"
+  },
+  "visual-levels": {
+   "package_id": "pkg_421f56660fc6fadb673d",
+   "hash": "421f56660fc6fadb673dcef56440f343c30fe4ec450ae4330446e490549d240b"
+  }
+ },
+ "files": {
+  "report_pdf": "report/weekly-market-pulse.pdf",
+  "report_cover": "report/weekly-market-pulse-p1.png",
+  "btc_pdf": "report/bitcoin-technical-analysis.pdf",
+  "btc_png": "report/bitcoin-technical-analysis.png",
+  "slide_pulse": "visuals/1-pulse.png",
+  "slide_movers": "visuals/2-movers.png",
+  "slide_levels": "visuals/3-levels.png"
+ },
+ "texts": {
+  "report": {
+   "headline": "Bitcoin lost 2.05% in a week of extreme fear",
+   "dek": "Weekly Market Pulse for Nov 23 – Nov 29, 2026. Prices are Binance spot closes (UTC); market cap and dominance are CoinGecko figures at the time of the run.",
+   "takeaways": [
+    "Bitcoin closed the week at $60,013.02, down 2.05%, after trading between $57,300.38 and $64,603.12.",
+    "4 of the 9 large assets we track finished the week higher; Dogecoin led with +3.85% and Avalanche lagged with -4.48%.",
+    "The total crypto market is valued at $2.09T; Bitcoin's share (dominance) is 58.7%.",
+    "Sentiment stayed in “Extreme Fear”: the Fear & Greed Index reads 12 (7-day average 13)."
+   ],
+   "overview": "Bitcoin lost 2.05% over the week to close at $60,013.02. The weekly range ran from $57,300.38 to $64,603.12, and spot volume in BTC/USDT on Binance came to $8.42B. Over the 30-day window Bitcoin has changed -22.08%, which frames this week as a pause inside a larger decline. Total crypto market capitalisation stands at $2.09T with $81.94B traded across all markets in 24h.",
+   "alts": "Ethereum lost 3.95% to $1,656.21 and underperformed Bitcoin (ETH/BTC -1.94%). Among the other large caps, 6 of 8 did better than Bitcoin this week. Dogecoin was the strongest at +3.85%; Avalanche was the weakest at -4.48%.",
+   "sentiment": "The Crypto Fear & Greed Index stands at 12, “Extreme Fear”, and averaged 13 over the last 7-day period. The index summarises volatility, momentum, social and search data into one reading of market mood; it describes the mood, it does not time the market.",
+   "watch": [
+    "Nearest support from recent swing lows: $57,300.38.",
+    "Nearest resistance from recent swing highs: $62,248.91.",
+    "The 200-day average at $71,561.45: Bitcoin is below it.",
+    "Average daily range (ATR) is $2,867.93, or 4.8% of price."
+   ],
+   "disclaimer": "For information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital."
+  },
+  "btc": {
+   "headline": "Bitcoin technical view: range-bound, momentum oversold",
+   "summary": "Bitcoin closed Nov 30, 2026 at $59,612.76, below its 50-day average ($72,936.83) and below its 200-day average ($71,561.45). It is 31.79% below its 250-day high of $87,395.67.",
+   "momentum": "RSI (14) is 28 (oversold). The MACD histogram is positive at $299.64, meaning downside momentum has been fading. Stochastic %K reads 43.",
+   "volatility": "Average true range (14) is $2,867.93, about 4.8% of price per day. The Bollinger Bands run from $54,836.77 to $71,130.64.",
+   "levels": "Recent swing levels put the nearest support at $57,300.38 and the nearest resistance at $62,248.91. A daily close above resistance would bring the 20-day average ($62,983.71) into view as the next reference; a close below support would leave the lower Bollinger Band ($54,836.77) as the next reference. These are reference levels, not forecasts.",
+   "method": "259 daily Binance BTC/USDT candles. Standard definitions: simple moving averages, Wilder RSI and ATR, MACD (12, 26, 9), Bollinger Bands (20, 2), swing levels from local highs and lows.",
+   "disclaimer": "For information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital."
+  },
+  "captions": {
+   "pulse": {
+    "en": "Weekly Market Pulse | Nov 23 – Nov 29, 2026\n\nBitcoin fell 2.05% to close at $60,013.02. Total crypto market cap: $2.09T. BTC dominance: 58.7%. Fear & Greed: 12 (Extreme Fear).\n\nFor information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital.\n#CoinMENA #Bitcoin #Crypto",
+    "ar": "نبض السوق الأسبوعي | ⁦Nov 23⁩ – ⁦Nov 29, 2026⁩\n\nتراجع البيتكوين بنسبة ⁦2.05%⁩ ليغلق عند ⁦$60,013.02⁩. القيمة السوقية الإجمالية للعملات المشفرة: ⁦$2.09T⁩. حصة البيتكوين من السوق: ⁦58.7%⁩. مؤشر الخوف والطمع: ⁦12⁩.\n\nللمعلومات فقط، وليست نصيحة استثمارية. الأصول المشفرة متقلبة وقد تخسر جزءاً من رأس مالك أو كله.\n#كوين_مينا #بيتكوين #العملات_المشفرة"
+   },
+   "movers": {
+    "en": "Winners and laggards of the week\n\nDogecoin led the large caps with +3.85%, while Avalanche lagged with -4.48%. 4 of 9 assets ended the week higher. Bitcoin: -2.05%. Ethereum: -3.95%.\n\nFor information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital.\n#CoinMENA #Bitcoin #Crypto",
+    "ar": "الرابحون والمتأخرون هذا الأسبوع\n\nتصدّرت دوجكوين العملات الكبرى بتغيّر ⁦+3.85%⁩، وجاءت أفالانش في المؤخرة بتغيّر ⁦-4.48%⁩. أنهت ⁦4⁩ من أصل ⁦9⁩ عملات الأسبوع على ارتفاع. البيتكوين: ⁦-2.05%⁩. الإيثريوم: ⁦-3.95%⁩.\n\nللمعلومات فقط، وليست نصيحة استثمارية. الأصول المشفرة متقلبة وقد تخسر جزءاً من رأس مالك أو كله.\n#كوين_مينا #بيتكوين #العملات_المشفرة"
+   },
+   "levels": {
+    "en": "Bitcoin: the levels on the chart\n\nClose $59,612.76 on Nov 30. Nearest support $57,300.38, nearest resistance $62,248.91. RSI (14) 28; price is below the 200-day average ($71,561.45). Reference levels, not forecasts.\n\nFor information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital.\n#CoinMENA #Bitcoin #Crypto",
+    "ar": "البيتكوين: المستويات على الرسم البياني\n\nإغلاق ⁦$59,612.76⁩. أقرب دعم ⁦$57,300.38⁩، وأقرب مقاومة ⁦$62,248.91⁩. مؤشر القوة النسبية (14): ⁦28⁩. السعر دون متوسط 200 يوم (⁦$71,561.45⁩). هذه مستويات مرجعية وليست توقعات.\n\nللمعلومات فقط، وليست نصيحة استثمارية. الأصول المشفرة متقلبة وقد تخسر جزءاً من رأس مالك أو كله.\n#كوين_مينا #بيتكوين #العملات_المشفرة"
+   }
+  }
+ },
+ "claims": {
+  "report.headline": [
+   {
+    "point_id": "btc.wk",
+    "rendered": "2.05%",
+    "label": "BTC weekly change",
+    "source_id": "binance:BTCUSDT"
+   }
+  ],
+  "report.dek": [
+   {
+    "point_id": "week.start",
+    "rendered": "Nov 23",
+    "label": "Week start",
+    "source_id": "run"
+   },
+   {
+    "point_id": "week.end",
+    "rendered": "Nov 29, 2026",
+    "label": "Week end",
+    "source_id": "run"
+   }
+  ],
+  "report.takeaways[0]": [
+   {
+    "point_id": "btc.close",
+    "rendered": "$60,013.02",
+    "label": "BTC weekly close",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.wk",
+    "rendered": "2.05%",
+    "label": "BTC weekly change",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.low",
+    "rendered": "$57,300.38",
+    "label": "BTC weekly low",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.high",
+    "rendered": "$64,603.12",
+    "label": "BTC weekly high",
+    "source_id": "binance:BTCUSDT"
+   }
+  ],
+  "report.takeaways[1]": [
+   {
+    "point_id": "breadth.up",
+    "rendered": "4",
+    "label": "Assets up on the week",
+    "source_id": "derived"
+   },
+   {
+    "point_id": "breadth.total",
+    "rendered": "9",
+    "label": "Assets covered",
+    "source_id": "derived"
+   },
+   {
+    "point_id": "doge.wk",
+    "rendered": "+3.85%",
+    "label": "DOGE weekly change",
+    "source_id": "binance:DOGEUSDT"
+   },
+   {
+    "point_id": "avax.wk",
+    "rendered": "-4.48%",
+    "label": "AVAX weekly change",
+    "source_id": "binance:AVAXUSDT"
+   }
+  ],
+  "report.takeaways[2]": [
+   {
+    "point_id": "mkt.cap",
+    "rendered": "$2.09T",
+    "label": "Total crypto market cap",
+    "source_id": "coingecko:global"
+   },
+   {
+    "point_id": "dom.btc",
+    "rendered": "58.7%",
+    "label": "Bitcoin dominance",
+    "source_id": "coingecko:global"
+   }
+  ],
+  "report.takeaways[3]": [
+   {
+    "point_id": "fng.now",
+    "rendered": "12",
+    "label": "Fear & Greed Index",
+    "source_id": "alternative:fng"
+   },
+   {
+    "point_id": "fng.avg7",
+    "rendered": "13",
+    "label": "Fear & Greed, 7-day average",
+    "source_id": "alternative:fng"
+   }
+  ],
+  "report.overview": [
+   {
+    "point_id": "btc.wk",
+    "rendered": "2.05%",
+    "label": "BTC weekly change",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.close",
+    "rendered": "$60,013.02",
+    "label": "BTC weekly close",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.low",
+    "rendered": "$57,300.38",
+    "label": "BTC weekly low",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.high",
+    "rendered": "$64,603.12",
+    "label": "BTC weekly high",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.vol",
+    "rendered": "$8.42B",
+    "label": "BTC weekly spot volume on Binance",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.30d",
+    "rendered": "-22.08%",
+    "label": "BTC 30-day change",
+    "source_id": "coingecko:markets"
+   },
+   {
+    "point_id": "mkt.cap",
+    "rendered": "$2.09T",
+    "label": "Total crypto market cap",
+    "source_id": "coingecko:global"
+   },
+   {
+    "point_id": "mkt.vol24",
+    "rendered": "$81.94B",
+    "label": "24h trading volume (all markets)",
+    "source_id": "coingecko:global"
+   }
+  ],
+  "report.alts": [
+   {
+    "point_id": "eth.wk",
+    "rendered": "3.95%",
+    "label": "ETH weekly change",
+    "source_id": "binance:ETHUSDT"
+   },
+   {
+    "point_id": "eth.close",
+    "rendered": "$1,656.21",
+    "label": "ETH weekly close",
+    "source_id": "binance:ETHUSDT"
+   },
+   {
+    "point_id": "ethbtc.wk",
+    "rendered": "-1.94%",
+    "label": "ETH/BTC weekly change",
+    "source_id": "derived"
+   },
+   {
+    "point_id": "alts.beat_btc",
+    "rendered": "6",
+    "label": "Altcoins that beat BTC",
+    "source_id": "derived"
+   },
+   {
+    "point_id": "alts.total",
+    "rendered": "8",
+    "label": "Altcoins covered",
+    "source_id": "derived"
+   },
+   {
+    "point_id": "doge.wk",
+    "rendered": "+3.85%",
+    "label": "DOGE weekly change",
+    "source_id": "binance:DOGEUSDT"
+   },
+   {
+    "point_id": "avax.wk",
+    "rendered": "-4.48%",
+    "label": "AVAX weekly change",
+    "source_id": "binance:AVAXUSDT"
+   }
+  ],
+  "report.sentiment": [
+   {
+    "point_id": "fng.now",
+    "rendered": "12",
+    "label": "Fear & Greed Index",
+    "source_id": "alternative:fng"
+   },
+   {
+    "point_id": "fng.avg7",
+    "rendered": "13",
+    "label": "Fear & Greed, 7-day average",
+    "source_id": "alternative:fng"
+   }
+  ],
+  "report.watch[0]": [
+   {
+    "point_id": "btc.support",
+    "rendered": "$57,300.38",
+    "label": "Nearest support",
+    "source_id": "binance:BTCUSDT"
+   }
+  ],
+  "report.watch[1]": [
+   {
+    "point_id": "btc.resistance",
+    "rendered": "$62,248.91",
+    "label": "Nearest resistance",
+    "source_id": "binance:BTCUSDT"
+   }
+  ],
+  "report.watch[2]": [
+   {
+    "point_id": "btc.sma200",
+    "rendered": "$71,561.45",
+    "label": "200-day average",
+    "source_id": "binance:BTCUSDT"
+   }
+  ],
+  "report.watch[3]": [
+   {
+    "point_id": "btc.atr",
+    "rendered": "$2,867.93",
+    "label": "ATR (14)",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.atr_pct",
+    "rendered": "4.8%",
+    "label": "ATR as % of price",
+    "source_id": "binance:BTCUSDT"
+   }
+  ],
+  "report.disclaimer": [],
+  "btc.headline": [],
+  "btc.summary": [
+   {
+    "point_id": "btc.ta.asof",
+    "rendered": "Nov 30, 2026",
+    "label": "Analysis date",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.ta.close",
+    "rendered": "$59,612.76",
+    "label": "BTC daily close",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.sma50",
+    "rendered": "$72,936.83",
+    "label": "50-day average",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.sma200",
+    "rendered": "$71,561.45",
+    "label": "200-day average",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.from_hi",
+    "rendered": "31.79%",
+    "label": "Distance from the period high",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.hi250",
+    "rendered": "$87,395.67",
+    "label": "High of the period",
+    "source_id": "binance:BTCUSDT"
+   }
+  ],
+  "btc.momentum": [
+   {
+    "point_id": "btc.rsi",
+    "rendered": "28",
+    "label": "RSI (14)",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.macd_hist",
+    "rendered": "$299.64",
+    "label": "MACD histogram",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.stoch",
+    "rendered": "43",
+    "label": "Stochastic %K",
+    "source_id": "binance:BTCUSDT"
+   }
+  ],
+  "btc.volatility": [
+   {
+    "point_id": "btc.atr",
+    "rendered": "$2,867.93",
+    "label": "ATR (14)",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.atr_pct",
+    "rendered": "4.8%",
+    "label": "ATR as % of price",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.bb_low",
+    "rendered": "$54,836.77",
+    "label": "Lower Bollinger Band",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.bb_up",
+    "rendered": "$71,130.64",
+    "label": "Upper Bollinger Band",
+    "source_id": "binance:BTCUSDT"
+   }
+  ],
+  "btc.levels": [
+   {
+    "point_id": "btc.support",
+    "rendered": "$57,300.38",
+    "label": "Nearest support",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.resistance",
+    "rendered": "$62,248.91",
+    "label": "Nearest resistance",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.sma20",
+    "rendered": "$62,983.71",
+    "label": "20-day average",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.bb_low",
+    "rendered": "$54,836.77",
+    "label": "Lower Bollinger Band",
+    "source_id": "binance:BTCUSDT"
+   }
+  ],
+  "btc.method": [
+   {
+    "point_id": "btc.bars",
+    "rendered": "259",
+    "label": "Daily candles analysed",
+    "source_id": "binance:BTCUSDT"
+   }
+  ],
+  "btc.disclaimer": [],
+  "caption.pulse.en": [
+   {
+    "point_id": "week.start",
+    "rendered": "Nov 23",
+    "label": "Week start",
+    "source_id": "run"
+   },
+   {
+    "point_id": "week.end",
+    "rendered": "Nov 29, 2026",
+    "label": "Week end",
+    "source_id": "run"
+   },
+   {
+    "point_id": "btc.wk",
+    "rendered": "2.05%",
+    "label": "BTC weekly change",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.close",
+    "rendered": "$60,013.02",
+    "label": "BTC weekly close",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "mkt.cap",
+    "rendered": "$2.09T",
+    "label": "Total crypto market cap",
+    "source_id": "coingecko:global"
+   },
+   {
+    "point_id": "dom.btc",
+    "rendered": "58.7%",
+    "label": "Bitcoin dominance",
+    "source_id": "coingecko:global"
+   },
+   {
+    "point_id": "fng.now",
+    "rendered": "12",
+    "label": "Fear & Greed Index",
+    "source_id": "alternative:fng"
+   }
+  ],
+  "caption.pulse.ar": [
+   {
+    "point_id": "week.start",
+    "rendered": "Nov 23",
+    "label": "Week start",
+    "source_id": "run"
+   },
+   {
+    "point_id": "week.end",
+    "rendered": "Nov 29, 2026",
+    "label": "Week end",
+    "source_id": "run"
+   },
+   {
+    "point_id": "btc.wk",
+    "rendered": "2.05%",
+    "label": "BTC weekly change",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.close",
+    "rendered": "$60,013.02",
+    "label": "BTC weekly close",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "mkt.cap",
+    "rendered": "$2.09T",
+    "label": "Total crypto market cap",
+    "source_id": "coingecko:global"
+   },
+   {
+    "point_id": "dom.btc",
+    "rendered": "58.7%",
+    "label": "Bitcoin dominance",
+    "source_id": "coingecko:global"
+   },
+   {
+    "point_id": "fng.now",
+    "rendered": "12",
+    "label": "Fear & Greed Index",
+    "source_id": "alternative:fng"
+   }
+  ],
+  "caption.movers.en": [
+   {
+    "point_id": "doge.wk",
+    "rendered": "+3.85%",
+    "label": "DOGE weekly change",
+    "source_id": "binance:DOGEUSDT"
+   },
+   {
+    "point_id": "avax.wk",
+    "rendered": "-4.48%",
+    "label": "AVAX weekly change",
+    "source_id": "binance:AVAXUSDT"
+   },
+   {
+    "point_id": "breadth.up",
+    "rendered": "4",
+    "label": "Assets up on the week",
+    "source_id": "derived"
+   },
+   {
+    "point_id": "breadth.total",
+    "rendered": "9",
+    "label": "Assets covered",
+    "source_id": "derived"
+   },
+   {
+    "point_id": "btc.wk",
+    "rendered": "-2.05%",
+    "label": "BTC weekly change",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "eth.wk",
+    "rendered": "-3.95%",
+    "label": "ETH weekly change",
+    "source_id": "binance:ETHUSDT"
+   }
+  ],
+  "caption.movers.ar": [
+   {
+    "point_id": "doge.wk",
+    "rendered": "+3.85%",
+    "label": "DOGE weekly change",
+    "source_id": "binance:DOGEUSDT"
+   },
+   {
+    "point_id": "avax.wk",
+    "rendered": "-4.48%",
+    "label": "AVAX weekly change",
+    "source_id": "binance:AVAXUSDT"
+   },
+   {
+    "point_id": "breadth.up",
+    "rendered": "4",
+    "label": "Assets up on the week",
+    "source_id": "derived"
+   },
+   {
+    "point_id": "breadth.total",
+    "rendered": "9",
+    "label": "Assets covered",
+    "source_id": "derived"
+   },
+   {
+    "point_id": "btc.wk",
+    "rendered": "-2.05%",
+    "label": "BTC weekly change",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "eth.wk",
+    "rendered": "-3.95%",
+    "label": "ETH weekly change",
+    "source_id": "binance:ETHUSDT"
+   }
+  ],
+  "caption.levels.en": [
+   {
+    "point_id": "btc.ta.close",
+    "rendered": "$59,612.76",
+    "label": "BTC daily close",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.ta.asof",
+    "rendered": "Nov 30",
+    "label": "Analysis date",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.support",
+    "rendered": "$57,300.38",
+    "label": "Nearest support",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.resistance",
+    "rendered": "$62,248.91",
+    "label": "Nearest resistance",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.rsi",
+    "rendered": "28",
+    "label": "RSI (14)",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.sma200",
+    "rendered": "$71,561.45",
+    "label": "200-day average",
+    "source_id": "binance:BTCUSDT"
+   }
+  ],
+  "caption.levels.ar": [
+   {
+    "point_id": "btc.ta.close",
+    "rendered": "$59,612.76",
+    "label": "BTC daily close",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.support",
+    "rendered": "$57,300.38",
+    "label": "Nearest support",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.resistance",
+    "rendered": "$62,248.91",
+    "label": "Nearest resistance",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.rsi",
+    "rendered": "28",
+    "label": "RSI (14)",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.sma200",
+    "rendered": "$71,561.45",
+    "label": "200-day average",
+    "source_id": "binance:BTCUSDT"
+   }
+  ],
+  "post.report": [
+   {
+    "point_id": "week.start",
+    "rendered": "Nov 23",
+    "label": "Week start",
+    "source_id": "run"
+   },
+   {
+    "point_id": "week.end",
+    "rendered": "Nov 29, 2026",
+    "label": "Week end",
+    "source_id": "run"
+   },
+   {
+    "point_id": "btc.close",
+    "rendered": "$60,013.02",
+    "label": "BTC weekly close",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.wk",
+    "rendered": "2.05%",
+    "label": "BTC weekly change",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.low",
+    "rendered": "$57,300.38",
+    "label": "BTC weekly low",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.high",
+    "rendered": "$64,603.12",
+    "label": "BTC weekly high",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "breadth.up",
+    "rendered": "4",
+    "label": "Assets up on the week",
+    "source_id": "derived"
+   },
+   {
+    "point_id": "breadth.total",
+    "rendered": "9",
+    "label": "Assets covered",
+    "source_id": "derived"
+   },
+   {
+    "point_id": "doge.wk",
+    "rendered": "+3.85%",
+    "label": "DOGE weekly change",
+    "source_id": "binance:DOGEUSDT"
+   },
+   {
+    "point_id": "avax.wk",
+    "rendered": "-4.48%",
+    "label": "AVAX weekly change",
+    "source_id": "binance:AVAXUSDT"
+   },
+   {
+    "point_id": "mkt.cap",
+    "rendered": "$2.09T",
+    "label": "Total crypto market cap",
+    "source_id": "coingecko:global"
+   },
+   {
+    "point_id": "dom.btc",
+    "rendered": "58.7%",
+    "label": "Bitcoin dominance",
+    "source_id": "coingecko:global"
+   },
+   {
+    "point_id": "fng.now",
+    "rendered": "12",
+    "label": "Fear & Greed Index",
+    "source_id": "alternative:fng"
+   },
+   {
+    "point_id": "fng.avg7",
+    "rendered": "13",
+    "label": "Fear & Greed, 7-day average",
+    "source_id": "alternative:fng"
+   }
+  ],
+  "post.btc": [
+   {
+    "point_id": "btc.ta.asof",
+    "rendered": "Nov 30",
+    "label": "Analysis date",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.ta.close",
+    "rendered": "$59,612.76",
+    "label": "BTC daily close",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.rsi",
+    "rendered": "28",
+    "label": "RSI (14)",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.support",
+    "rendered": "$57,300.38",
+    "label": "Nearest support",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.resistance",
+    "rendered": "$62,248.91",
+    "label": "Nearest resistance",
+    "source_id": "binance:BTCUSDT"
+   },
+   {
+    "point_id": "btc.sma200",
+    "rendered": "$71,561.45",
+    "label": "200-day average",
+    "source_id": "binance:BTCUSDT"
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "package_id": "pkg_dc8e682eed7d7ffa5f50",
+   "destination": "cm_telegram_en",
+   "decision": "approved",
+   "approver": "user:Compliance officer (demo)",
+   "reason": null,
+   "at": "2026-12-01T10:49:26+00:00"
+  },
+  {
+   "package_id": "pkg_83a22a80c6e88738609a",
+   "destination": "cm_telegram_en",
+   "decision": "approved",
+   "approver": "user:Compliance officer (demo)",
+   "reason": null,
+   "at": "2026-12-01T10:49:26+00:00"
+  },
+  {
+   "package_id": "pkg_e014952aabc1f7f6a590",
+   "destination": "cm_instagram",
+   "decision": "approved",
+   "approver": "user:Compliance officer (demo)",
+   "reason": null,
+   "at": "2026-12-01T10:49:26+00:00"
+  },
+  {
+   "package_id": "pkg_e014952aabc1f7f6a590",
+   "destination": "cm_telegram_en",
+   "decision": "approved",
+   "approver": "user:Compliance officer (demo)",
+   "reason": null,
+   "at": "2026-12-01T10:49:26+00:00"
+  },
+  {
+   "package_id": "pkg_e014952aabc1f7f6a590",
+   "destination": "cm_telegram_ar",
+   "decision": "approved",
+   "approver": "user:Compliance officer (demo)",
+   "reason": null,
+   "at": "2026-12-01T10:49:27+00:00"
+  },
+  {
+   "package_id": "pkg_69ce282f5c0937dbee22",
+   "destination": "cm_instagram",
+   "decision": "approved",
+   "approver": "user:Compliance officer (demo)",
+   "reason": null,
+   "at": "2026-12-01T10:49:27+00:00"
+  },
+  {
+   "package_id": "pkg_69ce282f5c0937dbee22",
+   "destination": "cm_telegram_en",
+   "decision": "approved",
+   "approver": "user:Compliance officer (demo)",
+   "reason": null,
+   "at": "2026-12-01T10:49:27+00:00"
+  },
+  {
+   "package_id": "pkg_69ce282f5c0937dbee22",
+   "destination": "cm_telegram_ar",
+   "decision": "approved",
+   "approver": "user:Compliance officer (demo)",
+   "reason": null,
+   "at": "2026-12-01T10:49:27+00:00"
+  },
+  {
+   "package_id": "pkg_421f56660fc6fadb673d",
+   "destination": "cm_instagram",
+   "decision": "approved",
+   "approver": "user:Compliance officer (demo)",
+   "reason": null,
+   "at": "2026-12-01T10:49:27+00:00"
+  },
+  {
+   "package_id": "pkg_421f56660fc6fadb673d",
+   "destination": "cm_telegram_en",
+   "decision": "approved",
+   "approver": "user:Compliance officer (demo)",
+   "reason": null,
+   "at": "2026-12-01T10:49:27+00:00"
+  },
+  {
+   "package_id": "pkg_421f56660fc6fadb673d",
+   "destination": "cm_telegram_ar",
+   "decision": "approved",
+   "approver": "user:Compliance officer (demo)",
+   "reason": null,
+   "at": "2026-12-01T10:49:27+00:00"
+  }
+ ],
+ "audit": {
+  "intact": true,
+  "broken_at": null,
+  "events": [
+   {
+    "id": 1,
+    "ts": "2026-12-01T10:49:26+00:00",
+    "actor": "system",
+    "action": "run.started",
+    "subject": "cm-20261201-104924",
+    "hash": "55be830c99bbe9abde18a9539f96f03a9d0d05af2eed2b1251eddee644b76a91"
+   },
+   {
+    "id": 2,
+    "ts": "2026-12-01T10:49:26+00:00",
+    "actor": "agent:packager",
+    "action": "package.created",
+    "subject": "pkg_dc8e682eed7d7ffa5f50",
+    "hash": "d848d9ee47a1f1167cf037a1bcddb47151152b6cd501eb05d5be45b23306d3b1"
+   },
+   {
+    "id": 3,
+    "ts": "2026-12-01T10:49:26+00:00",
+    "actor": "agent:packager",
+    "action": "package.created",
+    "subject": "pkg_83a22a80c6e88738609a",
+    "hash": "af682fd020c89cb83962bef495de063b985e04a2db59ccfaee21abd013ea7dde"
+   },
+   {
+    "id": 4,
+    "ts": "2026-12-01T10:49:26+00:00",
+    "actor": "agent:packager",
+    "action": "package.created",
+    "subject": "pkg_e014952aabc1f7f6a590",
+    "hash": "58d1ddab8fdec800122b678d33b702a07123652291675c274b1dc8b053ee9770"
+   },
+   {
+    "id": 5,
+    "ts": "2026-12-01T10:49:26+00:00",
+    "actor": "agent:packager",
+    "action": "package.created",
+    "subject": "pkg_69ce282f5c0937dbee22",
+    "hash": "434f3b97442a38ff634424c00baff763d3dea32a7df7d613e5300a45943a3bcf"
+   },
+   {
+    "id": 6,
+    "ts": "2026-12-01T10:49:26+00:00",
+    "actor": "agent:packager",
+    "action": "package.created",
+    "subject": "pkg_421f56660fc6fadb673d",
+    "hash": "5c85c99de6e671b5c75c0fcde52284709da6817c2990e6859997113de5ffbcc2"
+   },
+   {
+    "id": 7,
+    "ts": "2026-12-01T10:49:26+00:00",
+    "actor": "user:Compliance officer (demo)",
+    "action": "approval.approved",
+    "subject": "pkg_dc8e682eed7d7ffa5f50",
+    "hash": "de7eb8ca21a201df44844e7b90b27c049b5e98348a1aa11128958391e61fd375"
+   },
+   {
+    "id": 8,
+    "ts": "2026-12-01T10:49:26+00:00",
+    "actor": "user:Compliance officer (demo)",
+    "action": "approval.approved",
+    "subject": "pkg_83a22a80c6e88738609a",
+    "hash": "8eb0617665dad4d9f48869832e02c5e2496d1f3d29ab3f9b104c50b1dadf5485"
+   },
+   {
+    "id": 9,
+    "ts": "2026-12-01T10:49:26+00:00",
+    "actor": "user:Compliance officer (demo)",
+    "action": "approval.approved",
+    "subject": "pkg_e014952aabc1f7f6a590",
+    "hash": "b52785ececdc17ff33776e1600c646264199fba2bd9fe35039190a77cd87e8c7"
+   },
+   {
+    "id": 10,
+    "ts": "2026-12-01T10:49:26+00:00",
+    "actor": "user:Compliance officer (demo)",
+    "action": "approval.approved",
+    "subject": "pkg_e014952aabc1f7f6a590",
+    "hash": "1f96585622bc58043a8d6b29b9965cb6bbee484b29dc8814a938804cf10d35dc"
+   },
+   {
+    "id": 11,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "user:Compliance officer (demo)",
+    "action": "approval.approved",
+    "subject": "pkg_e014952aabc1f7f6a590",
+    "hash": "d46a92c0e4982a84849d0aab86e2f1560cbdc92f0f29bf59abfe3c325492a9c5"
+   },
+   {
+    "id": 12,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "user:Compliance officer (demo)",
+    "action": "approval.approved",
+    "subject": "pkg_69ce282f5c0937dbee22",
+    "hash": "3e1a4c14e56d624da67bd7204c83ad7e8531aff8411f6f85c0f89db4582c2667"
+   },
+   {
+    "id": 13,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "user:Compliance officer (demo)",
+    "action": "approval.approved",
+    "subject": "pkg_69ce282f5c0937dbee22",
+    "hash": "2847d696299780bff0024e7a6609dfb1598d96d409ffce22bb725607d67cd33e"
+   },
+   {
+    "id": 14,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "user:Compliance officer (demo)",
+    "action": "approval.approved",
+    "subject": "pkg_69ce282f5c0937dbee22",
+    "hash": "4a95b5d093755f3fd30801b50fa847913dbe37d1f9bebbe2e4c576f3f5b46b66"
+   },
+   {
+    "id": 15,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "user:Compliance officer (demo)",
+    "action": "approval.approved",
+    "subject": "pkg_421f56660fc6fadb673d",
+    "hash": "d57c38b49b2ca37935fcb324656d7e2322e213980734672613e689072c649012"
+   },
+   {
+    "id": 16,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "user:Compliance officer (demo)",
+    "action": "approval.approved",
+    "subject": "pkg_421f56660fc6fadb673d",
+    "hash": "380827304dc94e31a9530adc6d0d68157f5dac9f2f8ae7bcacc83d33f4e5daf5"
+   },
+   {
+    "id": 17,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "user:Compliance officer (demo)",
+    "action": "approval.approved",
+    "subject": "pkg_421f56660fc6fadb673d",
+    "hash": "bc116b594b37de7ea5f53864aae5a703903e38cf1c43f1447af02961ec0f23f9"
+   },
+   {
+    "id": 18,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "agent:publisher",
+    "action": "publish.dry_run",
+    "subject": "pkg_dc8e682eed7d7ffa5f50",
+    "hash": "9612f63ea9fe3295249d50fdfa44c965adb7cf64309c16ba25285fa95699a651"
+   },
+   {
+    "id": 19,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "agent:publisher",
+    "action": "publish.dry_run",
+    "subject": "pkg_83a22a80c6e88738609a",
+    "hash": "671e8c199e217f24f4f88812dda552fbbd5a132c0c7e22d79a2890dbc2595e2c"
+   },
+   {
+    "id": 20,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "agent:publisher",
+    "action": "publish.dry_run",
+    "subject": "pkg_e014952aabc1f7f6a590",
+    "hash": "a50c5ad53a908d7824b4d82622a81174ccf11c2d4e5929aa66c617fef100ff96"
+   },
+   {
+    "id": 21,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "agent:publisher",
+    "action": "publish.dry_run",
+    "subject": "pkg_e014952aabc1f7f6a590",
+    "hash": "28696639a24ecd0e4e8548277a0946b60234e4333edf2c252288ffc87f347b0a"
+   },
+   {
+    "id": 22,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "agent:publisher",
+    "action": "publish.dry_run",
+    "subject": "pkg_e014952aabc1f7f6a590",
+    "hash": "f7436eaecdf8d251929d6a9ae4e6d2188d9c67ac55bf3cdecee7aa6074850891"
+   },
+   {
+    "id": 23,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "agent:publisher",
+    "action": "publish.dry_run",
+    "subject": "pkg_69ce282f5c0937dbee22",
+    "hash": "afa4562c2ac11e6f60fb6099e9870bef9e92749664e5880436d48dd58826cb42"
+   },
+   {
+    "id": 24,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "agent:publisher",
+    "action": "publish.dry_run",
+    "subject": "pkg_69ce282f5c0937dbee22",
+    "hash": "616f4779bf5750c3d16d8aa76701edc56a2acebc79ea6f313c3c328ddc50f3b5"
+   },
+   {
+    "id": 25,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "agent:publisher",
+    "action": "publish.dry_run",
+    "subject": "pkg_69ce282f5c0937dbee22",
+    "hash": "f3076ba610142b4868696068fdf8d4b3fbbbe069f57c1e27df023da4f829b8e2"
+   },
+   {
+    "id": 26,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "agent:publisher",
+    "action": "publish.dry_run",
+    "subject": "pkg_421f56660fc6fadb673d",
+    "hash": "4a3c1284edc276a62e5288c7f1e9675f41c93afc119c26e0c17b29f17e4d3242"
+   },
+   {
+    "id": 27,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "agent:publisher",
+    "action": "publish.dry_run",
+    "subject": "pkg_421f56660fc6fadb673d",
+    "hash": "631d0267a2da59253db63a26b94c7efd300d551081702a002c211d15a0a084bf"
+   },
+   {
+    "id": 28,
+    "ts": "2026-12-01T10:49:27+00:00",
+    "actor": "agent:publisher",
+    "action": "publish.dry_run",
+    "subject": "pkg_421f56660fc6fadb673d",
+    "hash": "c756ccadad34355a081de7482f3118aaccfd9f921638a555972edecc4ee0d653"
+   }
+  ]
+ }
+}

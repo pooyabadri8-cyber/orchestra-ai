@@ -16,3 +16,8 @@ last_publish.txt
 /captures/
 captures_*.zip
 /backups/
+# CoinMENA demo: re-creatable working files (the pages, PDFs, images, run log and database are kept)
+/demo/coinmena/state/*.html
+/demo/coinmena/state/snapshot.json
+/demo/coinmena/state/*.db-*
+/demo/coinmena/outbox/**/*.png

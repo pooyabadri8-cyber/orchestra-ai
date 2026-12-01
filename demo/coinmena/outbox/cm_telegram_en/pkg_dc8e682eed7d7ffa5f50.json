@@ -1,0 +1,9 @@
+{
+ "platform": "telegram",
+ "mode": "photo",
+ "caption": "Weekly Market Pulse | Nov 23 – Nov 29, 2026\n\n• Bitcoin closed the week at $60,013.02, down 2.05%, after trading between $57,300.38 and $64,603.12.\n• 4 of the 9 large assets we track finished the week higher; Dogecoin led with +3.85% and Avalanche lagged with -4.48%.\n• The total crypto market is valued at $2.09T; Bitcoin's share (dominance) is 58.7%.\n• Sentiment stayed in “Extreme Fear”: the Fear & Greed Index reads 12 (7-day average 13).\n\nFull report attached (PDF).\n\nFor information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital.",
+ "images": [
+  "pkg_dc8e682eed7d7ffa5f50.png"
+ ],
+ "package_hash": "dc8e682eed7d7ffa5f505df7cdd42bd3212586628a6bb8de20d98bb54e28ab80"
+}

@@ -1,0 +1,77 @@
+# CoinMENA demo profile (proposal demo by HARMOVIA; not an official CoinMENA account or brand kit).
+# Everything the demo writes is checked against these rules before it can be approved.
+org_id: coinmena_demo
+name: CoinMENA
+presenter: HARMOVIA
+tagline: Autonomous Crypto Content Operations
+languages: [en, ar]
+# Assets covered by the weekly report (Binance USDT pairs; daily candles).
+assets:
+  - {symbol: BTC, name: Bitcoin, pair: BTCUSDT, coingecko: bitcoin}
+  - {symbol: ETH, name: Ethereum, pair: ETHUSDT, coingecko: ethereum}
+  - {symbol: BNB, name: BNB, pair: BNBUSDT, coingecko: binancecoin}
+  - {symbol: XRP, name: XRP, pair: XRPUSDT, coingecko: ripple}
+  - {symbol: SOL, name: Solana, pair: SOLUSDT, coingecko: solana}
+  - {symbol: DOGE, name: Dogecoin, pair: DOGEUSDT, coingecko: dogecoin}
+  - {symbol: ADA, name: Cardano, pair: ADAUSDT, coingecko: cardano}
+  - {symbol: LINK, name: Chainlink, pair: LINKUSDT, coingecko: chainlink}
+  - {symbol: AVAX, name: Avalanche, pair: AVAXUSDT, coingecko: avalanche-2}
+# Data older than this (relative to the run) is rejected by the verification agent.
+max_data_age_hours: 6
+# Two sources for the same price may differ by at most this much.
+cross_source_tolerance_pct: 1.0
+colors:
+  background: '#0A0F1E'
+  surface: '#121A2E'
+  surface2: '#18223B'
+  line: '#26324F'
+  primary: '#36D1B0'
+  accent: '#F4B740'
+  text: '#EEF2FA'
+  muted: '#8C98B4'
+  positive: '#2FCB7A'
+  negative: '#F0596B'
+# Compliance: phrases that block a draft (case-insensitive). MENA retail audience: no advice, no promises,
+# no price predictions, no unverified Shariah claims.
+guard_phrases:
+  en:
+    - buy now
+    - sell now
+    - buy the dip
+    - you should buy
+    - you should sell
+    - we recommend
+    - guaranteed
+    - risk-free
+    - risk free
+    - can't lose
+    - cannot lose
+    - will hit
+    - will reach
+    - price target
+    - to the moon
+    - 100x
+    - halal
+    - shariah compliant
+    - sharia compliant
+  ar:
+    - اشترِ الآن
+    - اشتر الآن
+    - بع الآن
+    - ربح مضمون
+    - أرباح مضمونة
+    - مضمون
+    - بدون مخاطر
+    - ننصح بشراء
+    - حلال
+    - متوافق مع الشريعة
+disclaimer:
+  en: "For information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital."
+  ar: "للمعلومات فقط، وليست نصيحة استثمارية. الأصول المشفرة متقلبة وقد تخسر جزءاً من رأس مالك أو كله."
+hashtags:
+  en: '#CoinMENA #Bitcoin #Crypto'
+  ar: '#كوين_مينا #بيتكوين #العملات_المشفرة'
+destinations:
+  - {id: cm_instagram, platform: instagram, label: Instagram (EN)}
+  - {id: cm_telegram_en, platform: telegram, label: Telegram channel (EN)}
+  - {id: cm_telegram_ar, platform: telegram, label: Telegram channel (AR)}
