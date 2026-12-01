@@ -55,6 +55,19 @@ TARGETS = [
     # stage 6: news sources of the research agent (orgs/pouyan/research.yaml)
     ("news_sena_home", "https://sena.ir/", "candidate: capital-market news (find its feed)"),
     ("news_sena_rss", "https://www.sena.ir/rss", "candidate: capital-market news feed"),
+    # stage 7: individual (حقیقی) money flow of the whole market. ClientTypeAll gives volumes only; the price and the kind
+    # of every instrument (stock, fund, bond, option) come from the market watch. Both are taken in the same run.
+    ("tsetmc_market_watch", "https://cdn.tsetmc.com/api/ClosingPrice/GetMarketWatch?market=0&industrySectorCode=0"
+     "&paperTypes%5B0%5D=1&paperTypes%5B1%5D=2&showTraded=false&withBestLimits=false&hEven=0&RefID=0",
+     "candidate: price and kind of every stock (bourse and farabourse)"),
+    ("tsetmc_market_watch_all", "https://cdn.tsetmc.com/api/ClosingPrice/GetMarketWatch?market=0&industrySectorCode=0"
+     "&showTraded=false&withBestLimits=false&hEven=0&RefID=0", "candidate: every instrument"),
+    ("tsetmc_market_watch_old", "https://old.tsetmc.com/tsev2/data/MarketWatchPlus.aspx?h=0&r=0", "candidate: market watch (old)"),
+    ("tsetmc_clienttype_old", "https://old.tsetmc.com/tsev2/data/ClientTypeAll.aspx", "candidate: real/legal volumes (old)"),
+    ("tsetmc_instrument_sample", "https://cdn.tsetmc.com/api/Instrument/GetInstrumentInfo/46348559193224090",
+     "candidate: one instrument's info (Foolad), for the kind codes"),
+    ("tsetmc_clienttype_sample", "https://cdn.tsetmc.com/api/ClientType/GetClientType/46348559193224090/1/0",
+     "candidate: one instrument's real/legal values"),
 ]
 
 
