@@ -21,38 +21,34 @@ this repository (`orchestra/demo/coinmena`) on real public market data captured 
 | 02 Monitoring | 0:07–0:17 | The three real providers (Binance, CoinGecko, alternative.me); the Verification agent's real dashboard card: 18 checks passed, 1 stale input rejected |
 | 03 Agents | 0:17–0:31 | The 11 stages of `pipeline.py` in their real order, each card's figure taken from the run's `state/run.json` |
 | 04 Deliverables | 0:31–0:45 | The generated PDFs rasterised (Weekly Market Pulse, 3 pages; Bitcoin Technical Analysis) and the three 1080 × 1350 visuals |
-| 05 Publication | 0:45–1:02 | Dashboard captures of the same run before approval ("Awaiting approval") and after the real `approve` command ("Approved · In outbox"); the 11 files the publisher wrote |
+| 05 Publication | 0:45–1:02 | The Autopilot run's dashboard (checks, packages, "11 by Autopilot policy", publisher) and the 11 files it wrote; the Approval Gate run's queue before and after the real `approve` command |
 | 06 Close | 1:02–1:15 | Benefits, proposal card, logo |
 
 `scripts/verify_claims.py` checks every figure that is written as fixed text in a scene against the run data;
 all other figures are computed from the data at render time.
 
-### Where the video departs from the brief, and why
+### Operating modes and publishing: what is shown, exactly
 
-The brief asked to show **two operating modes: "Full autopilot" (no routine human intervention) and "Optional human
-approval"**. The code does not have a mode that publishes without a person: the publisher refuses any post without
-an approval bound to its exact content hash (`orchestra/publishing/publisher.py`, guarantee 1), and scheduled and
-calendar runs "still wait for approval" (`orchestra/control/service.py`). So the video shows what exists:
+Both modes in Scene 5 are real and were run for this video (`scripts/capture_run.sh`):
 
-- **Autopilot**: a daily schedule and the approved content calendar start the team by themselves; data → analysis
-  → writing → checks → design → packaging run end to end; the publisher sends, retries and never posts twice.
-- **Human in control**: one approval per post and channel releases it, bound to the exact content; an edit voids
-  it; decided from a phone (Telegram or Bale control bot) or the command line.
+- **Full Autopilot** (`build --approval autopilot`): the team runs end to end; every package that passed all
+  automatic checks is approved by policy (`policy:autopilot`, bound to its content hash, recorded in the audit
+  chain) and the publisher runs with no human step. In the captured run: 11 of 11 approved by policy, 11 of 11
+  written to the outbox. Anything that fails a check stops and waits for a person.
+- **Optional human approval** (`build --approval gate`, the default in `orgs/coinmena/demo.yaml`): the same run
+  stops at the Approval Gate; Scene 5 shows that run's queue before ("Awaiting approval") and after the real
+  `approve` command ("Approved by Compliance officer (demo) · In outbox").
 
-The narration and the Scene 5 headline were adjusted to match ("One human approval … releases it, and the
-publisher delivers it automatically"; "From creation to publication." instead of "Fully automated."). If an
-approval-free mode is added to the product, change the `ModeCard` text in `Scene05Publication.tsx` and line `s5` in
-`narration/script.json`.
-
-**Publishing is a dry run.** In the CoinMENA demo nothing is sent to a live channel: approved posts are written to
-`outbox/` exactly as they would be sent. Scene 5 says so on screen. The Telegram and Bale adapters exist but have not
-yet been tested on a real channel; Instagram needs a Business account and a token.
+**Publishing is a dry run.** Nothing was posted to a live channel: the publisher writes each post to `outbox/`
+exactly as it would be sent, and the audit log of the Autopilot run has `publish.dry_run` events only. Scene 5 says
+so on screen. The platform's Telegram and Bale adapters exist but have not yet been tested on a real channel;
+Instagram needs a Business account and a token.
 
 Other notes:
 - The analysts, writer, editor, compliance officer and designer in this demo run are code agents (the writer is a
   template writer that needs no model key). The narration therefore says "specialized agents", not "AI agents".
-- The outputs carry "CoinMENA Research" because they were made as a proposal demo for CoinMENA; the video says on
-  screen that they are not an official CoinMENA publication. No CoinMENA logo is used.
+- The outputs carry "CoinMENA Research" because they were made as a proposal demo for CoinMENA; every page and the
+  video say "Demo – Not affiliated with CoinMENA". No CoinMENA logo is used.
 - The HARMOVIA mark in the video is drawn in code (`src/components/Logo.tsx`) because the repository has no
   HARMOVIA logo. Put an official one in `assets/brand/` and swap the `Mark` component if there is one.
 
@@ -109,9 +105,10 @@ Reusable components: `Headline` / `Kicker` / `Body` / `Note` (typography), `Wind
 PY=/path/to/python ORCHESTRA_BROWSER_PATH=/path/to/chrome npm run capture
 ```
 
-`scripts/capture_run.sh` runs the real pipeline into `.capture/run` (the committed `demo/coinmena` is not touched),
-screenshots the dashboard (`scripts/capture-dashboard.mjs`, Playwright), approves through the real CLI,
-screenshots again, rasterises the PDFs, copies the visuals and writes `assets/data/market.json`. The Python
+`scripts/capture_run.sh` runs the real pipeline twice into `.capture/` (the committed `demo/coinmena` is not
+touched): an Approval Gate run, screenshotted before and after the real `approve` command, and an Autopilot run
+(`--approval autopilot`), screenshotted after it published (dry run). It then rasterises the PDFs, copies the visuals, writes `assets/data/market.json` and deletes captures no scene
+uses (`KEEP_ALL=1` keeps them, to choose new ones). The Python
 environment needs the project installed (`pip install -e .` in the repository root). For fresh market data, add
 `--live` to the build line in the script (needs internet access to Binance, CoinGecko and alternative.me).
 

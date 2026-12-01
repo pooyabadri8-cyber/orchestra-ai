@@ -23,6 +23,7 @@ export const DATA = market as unknown as {
   audit_intact: boolean;
   audit_events: number;
   total_ms: number;
+  autopilot: { run_id: string; mode: string; gate_outputs: string[]; policy_approvals: number; decisions: number; deliveries: string[]; audit_intact: boolean };
 };
 
 export const fmtPrice = (p: number) =>

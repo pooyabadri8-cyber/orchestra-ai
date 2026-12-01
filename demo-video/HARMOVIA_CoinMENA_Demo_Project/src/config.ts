@@ -72,14 +72,12 @@ export const SFX: { file: string; at: number; volume: number }[] = [
   { file: 'click', at: 31.0, volume: 0.3 },
   { file: 'click', at: 36.4, volume: 0.3 },
   { file: 'click', at: 41.1, volume: 0.3 },
-  // scene 5: stages complete, approval, deliveries
-  { file: 'confirm', at: 46.4, volume: 0.45 },
-  { file: 'confirm', at: 49.0, volume: 0.45 },
-  { file: 'confirm', at: 51.6, volume: 0.45 },
-  { file: 'click', at: 54.27, volume: 0.5 },
-  { file: 'confirm', at: 54.35, volume: 0.55 },
-  ...Array.from({ length: 11 }, (_, i) => ({ file: 'tick', at: 56.4 + i * 0.16, volume: 0.3 })),
-  { file: 'confirm', at: 58.4, volume: 0.6 },
+  // scene 5 (Autopilot run): stages complete, policy approval, deliveries; then the gate demo
+  ...[46.4, 48.87, 50.53, 51.87].map((at) => ({ file: 'confirm', at, volume: 0.45 })),
+  ...Array.from({ length: 11 }, (_, i) => ({ file: 'tick', at: 52.33 + i * 0.147, volume: 0.3 })),
+  { file: 'confirm', at: 53.93, volume: 0.6 },
+  { file: 'click', at: 56.5, volume: 0.45 },
+  { file: 'confirm', at: 56.6, volume: 0.4 },
   // closing logo
   { file: 'impact', at: 69.2, volume: 0.7 },
 ];

@@ -4,7 +4,7 @@
   "2026-11-23",
   "2026-11-29"
  ],
- "run_id": "cm-20261201-111833",
+ "run_id": "cm-20261201-115635",
  "btc_closes": [
   73909.36,
   71246.54,
@@ -494,7 +494,7 @@
    "The total crypto market is valued at $2.09T; Bitcoin's share (dominance) is 58.7%.",
    "Sentiment stayed in “Extreme Fear”: the Fear & Greed Index reads 12 (7-day average 13)."
   ],
-  "overview": "Bitcoin lost 2.05% over the week to close at $60,013.02. The weekly range ran from $57,300.38 to $64,603.12, and spot volume in BTC/USDT on Binance came to $8.42B. Over the 30-day window Bitcoin has changed -22.08%, which frames this week as a pause inside a larger decline. Total crypto market capitalisation stands at $2.09T with $81.94B traded across all markets in 24h.",
+  "overview": "Bitcoin lost 2.05% over the week to close at $60,013.02. The weekly range ran from $57,300.38 to $64,603.12, and spot volume in BTC/USDT on Binance came to $8.42B. Over the 30-day window Bitcoin has changed -22.08%. Total crypto market capitalisation stands at $2.09T with $81.94B traded across all markets in 24h.",
   "alts": "Ethereum lost 3.95% to $1,656.21 and underperformed Bitcoin (ETH/BTC -1.94%). Among the other large caps, 6 of 8 did better than Bitcoin this week. Dogecoin was the strongest at +3.85%; Avalanche was the weakest at -4.48%.",
   "sentiment": "The Crypto Fear & Greed Index stands at 12, “Extreme Fear”, and averaged 13 over the last 7-day period. The index summarises volatility, momentum, social and search data into one reading of market mood; it describes the mood, it does not time the market.",
   "watch": [
@@ -506,11 +506,11 @@
   "disclaimer": "For information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital."
  },
  "btc_text": {
-  "headline": "Bitcoin technical view: range-bound, momentum oversold",
+  "headline": "Bitcoin technical view: range-bound trend, RSI in the oversold zone",
   "summary": "Bitcoin closed Nov 30, 2026 at $59,612.76, below its 50-day average ($72,936.83) and below its 200-day average ($71,561.45). It is 31.79% below its 250-day high of $87,395.67.",
-  "momentum": "RSI (14) is 28 (oversold). The MACD histogram is positive at $299.64, meaning downside momentum has been fading. Stochastic %K reads 43.",
+  "momentum": "RSI (14) is 28, in the oversold zone. The MACD histogram is positive at $299.64: the MACD line is above its signal line. Stochastic %K reads 43. These readings describe recent momentum only; they are not trading signals.",
   "volatility": "Average true range (14) is $2,867.93, about 4.8% of price per day. The Bollinger Bands run from $54,836.77 to $71,130.64.",
-  "levels": "Recent swing levels put the nearest support at $57,300.38 and the nearest resistance at $62,248.91. A daily close above resistance would bring the 20-day average ($62,983.71) into view as the next reference; a close below support would leave the lower Bollinger Band ($54,836.77) as the next reference. These are reference levels, not forecasts.",
+  "levels": "Recent swing levels put the nearest support at $57,300.38 and the nearest resistance at $62,248.91. Above resistance, the next reference level on the chart is the 20-day average ($62,983.71); below support, it is the lower Bollinger Band ($54,836.77). These are reference levels, not forecasts or trade levels.",
   "method": "259 daily Binance BTC/USDT candles. Standard definitions: simple moving averages, Wilder RSI and ATR, MACD (12, 26, 9), Bollinger Bands (20, 2), swing levels from local highs and lows.",
   "disclaimer": "For information only. Not investment advice. Crypto assets are volatile and you may lose some or all of your capital."
  },
@@ -519,7 +519,7 @@
    "agent": "Data agent",
    "title": "Collect market data",
    "status": "done",
-   "ms": 1,
+   "ms": 0,
    "outputs": [
     "Saved capture 2026-12-01.json (real public data, captured 2026-12-01T10:37:00Z)",
     "9 candle series, global market data, coin markets, Fear & Greed"
@@ -529,7 +529,7 @@
    "agent": "Verification agent",
    "title": "Check freshness, completeness and two-source prices",
    "status": "done",
-   "ms": 1,
+   "ms": 2,
    "outputs": [
     "18 checks passed, 1 rejected input(s) kept out of the report",
     "Reporting week Nov 23 – Nov 29, 2026 (last complete Mon–Sun, UTC)"
@@ -551,7 +551,7 @@
    "status": "done",
    "ms": 0,
    "outputs": [
-    "259 daily candles to Nov 30, 2026: trend range-bound, RSI zone oversold",
+    "259 daily candles to Nov 30, 2026: trend range-bound, RSI zone oversold zone",
     "21 data points; 1 signal(s); levels: swing support/resistance, pivots, SMA 20/50/200, Bollinger"
    ]
   },
@@ -580,7 +580,7 @@
    "status": "done",
    "ms": 0,
    "outputs": [
-    "27 blocks checked against 29 blocked phrases in EN and AR; 0 failed",
+    "27 blocks checked against 37 blocked phrases in EN and AR; 0 failed",
     "Control test: an injected first draft was stopped with 6 findings"
    ]
   },
@@ -588,7 +588,7 @@
    "agent": "Designer",
    "title": "Render report, analysis and three visuals; automatic QC",
    "status": "done",
-   "ms": 2576,
+   "ms": 2177,
    "outputs": [
     "7 files; font loaded, no overflow, exact sizes"
    ]
@@ -597,16 +597,16 @@
    "agent": "Packager",
    "title": "Freeze each post into an immutable package (SHA-256 over everything a reader sees)",
    "status": "done",
-   "ms": 27,
+   "ms": 22,
    "outputs": [
     "5 packages, 11 destination plans"
    ]
   },
   {
    "agent": "Approval gate",
-   "title": "Human approval bound to the exact content hash",
+   "title": "Approval Gate on: a person approves each package, bound to its content hash",
    "status": "waiting",
-   "ms": 20,
+   "ms": 15,
    "outputs": [
     "Nothing can be published until a person approves each package for each destination",
     "Control test: an approval for the original hash was refused after a one-word caption edit"
@@ -712,31 +712,31 @@
  ],
  "packages": {
   "weekly-report": {
-   "package_id": "pkg_f94a6b75c6c109c751be",
-   "hash": "f94a6b75c6c109c751be387878104fccf6e914cd72ad24b4bb3a18043e11826c"
+   "package_id": "pkg_5f7037e5a9667c0b1803",
+   "hash": "5f7037e5a9667c0b1803f3754ee998a543034873f452c095231c93dcf2756202"
   },
   "btc-analysis": {
-   "package_id": "pkg_a18ff0353ae81b62585a",
-   "hash": "a18ff0353ae81b62585a50d1b815249f69dc351fd21165732384eae4ffdb3681"
+   "package_id": "pkg_64a27a1acd4697c4bc31",
+   "hash": "64a27a1acd4697c4bc311bbb2f1fef596dc4a1ea70258f60f826adfc14bb0474"
   },
   "visual-pulse": {
-   "package_id": "pkg_05c421b1c2c5a7235d86",
-   "hash": "05c421b1c2c5a7235d8646e026b77b6f11423539aefec9749cfd3b565054b93b"
+   "package_id": "pkg_6a227ccb37fbc8972fdd",
+   "hash": "6a227ccb37fbc8972fdd79f422cb7ea430e8e99a749b97b55bfaba5bd11f07f1"
   },
   "visual-movers": {
-   "package_id": "pkg_47e75f58454fda76002b",
-   "hash": "47e75f58454fda76002b7095b3a83b6a7b09ff31772ccfb7d8d23f337c48c7bd"
+   "package_id": "pkg_337b7cc9aaec5efa4ad8",
+   "hash": "337b7cc9aaec5efa4ad891d48905d61bbc014174b4f6f234a03992a248fb0354"
   },
   "visual-levels": {
-   "package_id": "pkg_a4f168cd600ee60cf442",
-   "hash": "a4f168cd600ee60cf4422c7fceec8a5a929e7726d942e035f11ddb5c28e9f50d"
+   "package_id": "pkg_600439725082fa1991e4",
+   "hash": "600439725082fa1991e495d341c9e93bc9d61960b0eadd369e95f8f83416be7d"
   }
  },
  "package_steps": [
   {
    "package": "weekly-report",
-   "package_id": "pkg_f94a6b75c6c109c751be",
-   "hash": "f94a6b75c6c109c751be387878104fccf6e914cd72ad24b4bb3a18043e11826c",
+   "package_id": "pkg_5f7037e5a9667c0b1803",
+   "hash": "5f7037e5a9667c0b1803f3754ee998a543034873f452c095231c93dcf2756202",
    "destinations": [
     "cm_telegram_en"
    ],
@@ -744,8 +744,8 @@
   },
   {
    "package": "btc-analysis",
-   "package_id": "pkg_a18ff0353ae81b62585a",
-   "hash": "a18ff0353ae81b62585a50d1b815249f69dc351fd21165732384eae4ffdb3681",
+   "package_id": "pkg_64a27a1acd4697c4bc31",
+   "hash": "64a27a1acd4697c4bc311bbb2f1fef596dc4a1ea70258f60f826adfc14bb0474",
    "destinations": [
     "cm_telegram_en"
    ],
@@ -753,8 +753,8 @@
   },
   {
    "package": "visual-pulse",
-   "package_id": "pkg_05c421b1c2c5a7235d86",
-   "hash": "05c421b1c2c5a7235d8646e026b77b6f11423539aefec9749cfd3b565054b93b",
+   "package_id": "pkg_6a227ccb37fbc8972fdd",
+   "hash": "6a227ccb37fbc8972fdd79f422cb7ea430e8e99a749b97b55bfaba5bd11f07f1",
    "destinations": [
     "cm_instagram",
     "cm_telegram_en",
@@ -764,8 +764,8 @@
   },
   {
    "package": "visual-movers",
-   "package_id": "pkg_47e75f58454fda76002b",
-   "hash": "47e75f58454fda76002b7095b3a83b6a7b09ff31772ccfb7d8d23f337c48c7bd",
+   "package_id": "pkg_337b7cc9aaec5efa4ad8",
+   "hash": "337b7cc9aaec5efa4ad891d48905d61bbc014174b4f6f234a03992a248fb0354",
    "destinations": [
     "cm_instagram",
     "cm_telegram_en",
@@ -775,8 +775,8 @@
   },
   {
    "package": "visual-levels",
-   "package_id": "pkg_a4f168cd600ee60cf442",
-   "hash": "a4f168cd600ee60cf4422c7fceec8a5a929e7726d942e035f11ddb5c28e9f50d",
+   "package_id": "pkg_600439725082fa1991e4",
+   "hash": "600439725082fa1991e495d341c9e93bc9d61960b0eadd369e95f8f83416be7d",
    "destinations": [
     "cm_instagram",
     "cm_telegram_en",
@@ -788,44 +788,44 @@
  "designer_files": [
   {
    "file": "report/weekly-market-pulse.pdf",
-   "sha256": "a4b5afbbc769c2746d892f3e2ac174333db2c25877cd27639be7d5b54fc2b927",
-   "bytes": 141329,
+   "sha256": "0e41abe0e628967fbc0a424e087eae4f31a77e67f18a5a891c52d39e2e52a61f",
+   "bytes": 147561,
    "size": "3 A4 pages"
   },
   {
    "file": "report/weekly-market-pulse-p1.png",
-   "sha256": "12c17c4e243ccd746b3109e58a01bc7af8a2e5e2538178369f07aac27b21852b",
-   "bytes": 401964,
+   "sha256": "d5e6f6cc957a1ac029b57774c40d6c8f41b8e4996cd6bc2a0f9fe70b52d686b5",
+   "bytes": 405135,
    "size": "1588x2246"
   },
   {
    "file": "report/bitcoin-technical-analysis.pdf",
-   "sha256": "40b97b8266872fd960c5387f0a2712c07dcdd8740cad583dbf12b1806691ed0b",
-   "bytes": 166971,
+   "sha256": "1fc89d2bdc4322791e5e7e63e88d1e1966dbb5e8b9580798442f030a7e40b10a",
+   "bytes": 168775,
    "size": "1 A4 pages"
   },
   {
    "file": "report/bitcoin-technical-analysis.png",
-   "sha256": "0131e3e5eadd57f7298f086d07a6c69bdc159085a7f8ab210627cf9874983114",
-   "bytes": 645506,
+   "sha256": "dc698a165391f3a739b7032fdf2ebc7a7eee7391b05fe606be9c7f3ea101e4fa",
+   "bytes": 676427,
    "size": "1588x2246"
   },
   {
    "file": "visuals/1-pulse.png",
-   "sha256": "b7eb8871700f64c8b2c54629a07e7abcc1ae64b1943efd29468fc20fd80f27a4",
-   "bytes": 177196,
+   "sha256": "3ce7075ed5783081f5b1d5b6e7b8c21d3f3838ec4226355f2b07ae72c3243a10",
+   "bytes": 186949,
    "size": "1080x1350"
   },
   {
    "file": "visuals/2-movers.png",
-   "sha256": "9e6dafd8483c9affe962b36fa046ba322faa459e9162a5e8f6feba56a477918b",
-   "bytes": 171090,
+   "sha256": "c59429976618965e53ff9743c7cb89dd741086f7a6d59c9eeba12870d8e4597e",
+   "bytes": 180211,
    "size": "1080x1350"
   },
   {
    "file": "visuals/3-levels.png",
-   "sha256": "7238f8c515bb3ee2cb336819cf3c1d4b51e16d81e4379bd7c902115730db26c8",
-   "bytes": 202751,
+   "sha256": "99b93165d1e94391c6c350dfdaa5f7399fca5ea92f249ef68f881399c0c4c2bb",
+   "bytes": 218727,
    "size": "1080x1350"
   }
  ],
@@ -868,26 +868,56 @@
  },
  "tamper": {
   "test": "approval presented for an edited package",
-  "original_hash": "05c421b1c2c5a7235d8646e026b77b6f11423539aefec9749cfd3b565054b93b",
-  "edited_hash": "28f77ef0d20cc1f613d69c84fbe9afac9460be108014bebbca824dec4c1890a3",
+  "original_hash": "6a227ccb37fbc8972fdd79f422cb7ea430e8e99a749b97b55bfaba5bd11f07f1",
+  "edited_hash": "4ec80aff2055ec662eaf27a7a523f77cca664cb88fbb985fe9e4c210ff1a8d0e",
   "edit": "“Total crypto market cap” → “Total crypto market capitalisation” in the Instagram caption",
   "result": "refused: this version is no longer valid; a newer version exists"
  },
  "decisions": 11,
  "deliveries": [
-  "cm_instagram/pkg_05c421b1c2c5a7235d86.json",
-  "cm_instagram/pkg_47e75f58454fda76002b.json",
-  "cm_instagram/pkg_a4f168cd600ee60cf442.json",
-  "cm_telegram_ar/pkg_05c421b1c2c5a7235d86.json",
-  "cm_telegram_ar/pkg_47e75f58454fda76002b.json",
-  "cm_telegram_ar/pkg_a4f168cd600ee60cf442.json",
-  "cm_telegram_en/pkg_05c421b1c2c5a7235d86.json",
-  "cm_telegram_en/pkg_47e75f58454fda76002b.json",
-  "cm_telegram_en/pkg_a18ff0353ae81b62585a.json",
-  "cm_telegram_en/pkg_a4f168cd600ee60cf442.json",
-  "cm_telegram_en/pkg_f94a6b75c6c109c751be.json"
+  "cm_instagram/pkg_337b7cc9aaec5efa4ad8.json",
+  "cm_instagram/pkg_600439725082fa1991e4.json",
+  "cm_instagram/pkg_6a227ccb37fbc8972fdd.json",
+  "cm_telegram_ar/pkg_337b7cc9aaec5efa4ad8.json",
+  "cm_telegram_ar/pkg_600439725082fa1991e4.json",
+  "cm_telegram_ar/pkg_6a227ccb37fbc8972fdd.json",
+  "cm_telegram_en/pkg_337b7cc9aaec5efa4ad8.json",
+  "cm_telegram_en/pkg_5f7037e5a9667c0b1803.json",
+  "cm_telegram_en/pkg_600439725082fa1991e4.json",
+  "cm_telegram_en/pkg_64a27a1acd4697c4bc31.json",
+  "cm_telegram_en/pkg_6a227ccb37fbc8972fdd.json"
  ],
  "audit_intact": true,
  "audit_events": 28,
- "total_ms": 2626
+ "total_ms": 2217,
+ "autopilot": {
+  "run_id": "cm-20261201-115647",
+  "mode": "autopilot",
+  "gate_outputs": [
+   "11 of 11 destination plans approved by policy (all automatic checks passed); the rest wait for a person",
+   "Control test: an approval for the original hash was refused after a one-word caption edit"
+  ],
+  "policy_approvals": 11,
+  "decisions": 11,
+  "deliveries": [
+   "cm_instagram/pkg_b668eff4a4a5ca5b21cb.json",
+   "cm_instagram/pkg_e22ecfa5076b6dc80aff.json",
+   "cm_instagram/pkg_e7e0b652722991d02c1b.json",
+   "cm_telegram_ar/pkg_b668eff4a4a5ca5b21cb.json",
+   "cm_telegram_ar/pkg_e22ecfa5076b6dc80aff.json",
+   "cm_telegram_ar/pkg_e7e0b652722991d02c1b.json",
+   "cm_telegram_en/pkg_69f4af78c5d3bf145f4d.json",
+   "cm_telegram_en/pkg_b668eff4a4a5ca5b21cb.json",
+   "cm_telegram_en/pkg_da5d4c2ae9c69ddc5c31.json",
+   "cm_telegram_en/pkg_e22ecfa5076b6dc80aff.json",
+   "cm_telegram_en/pkg_e7e0b652722991d02c1b.json"
+  ],
+  "audit_intact": true,
+  "audit_actions": [
+   "approval.approved",
+   "package.created",
+   "publish.dry_run",
+   "run.started"
+  ]
+ }
 }

@@ -44,19 +44,19 @@ automatically,
 with every number traced to its source.
 
 10
-00:00:45,600 --> 00:00:50,290
+00:00:45,600 --> 00:00:50,393
 And it doesn't stop at content creation.
-Every output is checked, sealed,
+Every output is checked and sealed,
 
 11
-00:00:50,330 --> 00:00:55,215
-and queued for its channels. One human
-approval, bound to the exact content,
+00:00:50,433 --> 00:00:54,082
+then HARMOVIA can distribute and publish it
+automatically,
 
 12
-00:00:55,255 --> 00:00:58,909
-releases it, and the publisher delivers it
-automatically.
+00:00:54,122 --> 00:00:56,944
+with optional human approval whenever
+needed.
 
 13
 00:01:03,000 --> 00:01:08,240

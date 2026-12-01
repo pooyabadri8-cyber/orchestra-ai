@@ -6,10 +6,12 @@ import { Background } from '../components/Background';
 import { Hud } from '../components/SceneShell';
 import { Headline, Kicker } from '../components/Typography';
 import { Window } from '../components/Window';
+import { FocusImage } from '../components/FocusImage';
 import { keys, prog, reveal } from '../components/anim';
 
-// 45.2–62.4 s. The real hand-off from creation to publication, shown with dashboard captures of one run:
-// before approval (“Awaiting approval”) and after `approve` ran (“Approved · In outbox”).
+// 45.2–62.4 s. Creation to publication in the real Autopilot run (`build --approval autopilot`): checks, sealed
+// packages, approval by policy, the publisher writing every post. Then both real operating modes; the optional
+// Approval Gate is shown with the gate run's queue before and after the `approve` command.
 // Publishing in this demo is a dry run: each post is written to outbox/ exactly as it would be sent.
 
 const SHOT_W = 2296;
@@ -25,10 +27,10 @@ const Shot: React.FC<{ src: string; h: number; scale: number; style?: React.CSSP
 
 const STEPS = [
   { t: 'Reports generated', d: '7 files: 2 PDFs, report images, 3 visuals', at: 36 },
-  { t: 'Quality checks passed', d: '0 untraced numbers · 0 compliance failures', at: 114 },
-  { t: 'Sealed and queued', d: '5 packages · 11 channel deliveries', at: 192 },
-  { t: 'Human approval', d: 'One decision, bound to the content hash', at: 272 },
-  { t: 'Delivered', d: '11 of 11 written to outbox (dry run)', at: 396 },
+  { t: 'Quality checks passed', d: '0 untraced numbers · 0 compliance failures', at: 110 },
+  { t: 'Sealed and queued', d: '5 packages · 11 channel deliveries', at: 160 },
+  { t: 'Approved by Autopilot', d: `${DATA.autopilot.policy_approvals} of 11 by policy: every check passed`, at: 200 },
+  { t: 'Published (dry run)', d: `${DATA.autopilot.deliveries.length} of 11 written to outbox, no human step`, at: 262 },
 ];
 
 const Panel: React.FC<{ from: number; to: number; children: React.ReactNode; top?: number }> = ({ from, to, children, top = 300 }) => {
@@ -39,43 +41,48 @@ const Panel: React.FC<{ from: number; to: number; children: React.ReactNode; top
   return <div style={{ position: 'absolute', left: PX, top, width: PANEL_W, opacity: o, transform: `translateY(${y}px)` }}>{children}</div>;
 };
 
-const ModeCard: React.FC<{ title: string; color: string; lines: string[]; at: number; x: number }> = ({ title, color, lines, at, x }) => {
+// the cm_instagram / cm_telegram rows of the approval queue card
+const QUEUE_ROWS = { x: 0.19, y: 0.15, w: 0.5, h: 0.207 }; // keeps the strip's 1100 × 200 aspect
+
+const ModeCard: React.FC<{ title: string; chip: string; color: string; lines: string[]; at: number; x: number; children?: React.ReactNode }> = ({ title, chip, color, lines, at, x, children }) => {
   const f = useCurrentFrame();
   return (
-    <div style={{ position: 'absolute', left: x, top: 330, width: 530, padding: '30px 32px', borderRadius: 18, background: `linear-gradient(180deg, ${COLORS.panel2}, ${COLORS.panel})`, border: `1px solid ${color}66`, boxShadow: `0 0 50px ${color}22`, ...reveal(f, at, 24, 40) }}>
-      <div style={{ fontFamily: FONTS.mono, fontSize: 16, letterSpacing: '0.2em', color }}>{title}</div>
+    <div style={{ position: 'absolute', left: x, top: 300, width: 530, height: 318, padding: '24px 30px', borderRadius: 18, background: `linear-gradient(180deg, ${COLORS.panel2}, ${COLORS.panel})`, border: `1px solid ${color}66`, boxShadow: `0 0 50px ${color}22`, ...reveal(f, at, 24, 40) }}>
+      <div style={{ fontFamily: FONTS.mono, fontSize: 18, letterSpacing: '0.16em', color, fontWeight: 500, whiteSpace: 'nowrap' }}>{title}</div>
+      <span style={{ display: 'inline-block', marginTop: 10, fontFamily: FONTS.mono, fontSize: 12, letterSpacing: '0.12em', color, background: color + '1A', borderRadius: 6, padding: '4px 9px', whiteSpace: 'nowrap' }}>{chip}</span>
       <div style={{ marginTop: 18, display: 'flex', flexDirection: 'column', gap: 14 }}>
         {lines.map((l, i) => (
-          <div key={i} style={{ display: 'flex', gap: 12, fontFamily: FONTS.sans, fontSize: 22, lineHeight: 1.35, color: COLORS.text, ...reveal(f, at + 8 + i * 5) }}>
+          <div key={i} style={{ display: 'flex', gap: 12, fontFamily: FONTS.sans, fontSize: 20, lineHeight: 1.33, color: COLORS.text, ...reveal(f, at + 8 + i * 5) }}>
             <span style={{ color, flex: 'none' }}>—</span>
             {l}
           </div>
         ))}
       </div>
+      {children}
     </div>
   );
 };
 
 export const Scene05Publication: React.FC = () => {
   const f = useCurrentFrame();
-  const approvedWipe = prog(f, 272, 18, 'inOut');
+  const gateWipe = prog(f, 340, 18, 'inOut');
   return (
     <AbsoluteFill>
       <Background glow={COLORS.teal} glowX={65} glowY={40} />
-      <Hud index={5} label="From creation to publication" note="Demo environment · publishing is a dry run: approved posts are written to outbox/ exactly as they would be sent; nothing was posted to a live channel" />
+      <Hud index={5} label="From creation to publication" note="Demo environment · publishing is a dry run: posts are written to outbox/ exactly as they would be sent; nothing was posted to a live channel" />
       <div style={{ position: 'absolute', left: 120, top: 128 }}>
         <Kicker index="05" label="From creation to publication" at={2} />
         <div style={{ marginTop: 22 }}>
-          <Headline text={'FROM CREATION TO *PUBLICATION.*'} at={8} stagger={3} size={56} />
+          <Headline text={'FROM CREATION TO PUBLICATION. *FULLY* *AUTOMATED.*'} at={8} stagger={3} size={52} />
         </div>
       </div>
 
-      {/* stepper */}
-      <div style={{ position: 'absolute', left: 120, top: 312, width: 520 }}>
+      {/* stepper: the Autopilot run */}
+      <div style={{ position: 'absolute', left: 120, top: 312, width: 540 }}>
         {STEPS.map((s, i) => {
           const done = prog(f, s.at, 14);
           const active = f >= (i ? STEPS[i - 1].at : 0) && f < s.at;
-          const c = i === 3 ? COLORS.amber : COLORS.teal;
+          const c = COLORS.teal;
           return (
             <div key={i} style={{ display: 'flex', gap: 22, height: 112, ...reveal(f, 6 + i * 4) }}>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -111,53 +118,40 @@ export const Scene05Publication: React.FC = () => {
       </div>
 
       {/* 1 · reports generated: the Designer step of the real run */}
-      <Panel from={0} to={84} top={330}>
-        <Window title="Agent workflow · 8. Designer" badge="REAL RUN" width={PANEL_W} height={46 + 650 * 0.665}>
-          <Shot src="screens/before-step-08.png" h={650} scale={0.665} />
+      <Panel from={0} to={70} top={330}>
+        <Window title="Autopilot run · 8. Designer" badge="REAL RUN" width={PANEL_W} height={46 + 650 * 0.665}>
+          <Shot src="screens/autopilot-step-08.png" h={650} scale={0.665} />
         </Window>
       </Panel>
       {/* 2 · quality checks */}
-      <Panel from={80} to={162} top={330}>
-        <Window title="Agent workflow · 5–7. Writer, Editor, Compliance" badge="REAL RUN" width={PANEL_W} height={46 + (198 + 158 + 200) * 0.665 + 16}>
+      <Panel from={66} to={130} top={330}>
+        <Window title="Autopilot run · 5–7. Writer, Editor, Compliance" badge="REAL RUN" width={PANEL_W} height={46 + (198 + 158 + 200) * 0.665 + 16}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <Shot src="screens/before-step-05.png" h={198} scale={0.665} />
-            <Shot src="screens/before-step-06.png" h={158} scale={0.665} />
-            <Shot src="screens/before-step-07.png" h={200} scale={0.665} />
+            <Shot src="screens/autopilot-step-05.png" h={198} scale={0.665} />
+            <Shot src="screens/autopilot-step-06.png" h={158} scale={0.665} />
+            <Shot src="screens/autopilot-step-07.png" h={200} scale={0.665} />
           </div>
         </Window>
       </Panel>
       {/* 3 · packages */}
-      <Panel from={158} to={222} top={330}>
-        <Window title="Agent workflow · 9. Packager" badge="REAL RUN" width={PANEL_W} height={46 + 530 * 0.665}>
-          <Shot src="screens/before-step-09.png" h={530} scale={0.665} />
+      <Panel from={126} to={176} top={330}>
+        <Window title="Autopilot run · 9. Packager" badge="REAL RUN" width={PANEL_W} height={46 + 530 * 0.665}>
+          <Shot src="screens/autopilot-step-09.png" h={530} scale={0.665} />
         </Window>
       </Panel>
-      {/* 4 · approval: before → after */}
-      <Panel from={216} to={326} top={290}>
-        <Window title="Approval queue · Visual 1 · Weekly Market Pulse" badge={approvedWipe > 0.5 ? 'APPROVED' : 'AWAITING APPROVAL'} width={PANEL_W} height={46 + 1008 * 0.6}>
-          <Shot src="screens/before-queue-3.png" h={1008} scale={0.6} />
-          <div style={{ position: 'absolute', inset: 0, clipPath: `inset(0 ${(1 - approvedWipe) * 100}% 0 0)` }}>
-            <Shot src="screens/after-queue-3.png" h={1006} scale={0.6} />
-          </div>
-        </Window>
-        <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 14, ...reveal(f, 250) }}>
-          <span style={{ fontFamily: FONTS.mono, fontSize: 14, letterSpacing: '0.16em', color: COLORS.amber }}>APPROVED WITH</span>
-          <span style={{ fontFamily: FONTS.mono, fontSize: 17, color: COLORS.text, background: '#05080F', border: `1px solid ${COLORS.line}`, borderRadius: 8, padding: '7px 12px' }}>
-            python -m orchestra.demo.coinmena approve --by "Compliance officer (demo)"
-          </span>
-        </div>
-      </Panel>
-      {/* 5 · delivered (dry run) */}
-      <Panel from={322} to={414} top={300}>
-        <Window title="Agent workflow · 10–11. Approval gate, Publisher" badge="DRY RUN" width={PANEL_W} height={46 + (242 + 156) * 0.6 + 8}>
+      {/* 4–5 · approved by policy, published (dry run) */}
+      <Panel from={172} to={276} top={300}>
+        <Window title="Autopilot run · 10–11. Approval gate, Publisher" badge="AUTOPILOT" width={PANEL_W} height={46 + (242 + 158) * 0.6 + 8}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <Shot src="screens/after-step-10.png" h={242} scale={0.6} />
-            <Shot src="screens/after-step-11.png" h={156} scale={0.6} />
+            <Shot src="screens/autopilot-step-10.png" h={242} scale={0.6} />
+            <div style={{ opacity: prog(f, 230, 14) }}>
+              <Shot src="screens/autopilot-step-11.png" h={158} scale={0.6} />
+            </div>
           </div>
         </Window>
         <div style={{ marginTop: 22, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 30, rowGap: 6 }}>
-          {DATA.deliveries.map((d, i) => {
-            const at = 336 + i * 4.8;
+          {DATA.autopilot.deliveries.map((d, i) => {
+            const at = 214 + i * 4.4;
             const [dest, file] = d.split('/');
             return (
               <div key={d} style={{ display: 'flex', gap: 10, fontFamily: FONTS.mono, fontSize: 16, color: COLORS.text, opacity: prog(f, at, 6), transform: `translateX(${(1 - prog(f, at, 10)) * 16}px)` }}>
@@ -169,27 +163,44 @@ export const Scene05Publication: React.FC = () => {
           })}
         </div>
       </Panel>
-      {/* two ways of working */}
-      <AbsoluteFill style={{ opacity: keys(f, [[410, 0], [422, 1]]) }}>
-        {f >= 408 && (
-          <>
-            <ModeCard
-              x={PX}
-              at={410}
-              title="AUTOPILOT"
-              color={COLORS.teal}
-              lines={['A daily schedule and the approved content calendar start the team by themselves', 'Data, analysis, writing, checks, design and packaging run end to end', 'The publisher sends, retries and never posts twice']}
-            />
-            <ModeCard
-              x={PX + 570}
-              at={418}
-              title="HUMAN IN CONTROL"
-              color={COLORS.amber}
-              lines={['One approval per post and channel releases it', 'Bound to the exact content: any later edit voids it', 'From a phone (Telegram or Bale control bot) or the command line']}
-            />
-          </>
-        )}
-      </AbsoluteFill>
+      {/* two operating modes, both real */}
+      {f >= 268 && (
+        <AbsoluteFill style={{ opacity: keys(f, [[268, 0], [280, 1]]) }}>
+          <ModeCard
+            x={PX}
+            at={270}
+            title="FULL AUTOPILOT"
+            chip="USED IN THIS RUN"
+            color={COLORS.teal}
+            lines={[
+              'Runs end to end: data, analysis, writing, checks, design, packaging, publishing',
+              'What passed every check is approved by policy, bound to its content hash',
+              'Anything that fails a check stops and waits for a person',
+            ]}
+          />
+          <ModeCard
+            x={PX + 570}
+            at={282}
+            title="OPTIONAL HUMAN APPROVAL"
+            chip="SWITCH ON ANY TIME"
+            color={COLORS.amber}
+            lines={['For all content or only some types, e.g. the weekly report', 'One decision per post and channel, from a phone or the command line']}
+          />
+          <div style={{ position: 'absolute', left: PX, top: 646, width: PANEL_W, ...reveal(f, 300) }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 10, fontFamily: FONTS.mono, fontSize: 15, letterSpacing: '0.08em', color: COLORS.muted }}>
+              <span style={{ color: COLORS.amber }}>APPROVAL GATE RUN</span>
+              <span>{gateWipe > 0.5 ? 'approved by a person · in outbox' : 'awaiting approval'}</span>
+            </div>
+            <div style={{ height: 200, position: 'relative', borderRadius: 12, overflow: 'hidden', border: `1px solid ${COLORS.amber}55` }}>
+              <FocusImage src="screens/before-queue-3.png" imgW={2296} imgH={1008} boxW={PANEL_W} boxH={200} frames={[[0, QUEUE_ROWS]]} background="#0A0F1E" />
+              <div style={{ position: 'absolute', inset: 0, clipPath: `inset(0 ${(1 - gateWipe) * 100}% 0 0)` }}>
+                <FocusImage src="screens/after-queue-3.png" imgW={2296} imgH={1006} boxW={PANEL_W} boxH={200} frames={[[0, QUEUE_ROWS]]} background="#0A0F1E" />
+              </div>
+              <div style={{ position: 'absolute', top: 0, bottom: 0, width: 3, left: `${gateWipe * 100}%`, background: COLORS.amber, opacity: gateWipe > 0 && gateWipe < 1 ? 1 : 0, boxShadow: `0 0 16px ${COLORS.amber}` }} />
+            </div>
+          </div>
+        </AbsoluteFill>
+      )}
     </AbsoluteFill>
   );
 };

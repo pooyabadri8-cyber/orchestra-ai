@@ -51,6 +51,19 @@ data = {
     "audit_events": len(run["audit"]["events"]),
     "total_ms": sum(s["ms"] for s in run["steps"]),
 }
+if len(sys.argv) > 2:  # the Autopilot run
+    AUTO = Path(sys.argv[2])
+    ar = json.loads((AUTO / "state/run.json").read_text(encoding="utf-8"))
+    data["autopilot"] = {
+        "run_id": ar["run_id"],
+        "mode": ar.get("approval_mode"),
+        "gate_outputs": next(s for s in ar["steps"] if s["agent"] == "Approval gate")["outputs"],
+        "policy_approvals": sum(1 for d in ar["decisions"] if d["approver"].startswith("policy:") and d["decision"] == "approved"),
+        "decisions": len(ar["decisions"]),
+        "deliveries": sorted(f"{d.name}/{f.name}" for d in (AUTO / "outbox").iterdir() for f in d.glob("*.json")),
+        "audit_intact": ar["audit"]["intact"],
+        "audit_actions": sorted({e["action"] for e in ar["audit"]["events"]}),
+    }
 out = HERE.parent.parent / "assets/data/market.json"
 out.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
 print("wrote", out, "deliveries", len(deliveries), "total_ms", data["total_ms"], "audit", data["audit_events"])

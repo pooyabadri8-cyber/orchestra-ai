@@ -1,0 +1,12 @@
+[   done] Data agent: Saved capture 2026-12-01.json (real public data, captured 2026-12-01T10:37:00Z); 9 candle series, global market data, coin markets, Fear & Greed
+[   done] Verification agent: 18 checks passed, 1 rejected input(s) kept out of the report; Reporting week Nov 23 – Nov 29, 2026 (last complete Mon–Sun, UTC)
+[   done] Market analyst: 73 data points, each with its source; Leader DOGE · laggard AVAX · 4/9 up
+[   done] Technical analyst: 259 daily candles to Nov 30, 2026: trend range-bound, RSI zone oversold zone; 21 data points; 1 signal(s); levels: swing support/resistance, pivots, SMA 20/50/200, Bollinger
+[   done] Writer: 27 text blocks, 92 numbers, all inserted from data tokens; Template writer (no model key needed); the same token contract applies to a model writer
+[   done] Editor: 27 blocks scanned, 0 with an untraced number
+[   done] Compliance officer: 27 blocks checked against 37 blocked phrases in EN and AR; 0 failed; Control test: an injected first draft was stopped with 6 findings
+[   done] Designer: 7 files; font loaded, no overflow, exact sizes
+[   done] Packager: 5 packages, 11 destination plans
+[   done] Approval gate: 11 of 11 destination plans approved by policy (all automatic checks passed); the rest wait for a person; Control test: an approval for the original hash was refused after a one-word caption edit
+
+Open <run>/index.html

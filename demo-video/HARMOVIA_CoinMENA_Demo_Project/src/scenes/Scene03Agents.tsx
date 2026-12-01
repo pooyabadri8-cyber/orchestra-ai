@@ -25,7 +25,7 @@ const AGENTS: Agent[][] = [
   [{ n: '07', name: 'Compliance officer', line: `${num('Compliance officer', /against (\d+) blocked/)} blocked phrases, EN + AR · ${num('Compliance officer', /; (\d+) failed/)} failed` }],
   [{ n: '08', name: 'Designer · QC', line: `${num('Designer', /(\d+) files/)} files · automatic QC: font, overflow, exact size` }],
   [{ n: '09', name: 'Packager', line: `${num('Packager', /(\d+) packages/)} immutable packages, sealed with SHA-256` }],
-  [{ n: '10', name: 'Approval gate', line: 'Human decision bound to the exact content hash', tag: 'HUMAN', tagColor: COLORS.amber }],
+  [{ n: '10', name: 'Approval gate', line: 'Autopilot policy or a person, bound to the content hash', tag: 'AUTO · HUMAN', tagColor: COLORS.amber }],
   [{ n: '11', name: 'Publisher', line: 'Delivers approved posts · retries · never sends twice', tag: 'DRY RUN', tagColor: COLORS.blueSoft }],
 ];
 

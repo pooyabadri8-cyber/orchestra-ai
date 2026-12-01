@@ -80,7 +80,7 @@ export const Scene04Deliverables: React.FC = () => {
   return (
     <AbsoluteFill>
       <Background glow={COLORS.teal} glowX={60} glowY={55} />
-      <Hud index={4} label="From data to deliverables" note={`Actual outputs of the captured run · week ${DATA.week[0]} → ${DATA.week[1]} · demo prepared for CoinMENA, not an official CoinMENA publication`} />
+      <Hud index={4} label="From data to deliverables" note={`Actual outputs of the captured run · week ${DATA.week[0]} → ${DATA.week[1]} · Demo – Not affiliated with CoinMENA`} />
       <div style={{ position: 'absolute', left: 120, top: 128 }}>
         <Kicker index="04" label="From data to deliverables" at={2} />
         <div style={{ marginTop: 22 }}>

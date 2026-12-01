@@ -25,6 +25,13 @@ checks = {
     "audit chain intact": d["audit_intact"],
     "every delivery in the CLI output is a dry run (S5)": (lambda t: t.count("written to outbox (dry run)") == 11)(
         (PROJ.parent / "assets/data/cli-approve.txt").read_text(encoding="utf-8")),
+    # Autopilot run (Scene 5)
+    "Autopilot run used --approval autopilot": d["autopilot"]["mode"] == "autopilot",
+    "11 of 11 approved by policy, none by a person": d["autopilot"]["policy_approvals"] == 11 and d["autopilot"]["decisions"] == 11,
+    "11 of 11 written to outbox in the Autopilot run": len(d["autopilot"]["deliveries"]) == 11,
+    "Autopilot run audit chain intact": d["autopilot"]["audit_intact"],
+    "Autopilot publishing is a dry run (audit: publish.dry_run only)": "publish.dry_run" in d["autopilot"]["audit_actions"]
+        and not [x for x in d["autopilot"]["audit_actions"] if x.startswith("publish.") and x != "publish.dry_run"],
 }
 bad = [k for k, v in checks.items() if not v]
 for k, v in checks.items():
