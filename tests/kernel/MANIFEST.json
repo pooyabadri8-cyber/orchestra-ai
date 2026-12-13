@@ -1,0 +1,525 @@
+{
+ "collection": "tests/kernel",
+ "contract": "kernel-tests/1",
+ "count": 68,
+ "derivation": "static AST of tests/kernel/test_f*.py (module-level def test_*; no parametrize/skip/xfail/classes)",
+ "groups": {
+  "F01": {
+   "live": 0,
+   "total": 19
+  },
+  "F02": {
+   "live": 3,
+   "total": 15
+  },
+  "F03": {
+   "live": 4,
+   "total": 4
+  },
+  "F04": {
+   "live": 4,
+   "total": 4
+  },
+  "F05": {
+   "live": 1,
+   "total": 5
+  },
+  "F06": {
+   "live": 0,
+   "total": 9
+  },
+  "F07": {
+   "live": 6,
+   "total": 6
+  },
+  "F08": {
+   "live": 0,
+   "total": 6
+  }
+ },
+ "policy": {
+  "deselected": "forbidden",
+  "extra_or_missing": "forbidden",
+  "skipped": "forbidden",
+  "xfail": "forbidden"
+ },
+ "rootdir": "<snapshot kernel_src>",
+ "tests": [
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_valid_synthetic_configuration_is_accepted"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_missing_environment_rejected"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_nonlocal_environment_rejected"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_side_effects_must_be_literal_disabled"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_provider_and_ambient_database_environment_rejected"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_unknown_kernel_key_and_foreign_passfile_rejected"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_descriptor_path_must_be_the_trusted_fixed_path"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_database_url_without_descriptor_or_contradicting_it_rejected"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_malformed_descriptor_rejected"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_invalid_types_rejected"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_production_like_or_ambiguous_target_rejected"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_descriptor_trust_rules"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_cli_rejects_invalid_configuration_before_connecting"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_cli_accepts_only_fixed_commands"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_descriptor_path_is_on_the_trust_mount_and_pg_paths_unchanged"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_trust_mount_identity_rules"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_descriptor_outside_the_trust_mount_is_rejected"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_descriptor_symlink_substitution_is_rejected"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F01",
+   "live": false,
+   "nodeid": "tests/kernel/test_f01_config.py::test_wrong_mount_identity_is_rejected_even_with_correct_ownership"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": false,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_each_wrong_identity_field_means_zero_mutations"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": false,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_wrong_current_user_and_backend_mismatch_mean_zero_mutations"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": false,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_backend_not_child_of_expected_postmaster"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": false,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_unknown_or_malformed_identity_means_zero_mutations"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": false,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_same_connection_swap_between_verify_and_mutate_is_denied"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": false,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_mutation_without_verification_or_in_autocommit_is_denied"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": false,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_alembic_receives_only_the_verified_connection"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": false,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_identity_rechecked_after_role_switch_and_after_ddl"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": false,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_identity_sql_uses_sql_special_identity_expressions"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": false,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_session_identity_and_effective_role_stay_distinct_after_set_role"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": false,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_wrong_effective_role_or_session_identity_is_rejected_without_mutation"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": false,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_failed_identity_validation_prevents_mutation_on_the_same_connection"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": true,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_live_identity_expressions_report_session_and_effective_role"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": true,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_live_wrong_nonce_or_system_identifier_mutates_nothing"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F02",
+   "live": true,
+   "nodeid": "tests/kernel/test_f02_identity_guard.py::test_live_second_physical_connection_is_refused"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F03",
+   "live": true,
+   "nodeid": "tests/kernel/test_f03_roles.py::test_role_attributes_and_membership"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F03",
+   "live": true,
+   "nodeid": "tests/kernel/test_f03_roles.py::test_runtime_catalog_privileges"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F03",
+   "live": true,
+   "nodeid": "tests/kernel/test_f03_roles.py::test_runtime_negative_sql_attempts_are_denied"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F03",
+   "live": true,
+   "nodeid": "tests/kernel/test_f03_roles.py::test_migrator_without_role_switch_cannot_create_in_kernel_or_public"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F04",
+   "live": true,
+   "nodeid": "tests/kernel/test_f04_migrations.py::test_upgrade_downgrade_twice_and_idempotent_upgrade"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F04",
+   "live": true,
+   "nodeid": "tests/kernel/test_f04_migrations.py::test_unexpected_extra_object_blocks_downgrade_without_cascade"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F04",
+   "live": true,
+   "nodeid": "tests/kernel/test_f04_migrations.py::test_external_dependency_blocks_downgrade_without_cascade"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F04",
+   "live": true,
+   "nodeid": "tests/kernel/test_f04_migrations.py::test_unexpected_acl_blocks_downgrade"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F05",
+   "live": false,
+   "nodeid": "tests/kernel/test_f05_health.py::test_healthy_only_with_verified_head_and_exact_inventory"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F05",
+   "live": false,
+   "nodeid": "tests/kernel/test_f05_health.py::test_degraded_on_wrong_revision_missing_objects_or_row"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F05",
+   "live": false,
+   "nodeid": "tests/kernel/test_f05_health.py::test_degraded_on_wrong_identity_or_unreachable_database"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F05",
+   "live": false,
+   "nodeid": "tests/kernel/test_f05_health.py::test_health_without_descriptor_does_not_connect"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F05",
+   "live": true,
+   "nodeid": "tests/kernel/test_f05_health.py::test_live_health_states_and_cli_exit_codes"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F06",
+   "live": false,
+   "nodeid": "tests/kernel/test_f06_fakes_types.py::test_fake_model_is_deterministic_and_bounded"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F06",
+   "live": false,
+   "nodeid": "tests/kernel/test_f06_fakes_types.py::test_unsupported_operations_are_explicit"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F06",
+   "live": false,
+   "nodeid": "tests/kernel/test_f06_fakes_types.py::test_container_builds_fakes_and_denies_real_adapters_before_construction"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F06",
+   "live": false,
+   "nodeid": "tests/kernel/test_f06_fakes_types.py::test_fakes_do_not_read_clock_network_or_secrets"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F06",
+   "live": false,
+   "nodeid": "tests/kernel/test_f06_fakes_types.py::test_imports_are_inert"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F06",
+   "live": false,
+   "nodeid": "tests/kernel/test_f06_fakes_types.py::test_kernel_id_contract"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F06",
+   "live": false,
+   "nodeid": "tests/kernel/test_f06_fakes_types.py::test_utc_timestamp_contract"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F06",
+   "live": false,
+   "nodeid": "tests/kernel/test_f06_fakes_types.py::test_cost_units_contract"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F06",
+   "live": false,
+   "nodeid": "tests/kernel/test_f06_fakes_types.py::test_errors_are_stable_and_redacted"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F07",
+   "live": true,
+   "nodeid": "tests/kernel/test_f07_isolation.py::test_unprivileged_and_no_provider_environment"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F07",
+   "live": true,
+   "nodeid": "tests/kernel/test_f07_isolation.py::test_legacy_package_init_not_imported"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F07",
+   "live": true,
+   "nodeid": "tests/kernel/test_f07_isolation.py::test_snapshot_is_read_only_and_matches_manifest"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F07",
+   "live": true,
+   "nodeid": "tests/kernel/test_f07_isolation.py::test_no_listeners_and_only_owned_unix_socket"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F07",
+   "live": true,
+   "nodeid": "tests/kernel/test_f07_isolation.py::test_no_external_connectivity"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F07",
+   "live": true,
+   "nodeid": "tests/kernel/test_f07_isolation.py::test_trust_descriptor_readable_but_not_writable_by_kernel_uid"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F08",
+   "live": false,
+   "nodeid": "tests/kernel/test_f08_failures.py::test_alembic_failure_rolls_back_and_reports_typed_error"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F08",
+   "live": false,
+   "nodeid": "tests/kernel/test_f08_failures.py::test_post_state_mismatch_rolls_back"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F08",
+   "live": false,
+   "nodeid": "tests/kernel/test_f08_failures.py::test_unknown_pre_state_is_preserved_not_cleaned"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F08",
+   "live": false,
+   "nodeid": "tests/kernel/test_f08_failures.py::test_identity_change_during_migration_rolls_back"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F08",
+   "live": false,
+   "nodeid": "tests/kernel/test_f08_failures.py::test_downgrade_at_head_runs_alembic_and_commits_only_after_post_check"
+  },
+  {
+   "critical": true,
+   "expected": "passed",
+   "group": "F08",
+   "live": false,
+   "nodeid": "tests/kernel/test_f08_failures.py::test_health_internal_errors_degrade_without_crashing"
+  }
+ ]
+}
